@@ -1215,6 +1215,7 @@ input,textarea,button{font-family:inherit}
             </div>
             <sc-if value="{{ rsOn }}" hint-placeholder-val="{{ false }}">
               <div style="padding:12px 18px 0;display:flex;flex-direction:column;gap:12px;">
+                <sc-if value="{{ rsStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size:12.5px;line-height:1.45;color:#5B4510;">{{ rsStale }}</div></sc-if>
                 <sc-if value="{{ rsStripOn }}" hint-placeholder-val="{{ true }}">
                   <div style="background:#E1E6F0;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:1px;">
                     <sc-if value="{{ rsStripSkel }}" hint-placeholder-val="{{ false }}">
@@ -4692,7 +4693,7 @@ const NO_HCP = { id:'', name:'—', first:'', ini:'', spec:'', hco:'', last:'—
 const RS0 = { tab:'overview', dow:'all', month:'', org:'', day:'', more:false, ref:'', cards:{ dx:{ q:'', page:0, open:false }, proc:{ q:'', page:0, open:false }, rx:{ q:'', page:0, open:false } }, say:{ picked:'', custom:'', full:false }, open:{ bio:false, hosp:false, ref:false } };
 // an account's share of cases that leave: the book's figure, else what its own page (or the route read ahead) measured (profileLeak)
 const leftShown = h => { const on = v => v != null && v !== '' && v !== '—'; return on(h.left) || !h.profileLeak || !on(h.profileLeak.left) ? h.left : h.profileLeak.left; };
-const NO_RS = { rsBooked:false, rsPills:[], rsTrained:'', rsPhone:'', rsStripLoading:false, rsCalPrevOn:false, rsCalNextOn:false, rsSayGroups:[] };
+const NO_RS = { rsStale:'', rsBooked:false, rsPills:[], rsTrained:'', rsPhone:'', rsStripLoading:false, rsCalPrevOn:false, rsCalNextOn:false, rsSayGroups:[] };
 const OM_ACC = [
   { id:'nyu', name:'NYU Langone Tisch', type:'Hospital', area:'Murray Hill', zip:'10016', dist:3.9, v:134, x:'62%', y:'66%' },
   { id:'lenox', name:'Lenox Hill Hospital', type:'Hospital', area:'Upper East Side', zip:'10075', dist:1.6, v:86, x:'61%', y:'34%' },
