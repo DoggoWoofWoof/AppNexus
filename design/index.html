@@ -495,15 +495,19 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ hDestWhy }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:12px;font-size:12.5px;line-height:1.45;color:#5B6478;">{{ hDestWhy }}</div></sc-if>
                 <sc-if value="{{ hDestOn }}" hint-placeholder-val="{{ true }}"><div style="margin-top:12px;">
                   <div style="display:flex;gap:8px;padding:0 0 6px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;border-bottom:1px solid #F0F3F8;">
-                    <span style="width:18px;">#</span><span style="flex:1;">DESTINATION</span><span style="width:62px;text-align:right;">{{ hDestUnit }}</span><sc-if value="{{ hDestBilledOn }}" hint-placeholder-val="{{ false }}"><span style="width:48px;text-align:right;">BILLED</span></sc-if><span style="width:46px;text-align:right;">SHARE</span>
+                    <span style="width:18px;">#</span><span style="flex:1;">DESTINATION</span><span style="width:50px;text-align:right;">SHARE</span>
                   </div>
                   <sc-for list="{{ hDests }}" as="d" hint-placeholder-count="3">
-                    <div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #F0F3F8;">
-                      <span style="width:18px;font-size:12px;color:#7A839A;">{{ d.rank }}</span>
-                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:13.5px;font-weight:650;">{{ d.name }}</span><span style="display:block;font-size:12px;color:#5B6478;margin-top:1px;">{{ d.place }}</span></span>
-                      <span style="width:62px;text-align:right;font-size:13px;font-weight:650;">{{ d.count }}</span>
-                      <sc-if value="{{ d.billedOn }}" hint-placeholder-val="{{ false }}"><span style="width:48px;text-align:right;font-size:12.5px;color:#0B1220;">{{ d.billed }}</span></sc-if>
-                      <span style="width:46px;text-align:right;font-size:12.5px;color:#5B6478;">{{ d.share }}</span>
+                    <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #F0F3F8;">
+                      <div style="width:18px;font-size:12px;color:#7A839A;padding-top:1px;">{{ d.rank }}</div>
+                      <div style="flex:1;min-width:0;">
+                        <div style="display:flex;gap:8px;align-items:flex-start;">
+                          <div style="flex:1;min-width:0;font-size:13.5px;font-weight:650;line-height:1.3;">{{ d.name }}</div>
+                          <div style="width:50px;text-align:right;font-size:13px;font-weight:650;color:#0B1220;">{{ d.share }}</div>
+                        </div>
+                        <div style="font-size:12px;color:#5B6478;margin-top:2px;">{{ d.place }}</div>
+                        <div style="font-size:12px;color:#0B1220;margin-top:3px;">{{ d.figures }}</div>
+                      </div>
                     </div>
                   </sc-for>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#5B6478;">
@@ -1198,12 +1202,12 @@ input,textarea,button{font-family:inherit}
               </div>
             </sc-if>
             <div style="margin:12px 18px 0;background:#fff;border:1px solid #D9E2F6;border-radius:16px;overflow:hidden;">
-              <div style="padding:14px 15px;background:linear-gradient(180deg,#F1F5FE 0%,#FFFFFF 100%);">
+              <sc-if value="{{ rcObjectiveOn }}" hint-placeholder-val="{{ true }}"><div style="padding:14px 15px;background:linear-gradient(180deg,#F1F5FE 0%,#FFFFFF 100%);">
                 <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">OBJECTIVE FOR THIS VISIT</div>
                 <div style="font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.32;margin-top:6px;">{{ rc.open }}</div>
                 <div style="font-size:13px;line-height:1.5;color:#3C4557;margin-top:8px;">{{ rc.brief }}</div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #EEF1F7;">
+              </div></sc-if>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:{{ rcStatsLine }};">
                 <sc-for list="{{ rcStats }}" as="m" hint-placeholder-count="3">
                   <div style="padding:10px 14px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ m.k }}</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-top:3px;color:{{ m.c }};">{{ m.v }}</div></div>
                 </sc-for>
@@ -1581,7 +1585,7 @@ input,textarea,button{font-family:inherit}
                 <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.9fr);gap:8px;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">
                   <span>{{ repH1 }}</span><span>{{ repH2 }}</span><span>{{ repH3 }}</span><span style="text-align:right;">STATUS</span>
                 </div>
-                <sc-if value="{{ repMsgOn }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">{{ repMsg }}</div></sc-if>
+                <sc-if value="{{ repMsgOn }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">{{ repMsg }}</div></sc-if><sc-if value="{{ repRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ repRetryGo }}" style="margin:0 14px 14px;padding:10px 16px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#2447C4;font-size:14px;font-weight:600;cursor:pointer;">{{ repRetryLabel }}</button></sc-if>
                 <sc-if value="{{ repEmptyMine }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">No reports yet. Open an account and choose <b>Generate leakage report</b>.</div></sc-if>
                 <sc-if value="{{ repEmptyEmails }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">No batch emails yet. On Home, tick HCPs under <b>My HCPs</b> and choose <b>Write emails</b>.</div></sc-if>
                 <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="2">
@@ -2775,7 +2779,7 @@ input,textarea,button{font-family:inherit}
                     <sc-if value="{{ o.team }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 7px;border-radius:999px;background:{{ o.teamBg }};color:{{ o.teamFg }};font-size:11px;font-weight:650;">{{ o.team }}</span></sc-if>
                   </button>
                 </sc-for>
-                <sc-if value="{{ smyFNone }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 2px;font-size:13px;color:#5B6478;">{{ smyFNone }}</div></sc-if>
+                <sc-if value="{{ smyFNone }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 2px;font-size:13px;color:#5B6478;">{{ smyFNone }}</div></sc-if><sc-if value="{{ smyFRetryOn }}" hint-placeholder-val="{{ false }}"><div style="padding:8px 2px;font-size:13px;color:#5B6478;line-height:1.5;">These filter options couldn’t load.<button onClick="{{ smyFRetryGo }}" style="display:block;margin-top:8px;padding:10px 16px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#2447C4;font-size:14px;font-weight:600;cursor:pointer;">Try again</button></div></sc-if>
                 <button onClick="{{ closeSheet }}" style="padding:12px;border:0;border-radius:11px;background:#2447C4;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">Done</button>
               </div>
             </sc-if>
@@ -4686,6 +4690,8 @@ const NO_HCP = { id:'', name:'—', first:'', ini:'', spec:'', hco:'', last:'—
 // the run sheet's pre-read (the website's Work step, SERVICE.runSheet): what the rep has picked on it, per stop (the data layer's RUN_UI), and what its markup
 // binds where there is no pre-read (an account stop, an Insights account); the rest of its values are drawn only where the pre-read is
 const RS0 = { tab:'overview', dow:'all', month:'', org:'', day:'', more:false, ref:'', cards:{ dx:{ q:'', page:0, open:false }, proc:{ q:'', page:0, open:false }, rx:{ q:'', page:0, open:false } }, say:{ picked:'', custom:'', full:false }, open:{ bio:false, hosp:false, ref:false } };
+// an account's share of cases that leave: the book's figure, else what its own page (or the route read ahead) measured (profileLeak)
+const leftShown = h => { const on = v => v != null && v !== '' && v !== '—'; return on(h.left) || !h.profileLeak || !on(h.profileLeak.left) ? h.left : h.profileLeak.left; };
 const NO_RS = { rsBooked:false, rsPills:[], rsTrained:'', rsPhone:'', rsStripLoading:false, rsCalPrevOn:false, rsCalNextOn:false, rsSayGroups:[] };
 const OM_ACC = [
   { id:'nyu', name:'NYU Langone Tisch', type:'Hospital', area:'Murray Hill', zip:'10016', dist:3.9, v:134, x:'62%', y:'66%' },
@@ -5399,6 +5405,7 @@ class Component extends DCLogic {
     this.loadExploreFigures();
     this.loadTargetWeekdays();
     this.loadRunSheet();
+    this.loadRouteAhead();
     this.loadOpportunity();
     this.loadChanges();
     this.loadSummaries();
@@ -5804,7 +5811,7 @@ class Component extends DCLogic {
     const acct = s.account, mine = () => this.state.account === acct;
     if (SERVICE.summaryOptions && this._smyOptsFor !== acct) {
       this._smyOptsFor = acct;
-      const none = { tags:[], topics:[], hcps:[], teamName:null, members:[] };
+      const none = { tags:[], topics:[], hcps:[], teamName:null, members:[], failed:['conferenceTag','topic','representativeName','teamEmails'] };
       SERVICE.summaryOptions(() => this.smySampleOptions()).then(o => mine() && this.setState({ smyOpts:o || none }), () => mine() && this.setState({ smyOpts:none }));
     }
     const f = s.smyF, q = s.smyQ.trim();
@@ -6231,7 +6238,8 @@ class Component extends DCLogic {
       smyGenerate: () => this.smyGo(s.smyArea || ''), smyClearOn: n > 0,
       // the filter and date sheets
       shSmyF: s.sheet === 'smyf', smyOptQ:s.smyOptQ, onSmyOptQ:e => this.setState({ smyOptQ:e.target.value }),
-      smyFNone: !fKey || optionRows.length ? '' : optionQuery ? 'No matching options.' : !s.smyOpts ? 'Loading filter options…' : fKey === 'topic' ? 'No topics available' : 'No options available.',
+      smyFNone: !fKey || s.smyOpts?.failed?.includes(fKey) || optionRows.length ? '' : optionQuery ? 'No matching options.' : !s.smyOpts ? 'Loading filter options…' : fKey === 'topic' ? 'No topics available' : 'No options available.',
+      smyFRetryOn:!!s.smyOpts?.failed?.includes(fKey), smyFRetryGo:() => { this._smyOptsFor = null; this.setState({ smyOpts:null }); this.loadSummaries(); },
       smyFOpts: fKey ? [{ label:({ conferenceTag:'All tags', topic:'All topics', representativeName:'All HCPs', teamEmails:'All members' })[fKey], ...box(allTicked), team:'', teamBg:'#fff', teamFg:'#fff',
         go: () => this.smySetFilter({ [fKey]: allTicked ? [] : ['all', ...choices.map(([v]) => v)] }) },
         ...optionRows.map(([v, label, team]) => ({ label, ...box(cur.includes(v)), team, teamBg:team === 'Medical' ? '#E7ECFA' : '#E3F5EC', teamFg:team === 'Medical' ? '#22409F' : '#1C7A4E',
@@ -6488,7 +6496,6 @@ class Component extends DCLogic {
   // Insights puts back the rep's unsaved typed insight when the sheet opens blank on typed notes, within 7 days
   // (AddInsightSheet.tsx:1593-1640); opened for a doctor, it starts fresh and the kept one waits
   openInsight(who, mode, hco, page) {
-    if(this.acct().fieldPro && WORKSPACE.personalScopeRestricted)return this.toast('Visit logging is unavailable in this company context because the notes service does not identify a company.');
     this.dropRec();
     const A = this.acct(), m = mode === 'record' && !A.record ? 'notes' : mode || 'notes';
     const kept = !A.fieldPro && m === 'notes' && !(who || []).length && !hco ? this.state.drafts.find(d => d.auto) : null;
@@ -8909,6 +8916,15 @@ class Component extends DCLogic {
     if (!id) return;
     if (SERVICE.runSheet) SERVICE.runSheet.open(id, this.runUi(id), () => { if (!this._gone) this.setState({}); });
   }
+  // every stop on the route, read ahead from the next one on so each opens drawn (SERVICE.predictRoute: one stop at a time, never an AI brief),
+  // asked again only when the route, the stop the rep is at or the service changes
+  loadRouteAhead() {
+    const s = this.state;
+    if (!SERVICE.predictRoute || (s.route === this._aheadRoute && s.runIdx === this._aheadAt && SERVICE.predictRoute === this._aheadTo)) return;
+    this._aheadRoute = s.route; this._aheadAt = s.runIdx; this._aheadTo = SERVICE.predictRoute;
+    const list = this.groups().flatMap(g => g.ids), at = Math.max(0, Math.min(s.runIdx || 0, list.length - 1));
+    SERVICE.predictRoute([...list.slice(at), ...list.slice(0, at)].map(id => (HCPS[id] ? { kind:'hcp', id } : HCOS[id] ? { kind:'hco', id } : null)).filter(Boolean));
+  }
   // who Record tags: the doctor on screen, or the one at the current visit
   onScreenDoc() {
     const s = this.state, top = s.stack[s.stack.length - 1];
@@ -9110,8 +9126,8 @@ class Component extends DCLogic {
       : tab === 'shared' ? shared.map(e => row({ nm:e.name, sub:e.group, c1:e.sharedBy, c2:e.when, size:e.size, badge:e.missing ? 'Removed' : e.unresolved ? 'Checking…' : 'Shared', tone:e.missing || e.unresolved ? '' : 'new', op:e.missing ? .5 : 1, go: () => e.missing ? null : this.sheet('report', 's:' + e.id) }))
       : s.reports.map(r => r.busy ? row({ nm:nameOf(r), c1:'You', c2:'Usually 3–5 minutes', size:'—', badge:'Generating', tone:'run', go: () => this.sheet('report', 'job') })
         : row({ nm:nameOf(r), sub:r.group, c1:'You', c2:r.when || r.date, size:r.size || '—', badge:'Ready', tone:'ok', go: () => this.sheet('report', String(r.id)) }));
-    const msg = RV.scopeWarning || (tab === 'mine' ? (RV.loading ? 'Loading your reports…' : RV.failed ? 'Your reports could not be loaded. Reload the page to try again.' : '')
-      : tab === 'shared' ? (RV.loading ? 'Loading shared reports…' : shared.length ? '' : 'Nobody has shared a report with you yet.') : '');
+    const msg = (tab === 'mine' ? (RV.loading ? 'Loading your reports…' : RV.failed ? 'Your reports could not be loaded. Try again.' : '')
+      : tab === 'shared' ? (RV.loading ? 'Loading shared reports…' : RV.sharedFailed ? 'Shared reports could not be loaded. Try again.' : shared.length ? '' : 'Nobody has shared a report with you yet.') : '');
     return {
       repEyebrow: RV.eyebrow, repSub: tab === 'emails' ? 'Emails written for your HCPs, one row per batch. Open one to fill in its blanks and download it for a mail merge.' : 'One PDF per account. Shared links open in DocNexus.',
       repTabs: [['mine', 'My reports', s.reports.length], ['shared', 'Shared with me', shared.length], ...(jobs ? [['emails', 'Batch email jobs', jobs.length]] : [])]
@@ -9119,6 +9135,7 @@ class Component extends DCLogic {
       repH1: tab === 'emails' ? 'PURPOSE' : 'ACCOUNT', repH2: tab === 'shared' ? 'SHARED BY' : 'CREATED', repH3: tab === 'emails' ? 'EMAILS' : 'SIZE',
       repRows: msg ? (tab === 'mine' ? rows.filter((r, i) => s.reports[i].busy) : []) : rows,
       repMsg: msg, repMsgOn: !!msg,
+      repRetryOn:!RV.loading && (tab === 'mine' ? RV.failed : tab === 'shared' && RV.sharedFailed), repRetryGo:() => this.retryLoad(), repRetryLabel:s.retrying ? 'Trying again…' : 'Try again',
       repEmptyMine: tab === 'mine' && !msg && !finished.length && !running, repEmptyEmails: tab === 'emails' && !rows.length,
     };
   }
@@ -9264,8 +9281,8 @@ class Component extends DCLogic {
 
   // `more` rides on the page's entry: `cov` marks a page opened from the Territory coverage sheet, so Back reopens the sheet; `from` marks a
   // doctor's page opened from a hospital's page (its HCP rows, the people on its cards), whose Also visit starts at that hospital (live.open)
-  go(s, id, more) { if (s === 'hco' && !this.acct().fieldPro) return; this.setState(st => ({ stack: [...st.stack, { s, id, ...more }], sheet:null,pSeg:'overview',hPeoplePage:0,hDestPage:0,hcoAddFailed:null })); }
-  replaceTop(s, id) { this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
+  go(s, id, more) { if (s === 'hco' && !this.acct().fieldPro) return; if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack, { s, id, ...more }], sheet:null,pSeg:'overview',hPeoplePage:0,hDestPage:0,hcoAddFailed:null })); }
+  replaceTop(s, id) { if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
   setTab(t, extra) { if (t !== 'ask') this.stopListening(); if (t === 'insights' && this.acct().sphere) t = 'activity'; this.setState({ tab: t, stack: [], sheet: null, ...(extra || {}) }); }
   sheet(sheet, data) { this._sheetVersion=(this._sheetVersion || 0)+1; this.setState({ sheet, sheetData: data == null ? null : data }); }
   toggleTargetMetrics() {
@@ -10243,15 +10260,19 @@ class Component extends DCLogic {
       const yoyN = h.listYoyN == null ? h.yoyN : h.listYoyN;
       const volume = { k:WORKSPACE.metric || 'PROCEDURES', v:h.listProc || h.proc, c:'#0B1220' }, yoy = { k:'YOY', v:h.listYoy || h.yoy, c:yoyN < 0 ? '#A94D1B' : '#1C7A4E' };
       const opportunity = !WORKSPACE.companyId || WORKSPACE.explore?.opportunity ? { k:'OPPORTUNITY', v:h.opp, c:'#22409F' } : null;
-      const left = h.leftN, measured = Number.isFinite(left) && left >= 0 && left <= 100;
-      const leftLabel = has(h.left) ? h.left : sharePct(left);
-      const stayedLabel = has(h.stayed) ? h.stayed : sharePct(100 - left);
+      // an account its own page has measured since (the page's live leakage and market reads) shows those here until the store has them
+      const pl = Number.isFinite(h.leftN) ? null : h.profileLeak;
+      const left = pl ? pl.leftN : h.leftN, measured = Number.isFinite(left) && left >= 0 && left <= 100;
+      const leftLabel = !pl && has(h.left) ? h.left : pl && has(pl.left) ? pl.left : sharePct(left);
+      const stayedLabel = !pl && has(h.stayed) ? h.stayed : pl && has(pl.stayed) ? pl.stayed : sharePct(100 - left);
+      const shareV = has(h.share) ? h.share : h.profileMarket?.share || h.share;
+      const leakV = has(h.leak) ? h.leak : pl?.leak, leakFrom = has(h.leak) ? h.leakFrom : pl?.since;
       const split = leakCols && measured ? { stayed:(100 - left) + '%', left:left + '%', out:leftLabel + ' out', label:'STAYED / LEFT · ' + stayedLabel + ' stayed · ' + leftLabel + ' left' } : null;
       const lead = opportunity && has(opportunity.v) ? opportunity : volume;
       const stats = WORKSPACE.drugAccount
         ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }, yoy, { k:'CHANGE', v:h.delta, c:yoy.c }, { k:'340B', v:h.is340b, c:'#0B1220' }]
-        : [...(lead === opportunity ? [volume] : []), ...(leakCols ? [{ k:'SHARE', v:h.share, c:'#0B1220' }] : []), yoy];
-      const charges = leakCols && has(h.leak) ? h.leak + ' leaking' + (h.leakFrom ? ' since ' + h.leakFrom : '') : '';
+        : [...(lead === opportunity ? [volume] : []), ...(leakCols ? [{ k:'SHARE', v:shareV, c:'#0B1220' }] : []), yoy];
+      const charges = leakCols && has(leakV) ? leakV + ' leaking' + (leakFrom ? ' since ' + leakFrom : '') : '';
       return accountCard(lead,stats,{ split,charges,showMetrics:true,context });
     };
     const hcpFigureMetrics = p => [{ k:measure, v:or(p.claims), c:'#0B1220' }, { k:'YOY', v:or(p.yoy), c:!has(p.yoy) ? '#5B6478' : p.yoyN < 0 ? '#A94D1B' : '#1C7A4E' },
@@ -10542,7 +10563,7 @@ class Component extends DCLogic {
     const viewsOpen = s.sheet === 'views';
     const viewPickLabel = WORKSPACE.viewLabel || 'Default view';
     const openViews = () => this.sheet(viewsOpen ? null : 'views');
-    const reportsShortcutOn = !ins && (!!SH.reports || !!SERVICE.runLeakage || !!WORKSPACE.reportsView?.scopeWarning);
+    const reportsShortcutOn = !ins && (!!SH.reports || !!SERVICE.runLeakage);
     const openReports = () => { this.setState({ repTab:'mine' }); this.go('reports'); };
     const pickerRows = PICKS.filter(p => s.sheet === 'views' ? p.action === 'view' : p.action !== 'view');
     // Explore's Specialty chips (the website's SpecialtySwitch, in its words): All codes, then each procedure type, several on at once.
@@ -10585,7 +10606,6 @@ class Component extends DCLogic {
         go:() => this.retryLoad(), goLabel:s.retrying ? 'Trying again…' : 'Try again' })] : [];
     const xNotes = [...loadNote, ...keptNote, ...partialTargets, ...(!exploreMode ? [] : [
       ...(WORKSPACE.explore.national ? [note(' This target list has no assigned geographic area. Explore across all 50 states and DC, or use State to narrow the results.', { lead:'National · United States.' })] : []),
-      ...(xv && xv.unreadZips > 0 ? [note('Its ' + xv.unreadZips.toLocaleString('en-US') + ' ZIP ' + (xv.unreadZips === 1 ? 'code isn’t' : 'codes aren’t') + ' read here: Field Pro lists a territory that has states by its states.')] : []),
       ...(xv && xv.status === 'ready' && xv.marks === 'failed' ? [note(xHcp ? 'Targeting status couldn’t be loaded. HCP activity is still shown.' : 'Target status couldn’t be loaded. Organization activity is still shown.',
         { bg:'#FDF4EE', hasGo:!!AUTH.refreshWorkspace, go:() => AUTH.refreshWorkspace?.() })] : []),
     ])];
@@ -10599,7 +10619,9 @@ class Component extends DCLogic {
       : xs.found ? ' · more by that name across ' + xv.where + ', but none match these filters' : ' · none more by name across ' + xv.where;
     const xFoot = xv && xv.status === 'ready' && xv.total > 0 ? rangeOf(xv.page, xv.pageSize || TARGET_PAGE_SIZE, xv.total) + ' ' + xv.noun
       + (xv.filtered ? ' · filtered from ' + xTop : '') + ' · ' + (xv.capped ? 'the top ' + xTop + ' by ' + xv.unit : 'with ' + xv.unit) + ' ' + xIn
-      + ' · ' + xv.group + ' · ' + xv.year + xSearch : '';
+      + ' · ' + xv.group + ' · ' + xv.year + xSearch
+      // a territory with states and ZIP codes is listed by its states: said here, at the foot, not as a banner over the list
+      + (xv.unreadZips > 0 ? ' · its ' + xv.unreadZips.toLocaleString('en-US') + ' ZIP ' + (xv.unreadZips === 1 ? 'code isn’t' : 'codes aren’t') + ' read: Field Pro lists a territory that has states by its states' : '') : '';
 
     // hco / hcp detail
     const hId = scr === 'hco' ? top.id : activeOnly ? null : Object.keys(HCOS)[0];
@@ -10923,6 +10945,8 @@ class Component extends DCLogic {
       spec: s.spec, sortNow, openFilter: () => this.sheet('filter'),
       groupsChip: cgOn.length + (cgOn.length === 1 ? ' group · ' : ' groups · ') + cgOn.reduce((n, g) => n + g.codes, 0) + (cgOn.reduce((n, g) => n + g.codes, 0) === 1 ? ' code' : ' codes'),
       targetWeekdayPages:this._targetWeekdayPages,
+      profileHints:!ins && scr === 'targets' && !s.sheet && !openingTargets && !workspaceFailed
+        ? pageRows.slice(0,2).map(row => ({ kind:s.kind,id:row.id || row.npi })).filter(row => !!row.id) : [],
       targetItems: targetCards.map(t => ({ prio:'', prioTip:'', rmOn:false, insRmOn:false, rmGo:() => {}, ...t, rmLabel:'Remove ' + t.name + (ins ? ' from this list' : ' from your list'), rmTitle: ins ? 'Remove from list' : 'Remove from your list',
         profileLabel:'Open ' + t.name, routeLabel:(t.addLabel === 'Add' ? 'Add to route' : t.addLabel) + (t.addIcon === '✓' ? ', ' : ' ') + t.name,
         leadingOnly:!!t.hcoCard && !t.hcoCard.showMetrics,
@@ -11045,7 +11069,8 @@ class Component extends DCLogic {
       hDestOn:hDestOnNow, hDestUnit:hDestUnit === 'case' ? 'CASES' : 'PROCEDURES',
       // BILLED only for a procedure group whose destinations carry charges (AccountParts.tsx:380-397); "—" for one without
       hDestBilledOn:hDestBilled,
-      hDests:hDestAll.slice(hDestPage * hDestSize, (hDestPage + 1) * hDestSize).map((d, i) => ({ rank:hDestPage * hDestSize + i + 1, name:d.name, place:d.place, count:d.count.toLocaleString('en-US'), billedOn:hDestBilled, billed:d.billed || '—', share:hSharePct(d.count, hDestTotal) })),
+      hDests:hDestAll.slice(hDestPage * hDestSize, (hDestPage + 1) * hDestSize).map((d, i) => ({ rank:hDestPage * hDestSize + i + 1, name:d.name, place:d.place, count:d.count.toLocaleString('en-US'), billedOn:hDestBilled, billed:d.billed || '—', share:hSharePct(d.count, hDestTotal),
+        figures:d.count.toLocaleString('en-US') + ' ' + hDestUnit + (d.count === 1 ? '' : 's') + (hDestBilled && d.billed ? ' · ' + d.billed + ' billed' : '') })),
       hDestFoot:'Share is of the ' + hDestAll.length.toLocaleString('en-US') + ' destination' + (hDestAll.length === 1 ? '' : 's') + ' on file.',
       hDestPaged:hDestPages > 1,
       hDestRange:(hDestPage * hDestSize + 1).toLocaleString('en-US') + '–' + Math.min(hDestAll.length, (hDestPage + 1) * hDestSize).toLocaleString('en-US') + ' of ' + hDestAll.length.toLocaleString('en-US'),
@@ -11234,11 +11259,13 @@ class Component extends DCLogic {
       runPos: (idx + 1) + ' OF ' + Math.max(runList.length, 1),
       runDirectionsOn:!!runUrl,runDirections:() => this.openDirections(runUrl),
       rc: C.isHco
-        ? { ...C, stopN, hcoName:runPlace?.name || CH.name, sub: [CH.type,runPlace?.city].filter(Boolean).join(' · '), open: 'Meet the team at ' + CH.name + ' and find out who sends patients elsewhere.', brief: !has(CH.left) ? '' : CH.left + ' of cases leave the account' + (CH.leakN > 0 ? ', ' + CH.leak + ' billed elsewhere ' + (CH.leakFrom ? 'since ' + CH.leakFrom : 'over all years on file') : '') + '.' }
+        ? { ...C, stopN, hcoName:runPlace?.name || CH.name, sub: [CH.type,runPlace?.city].filter(Boolean).join(' · '), open: 'Meet the team at ' + CH.name + ' and find out who sends patients elsewhere.', brief: !has(leftShown(CH)) ? '' : leftShown(CH) + ' of cases leave the account' + (CH.leakN > 0 ? ', ' + CH.leak + ' billed elsewhere ' + (CH.leakFrom ? 'since ' + CH.leakFrom : 'over all years on file') : !has(CH.left) && has(CH.profileLeak?.leak) ? ', ' + CH.profileLeak.leak + ' billed elsewhere' + (CH.profileLeak.since ? ' since ' + CH.profileLeak.since : '') : '') + '.' }
         : { ...C, npi:C.id, stopN, hcoName:runPlace?.name || CH.name,
         sub: ins ? C.spec + ' · ' + (cLast.n >= 999 ? 'not met yet' : 'last met ' + cLast.label) : [C.spec, SH.lightest !== false && has(C.day) ? 'lightest day ' + C.day : ''].filter(Boolean).join(' · '),
         ...(ins ? { open:C.iOpen, brief:C.iBrief } : {}) },
-      rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:CH.proc, c:'#0B1220' }, { k:'YOY', v:CH.yoy, c: CH.yoyN < 0 ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:CH.left, c:'#A94D1B' }]
+      // the objective is the hospital's and an Insights doctor's; a Field Pro doctor's stop has none, so it opens on the figures
+      rcObjectiveOn: C.isHco || (ins && !!(C.iOpen || C.iBrief)), rcStatsLine: C.isHco || (ins && !!(C.iOpen || C.iBrief)) ? '1px solid #EEF1F7' : '0',
+      rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:CH.proc, c:'#0B1220' }, { k:'YOY', v:CH.yoy, c: CH.yoyN < 0 ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:leftShown(CH), c:'#A94D1B' }]
         : ins
         ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' }]
         : [{ k:WORKSPACE.hcpMetric || 'CLAIMS', v:or(C.claims), c:'#0B1220', on:SH.claims }, { k:'YOY', v:or(C.yoy), c: C.yoyN < 0 ? '#A94D1B' : '#1C7A4E', on:SH.claims },
@@ -11323,7 +11350,7 @@ class Component extends DCLogic {
       actQ: s.actQ, onActQ: e => this.setState({ actQ:e.target.value, myPage:0 }), hasActQ: !!s.actQ, clearActQ: () => this.setState({ actQ:'', myPage:0 }),
       actHint: ins ? (TRON ? 'Search HCP, quote text, file…' : 'Search by HCP name, file name, or content...') : 'Search notes or HCPs',
       // while the first read is on its way, the website shows its loader, not the empty list
-      actStatus: !ins && WORKSPACE.personalScopeRestricted ? 'Company-specific activity is unavailable for this sign-in until the notes service can identify the company.' : TRON ? MY.status : ins ? (MY.shown.length || (!s.actQ.trim() && s.drafts.some(d => !d.auto)) ? '' : (this.props || {}).loading ? 'Loading…' : 'No insights found')
+      actStatus: TRON ? MY.status : ins ? (MY.shown.length || (!s.actQ.trim() && s.drafts.some(d => !d.auto)) ? '' : (this.props || {}).loading ? 'Loading…' : 'No insights found')
         : !s.actQ.trim() ? (actShown.length || s.drafts.some(d => !d.auto) ? '' : 'No ' + W.many.toLowerCase() + ' yet.') : !actShown.length ? 'Nothing matches “' + s.actQ.trim() + '”.' : '',
       myReadErrorOn:TRON && !!s.trErr, myReadError:s.trErr || '', myReadRetry:() => { this._trKey = null; this.loadTranscripts(); },
       myOn: ins, myHeadOn: ins && !TRON, myActs: TRON ? MY.acts : [], myCount: ins ? MY.shown.length + ' insights' : '',
@@ -11415,7 +11442,7 @@ class Component extends DCLogic {
       ...this.emailVals(),
       meSub: [ins ? A.name : WORKSPACE.company || A.name, ins ? tlist.name : territoryName, !ins && WORKSPACE.unitLabel ? 'Unit: ' + WORKSPACE.unitLabel : '', WORKSPACE.viewLabel].filter(Boolean).join(' · '),
       meRows: [
-        ...(reportsShortcutOn ? [{ icon:'▤', label:'Reports', meta:WORKSPACE.reportsView?.scopeWarning ? 'Unavailable in this context' : s.reports.filter(r => !r.busy).length + ' ready' + (s.reports.some(r => r.busy) ? ' · generating' : ''), go:openReports }] : []),
+        ...(reportsShortcutOn ? [{ icon:'▤', label:'Reports', meta:s.reports.filter(r => !r.busy).length + ' ready' + (s.reports.some(r => r.busy) ? ' · generating' : ''), go:openReports }] : []),
         ...(ME.staff ? [{ icon:'⇄', label:'Account', meta:(PICKS.find(p => ME.pick ? p.id === ME.pick : p.account === s.account) || A).name, go: () => this.sheet('account') }] : []),
         ...(canChangeView ? [{ icon:'▤', label:'Workspace view', meta:viewPickLabel, go:openViews }] : []),
         { icon:'▤',label:'Privacy policy',meta:'docnexus.ai',go:() => this.openPrivacy() },
