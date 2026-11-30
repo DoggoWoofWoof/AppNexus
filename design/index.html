@@ -6352,8 +6352,11 @@ class Component extends DCLogic {
     if (!ids.length) return;
     const valueKey = JSON.stringify(ids);
     if (s.omMoney?.key === valueKey && s.omMoney.search === key) return;
+    // the read's own ticket, not this.state: a kept copy answers at once, before React has applied the 'loading' set here,
+    // and a check of this.state then dropped the answer and nothing asked again (the Map said "Loading billed charges…" for good)
+    const ticket = this._omMoneyTicket = {};
     this.setState({ omMoney:{ key:valueKey, search:key, status:'loading' } });
-    const current = () => mine() && this.state.omMoney?.key === valueKey && this.state.omMoney.search === key;
+    const current = () => mine() && this._omMoneyTicket === ticket && SERVICE.opportunity === service;
     service.values(ids).then(values => { if (current()) this.setState({ omMoney:{ key:valueKey,search:key,status:'ready',values } }); }, () => {
       if (current()) this.setState({ omMoney:{ key:valueKey,search:key,status:'failed' } });
     });
@@ -10340,9 +10343,14 @@ class Component extends DCLogic {
         const own = hcp ? row.hcp : row.hco, kept = hcp ? HCPS[row.id] : HCOS[row.id];
         // Explore's measured row owns its current/prior figures. A saved/profile entry may have another snapshot;
         // it supplies only the photo and all-claims weekday, never a count or growth rate from that snapshot.
+        // A hospital the table met first with no figures of its own (a route stop's place, a page's link) shows the row's measured
+        // figures, with what its own page measured since; the book's entry keeps its own, as My targets shows them.
+        const bare = !hcp && own && kept && kept !== own && !kept.mine && !has(kept.proc) && !has(kept.opp);
         const entity = hcp && own ? { ...own, photo:own.photo || kept?.photo,
           day:has(own.day) ? own.day : kept?.day || '—', dayL:has(own.dayL) ? own.dayL : kept?.dayL || '—' }
-          : xv.narrowed || kept?.narrowed ? own || kept : kept || own;
+          : xv.narrowed || kept?.narrowed ? own || kept
+          : bare ? { ...own, photo:own.photo || kept.photo, profileLeak:kept.profileLeak, profileMarket:kept.profileMarket, profileOpp:kept.profileOpp }
+          : kept || own;
         if (!entity) return [];
         const here = row.tone === 'here', adding = !!(s.exAdding || {})[listId + '|' + row.id];
         return [{
@@ -10681,6 +10689,11 @@ class Component extends DCLogic {
     const idx = Math.min(s.runIdx, Math.max(runList.length - 1, 0));
     const curId = !activeOnly || isRun ? runList[idx] || Object.keys(HCPS)[0] : null;
     const C = curId ? this.stopOf(curId) : NO_HCP, CH = HCOS[C.hco] || NO_HCO;
+    // a doctor's stop shows what the doctor's page measured once it has (the route reads it ahead), the book's row until then
+    const cFig = C.profileClaims != null ? { claims:C.profileClaims, yoy:C.profileYoy, down:/^[-−]/.test(String(C.profileYoy ?? '')) } : { claims:C.claims, yoy:C.yoy, down:C.yoyN < 0 };
+    // a hospital's stop shows the figures its page shows (the route reads the page ahead), so a stop the table only knows by name has them too
+    const hFig = CH.metric === 'PROCEDURES' ? { v:CH.proc, yoy:CH.yoy, down:CH.yoyN < 0 }
+      : { v:CH.profileVolume ?? CH.proc, yoy:CH.profileYoy ?? CH.yoy, down:CH.profileYoy != null ? /^[-−]/.test(String(CH.profileYoy)) : CH.yoyN < 0 };
     // Call, on a doctor with a number; an account stop has none to call
     const runCallOn = !C.isHco && has(C.phone);
     const runPlace = curId && SERVICE.routeStop ? this.routePlaceOf(curId) : null;
@@ -10801,15 +10814,17 @@ class Component extends DCLogic {
     const hBriefAll = H.visitBrief?.sections || [], hBriefMore = this.moreOf('hco:' + H.id + '|brief|more', cardHidden(hBriefAll, CARD_LIMITS.brief));
     const hCapAll = H.profileCapacity || [], hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
     const hProfile = { ...H,...H.profileLeak,share:H.profileMarket?.share ?? H.share };
+    // a tile still being read says so (…), as the website's skeleton does, not "—", which says there is none
+    const hMarketWait = !H.profileMarket && !has(H.share) && CODE_GROUPS.length > 0 && !String(H.id).startsWith('org:');
     const hVolume = H.metric === 'PROCEDURES' ? H.proc : H.profileVolume ?? H.proc;
     const hGrowth = H.metric === 'PROCEDURES' ? H.yoy : H.profileYoy ?? H.yoy;
     // the account's own start year, as its website page writes it
     const hLeakFrom = H.profileLeak ? H.profileLeak.since : H.leakFrom, hLeakPeriod = hLeakFrom ? 'since ' + hLeakFrom : 'all years on file';
     const hcoStats = WORKSPACE.drugAccount ? [] : [
-      { k:H.metric || WORKSPACE.metric || 'PROCEDURES',v:hVolume,s:has(hGrowth) ? hGrowth + ' vs ' + (pYear - 1) : String(pYear),c:'#0B1220' },
-      { k:'LEFT THE ACCOUNT',v:hProfile.left,s:'all cohort codes · ' + pYear,c:'#A94D1B' },
+      { k:H.metric || WORKSPACE.metric || 'PROCEDURES',v:hVolume,s:has(hGrowth) && has(hVolume) && hVolume !== '…' ? hGrowth + ' vs ' + (pYear - 1) : String(pYear),c:'#0B1220' },
+      { k:'LEFT THE ACCOUNT',v:!has(hProfile.left) && hLeakWait ? '…' : hProfile.left,s:'all cohort codes · ' + pYear,c:'#A94D1B' },
       { k:'OPPORTUNITY',v:H.opp === '—' && H.profileOpp ? H.profileOpp : H.opp,s:'billed charges · ' + pYear,c:'#22409F' },
-      { k:'IN-RADIUS SHARE',v:hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + ' miles',c:'#0B1220' },
+      { k:'IN-RADIUS SHARE',v:hMarketWait ? '…' : hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + ' miles',c:'#0B1220' },
       ...(has(hProfile.leak) ? [{ k:'LEAKING $',v:hProfile.leak,s:'billed charges of cases that left · ' + hLeakPeriod,c:'#A94D1B' }] : []),
     ];
     // the book is still being read, so whether this account is a target is not known yet
@@ -10838,7 +10853,8 @@ class Component extends DCLogic {
         s:pTarget.advocacy ? ((A.advLabels || [])[pTarget.advocacy - 1] || '') + ' · ' + pTarget.advocacy + '/5' : 'Not scored',
         tip:pTarget.advocacy ? 'Advocacy ' + pTarget.advocacy + '/5, same value as the congress deck' : 'Not scored' }] : []),
     ].map(x => statTile({ tip:x.k, ...x })) : [];
-    // a doctor with no target: the account's own figures
+    // a doctor with no target: the account's own figures. A figure the page is still reading says "…", as the website's skeleton does, not "—" (none)
+    const pRead = v => has(v) ? v : P.profileReading ? '…' : '—';
     const pStats = (pTarget ? [] : ins ? [
       A.adv ? { k:'ADVOCACY', v: pAdv ? pAdv + ' / 5' : '—', s: pAdv ? (A.advLabels ? A.advLabels[pAdv - 1] : 'last rated ' + pLast.label) : 'not rated yet', c:advC(pAdv) }
         : { k:'LAST MEETING', v: pLastV ? pLastV.type.split(' · ')[0] : '—', s: pLastV ? pLastV.topic : 'none logged', c:'#0B1220', on: SH.lastMeeting },
@@ -10849,9 +10865,9 @@ class Component extends DCLogic {
       { k:(WORKSPACE.hcpMetric || 'CLAIMS').toUpperCase(),v:or(P.profileClaims ?? (profileMetrics ? '…' : P.claims)),v2:has(profileGrowth) && P.profileClaims != null ? ' ' + profileGrowth : '',
         tip:has(P.profileClaims) ? profileGrowth + ' vs ' + (pYear - 1) : 'Not measured',
         s:['in ' + pYear,P.profilePrior != null ? P.profilePrior.toLocaleString('en-US') + ' in ' + (pYear - 1) : ''].filter(Boolean).join(' · '),c:'#0B1220',on:SH.claims },
-      { k:P.profileBusiest ? 'BUSIEST DAY' : 'LIGHTEST WEEKDAY', v:or(P.dayL), tip:has(P.dayL) ? '' : 'No weekday data', s:has(P.dayL) ? (P.profileBusiest ? 'most visits' : 'fewest visits') + ', all claims · ' + pYear : 'visits by weekday', c:'#22409F', on: SH.lightest },
-      { k:WORKSPACE.topCodeLabel || 'TOP CODE',v:or(P.top),tip:has(P.top) ? '' : 'No volume in these codes',s:P.profileTopDetail || 'their largest code in ' + pYear,c:'#0B1220',on:SH.topCode },
-      { k:'REFERRED IN', v:or(P.ref), tip:has(P.ref) ? '' : 'No referral data on file', s:has(P.ref) && P.refOn ? P.refOn : 'referrals to them', c:'#0B1220', on: SH.referred }
+      { k:P.profileBusiest ? 'BUSIEST DAY' : 'LIGHTEST WEEKDAY', v:pRead(P.dayL), tip:has(P.dayL) || P.profileReading ? '' : 'No weekday data', s:has(P.dayL) ? (P.profileBusiest ? 'most visits' : 'fewest visits') + ', all claims · ' + pYear : 'visits by weekday', c:'#22409F', on: SH.lightest },
+      { k:WORKSPACE.topCodeLabel || 'TOP CODE',v:pRead(P.top),tip:has(P.top) || P.profileReading ? '' : 'No volume in these codes',s:P.profileTopDetail || 'their largest code in ' + pYear,c:'#0B1220',on:SH.topCode },
+      { k:'REFERRED IN', v:pRead(P.ref), tip:has(P.ref) || P.profileReading ? '' : 'No referral data on file', s:has(P.ref) && P.refOn ? P.refOn : 'referrals to them', c:'#0B1220', on: SH.referred }
     ]).filter(x => x.on !== false).map(statTile);
     const pStatTiles = pTarget ? pTStats : pStats;
     const pStatsMore = this.moreOf('hcp:' + pId + '|stats|more', cardHidden(pStatTiles, CARD_LIMITS.stats));
@@ -11266,10 +11282,10 @@ class Component extends DCLogic {
         ...(ins ? { open:C.iOpen, brief:C.iBrief } : {}) },
       // the objective is the hospital's and an Insights doctor's; a Field Pro doctor's stop has none, so it opens on the figures
       rcObjectiveOn: C.isHco || (ins && !!(C.iOpen || C.iBrief)), rcStatsLine: C.isHco || (ins && !!(C.iOpen || C.iBrief)) ? '1px solid #EEF1F7' : '0',
-      rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:CH.proc, c:'#0B1220' }, { k:'YOY', v:CH.yoy, c: CH.yoyN < 0 ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:leftShown(CH), c:'#A94D1B' }]
+      rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:or(hFig.v), c:'#0B1220' }, { k:'YOY', v:or(hFig.yoy), c: hFig.down ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:or(leftShown(CH)), c:'#A94D1B' }]
         : ins
         ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' }]
-        : [{ k:WORKSPACE.hcpMetric || 'CLAIMS', v:or(C.claims), c:'#0B1220', on:SH.claims }, { k:'YOY', v:or(C.yoy), c: C.yoyN < 0 ? '#A94D1B' : '#1C7A4E', on:SH.claims },
+        : [{ k:WORKSPACE.hcpMetric || 'CLAIMS', v:or(cFig.claims), c:'#0B1220', on:SH.claims }, { k:'YOY', v:or(cFig.yoy), c: cFig.down ? '#A94D1B' : '#1C7A4E', on:SH.claims },
           { k:'REFERRED IN', v:or(C.ref), c:'#0B1220', on:SH.referred }].filter(x => x.on !== false),
       runEnd: () => this.replaceTop('summary'),
       runCallOn,
