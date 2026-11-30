@@ -6490,10 +6490,11 @@ class Component extends DCLogic {
     };
   }
   insPerOf(s = this.state) { return this.acct().fieldPro || s.insNoHcp || s.insWho.length < 2 ? [] : s.insWho.map(id => [id, String((s.insPer || {})[id] || '').trim()]).filter(x => x[1]); }
-  insFresh(who, A = this.acct()) { return { insNoHcp:false, insGen:[this.genNew()], insGenPrev:null, insGenBusy:'', insGenErr:'', insWho: who, insWhoQ:'', insWhoRows:[], insWhoWait:false, insWhoErr:false, insAdv:{}, insNote:'', insPer:{}, insTopics:[], insType: A.fieldPro ? A.meetTypes[0] : '', insLive:'', insConv:'', insArea: A.areas ? Object.keys(A.areas)[0] : null, insQtr:{}, insSubs:[], insStage:'Observation', insPrio:'Low', insTags:[], insFile:null, insSource:null, insTried:false, insConfName:'', insPickMore:false, insRec:false, insDiscardAsk:false, insPaused:false, insSecs:0, insMode:'notes',
+  insFresh(who, A = this.acct(), key = this.newInsKey()) { return { insNoHcp:false, insGen:[this.genNew()], insGenPrev:null, insGenBusy:'', insGenErr:'', insWho: who, insWhoQ:'', insWhoRows:[], insWhoWait:false, insWhoErr:false, insAdv:{}, insNote:'', insPer:{}, insTopics:[], insType: A.fieldPro ? A.meetTypes[0] : '', insLive:'', insConv:'', insArea: A.areas ? Object.keys(A.areas)[0] : null, insQtr:{}, insSubs:[], insStage:'Observation', insPrio:'Low', insTags:[], insFile:null, insSource:null, insTried:false, insConfName:'', insPickMore:false, insRec:false, insDiscardAsk:false, insPaused:false, insSecs:0, insMode:'notes',
     insDateN:0, insVendor:null, insVendorSub:null, insVendorName:'', insCount:'', insConf:null, insHco:null, insPage:null, insDraft:null,
-    insKey: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), insRef:null, insMedia:null, insFiles:[], insUpBusy:false, insUpErr:'', insBusy:false, insClip:null,
+    insKey: key, insRef:null, insMedia:null, insFiles:[], insUpBusy:false, insUpErr:'', insBusy:false, insClip:null,
     insLinkOpen:false, insLinkText:'', insLinks:[], insTitle:'', insImpMode:'separate', insReview:false, insCaps:null, insCapErr:false, insMuted:false }; }
+  newInsKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   // `onPage`: opened on that doctor's own page, so Field Pro's visit is at their top site (insSave)
   openLog(id, onPage) { this.openInsight(id ? [id] : [], 'notes', null, onPage ? id : null); }
   // always a fresh form; hco is the account it was opened from, whose doctors come first in the picker; page is the doctor whose page it was opened on
@@ -6505,8 +6506,11 @@ class Component extends DCLogic {
     const kept = !A.fieldPro && m === 'notes' && !(who || []).length && !hco ? this.state.drafts.find(d => d.auto) : null;
     const fresh = kept && Date.now() - (kept.at || 0) <= AUTO_DAYS * 864e5;
     this._autoText = fresh ? JSON.stringify(kept.form) : null;
-    this.setState(st => ({ ...this.insFresh(who), insHco: hco || null, insPage: page || null, ...(fresh ? { ...kept.form, insDraft:null } : {}), sheet:'insight', sheetData:null, insMode: m,
+    // the key is made here, not when React applies the form, and handed back: recordNow starts on it straight away
+    const key = (fresh && kept.form.insKey) || this.newInsKey();
+    this.setState(st => ({ ...this.insFresh(who, A, key), insHco: hco || null, insPage: page || null, ...(fresh ? { ...kept.form, insDraft:null } : {}), sheet:'insight', sheetData:null, insMode: m,
       ...(kept && !fresh ? { drafts: st.drafts.filter(d => !d.auto) } : {}) }));
+    return key;
   }
   // Capture uses the authenticated team; a slow/failed check never shows another team's topics.
   readCapture(force) {
@@ -8942,17 +8946,22 @@ class Component extends DCLogic {
     const who = this.onScreenDoc();
     if (!this.acct().record) return this.openInsight(who, 'notes');
     if (!SERVICE.rec || !SERVICE.transcript) { this.openInsight(who, 'notes'); return this.toast('Recording isn’t connected yet · type the ' + wordsOf(this.acct()).one.toLowerCase()); }
-    this.openInsight(who, 'record');
-    this.startRec();
+    this.startRec(this.openInsight(who, 'record'));
   }
-  startRec() {
+  startRec(key = this.state.insKey) {
     clearInterval(this._i); this.recUnwatch();
-    const rec = SERVICE.rec, watch = SERVICE.recWatch, scope = this.workScope(), key = this.state.insKey;
+    const rec = SERVICE.rec, watch = SERVICE.recWatch, scope = this.workScope();
     if (!rec || !SERVICE.transcript) { this.setState({ insMode:'notes' }); return this.toast('Recording isn’t connected yet · type the ' + wordsOf(this.acct()).one.toLowerCase()); }
     const current = () => this.workCurrent(scope) && this.state.insKey === key && this.state.insRec;
     this._recordingService = rec;
     this.setState({ insRec:true, insDiscardAsk:false, insPaused:false, insMuted:false, insSecs:0 });
-    this._i = setInterval(() => { if (current() && !this.state.insPaused) this.setState(st => ({ insSecs:st.insSecs + 1 })); },1000);
+    // timed by the clock, not by ticks: the phone holds timers while the screen is locked, and the recording goes on
+    let last = Date.now(), ran = 0;
+    this._i = setInterval(() => {
+      const now = Date.now(), gap = now - last; last = now;
+      if (!current() || this.state.insPaused) return;
+      ran += gap; this.setState({ insSecs:Math.floor(ran / 1000) });
+    },1000);
     rec('start').then(() => { if (current() && watch) this._recOff = watch(ev => this.recEvent(ev)); },error => {
       if (!current()) return;
       clearInterval(this._i); this.setState({ insRec:false, insPaused:false, insMuted:false, insMode:'notes' });
