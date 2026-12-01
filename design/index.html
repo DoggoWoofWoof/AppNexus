@@ -1078,7 +1078,7 @@ input,textarea,button{font-family:inherit}
                             </sc-if>
                             <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;">
                               <sc-for list="{{ e.scores }}" as="x" hint-placeholder-count="4">
-                                <span title="{{ x.rowTip }}" style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="flex:1;min-width:0;font-size:11.5px;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ x.title }}</span><span title="{{ x.tip }}" aria-label="{{ x.aria }}" style="flex:0 0 22px;height:20px;border-radius:6px;background:{{ x.bg }};color:{{ x.fg }};display:grid;place-items:center;font-size:11px;font-weight:700;">{{ x.v }}</span></span>
+                                <span title="{{ x.rowTip }}" style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="flex:1;min-width:0;font-size:11.5px;line-height:1.3;color:#5B6478;">{{ x.title }}</span><span title="{{ x.tip }}" aria-label="{{ x.aria }}" style="flex:0 0 22px;height:20px;border-radius:6px;background:{{ x.bg }};color:{{ x.fg }};display:grid;place-items:center;font-size:11px;font-weight:700;">{{ x.v }}</span></span>
                               </sc-for>
                             </div>
                             <span style="font-size:11px;color:#7A839A;text-align:right;">{{ e.groups }}</span>
@@ -1123,11 +1123,11 @@ input,textarea,button{font-family:inherit}
                   <button onClick="{{ t.go }}" disabled="{{ t.still }}" style="max-width:100%;font-size:11.5px;font-weight:650;padding:4px 9px;border-radius:7px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.fg }};cursor:pointer;">{{ t.label }}</button>
                 </sc-for>
               </div>
-              <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:11px;">
+              <sc-if value="{{ sdScoreOn }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:11px;">
                 <div style="display:flex;align-items:flex-start;gap:10px;">
                   <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">{{ sdScoreLabel }}</span>
-                    <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:40px;line-height:1.05;color:#0B1220;">{{ sdScore }}</span><span style="font-size:14px;color:#7A839A;">/100</span></span>
+                    <span style="display:flex;align-items:baseline;gap:4px;"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:40px;line-height:1.05;color:#0B1220;">{{ sdScore }}</span><sc-if value="{{ sdScoreOut }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:#7A839A;">/100</span></sc-if></span>
                   </span>
                   <sc-if value="{{ sdScoreInfoOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sdScoreInfoGo }}" aria-label="About this score" aria-expanded="{{ sdScoreInfoOpen }}" style="flex:0 0 auto;padding:6px 11px;border:1px solid #D7DEEC;border-radius:999px;background:#fff;color:#2447C4;font-size:12px;font-weight:650;cursor:pointer;">About</button></sc-if>
                 </div>
@@ -1145,7 +1145,7 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                   </div>
                 </sc-if>
-              </div>
+              </div></sc-if>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <sc-for list="{{ sdStats }}" as="st" hint-placeholder-count="3">
                   <div style="display:flex;align-items:center;gap:12px;border:1px solid #E1E6F0;border-radius:14px;background:#fff;padding:11px 13px;">
@@ -1635,7 +1635,7 @@ input,textarea,button{font-family:inherit}
                           <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">VISIT PURPOSE</span>
                           <div style="display:flex;align-items:center;gap:8px;">
                             <button onClick="{{ rsSayOpen }}" disabled="{{ rsSayPickOff }}" aria-label="Visit purpose" style="flex:1;min-width:0;height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;cursor:pointer;text-align:left;opacity:{{ rsSayPickOp }};">
-                              <span style="flex:1;min-width:0;font-size:13.5px;color:#0B1220;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ rsSayPurpose }}</span>
+                              <span style="flex:1;min-width:0;font-size:13.5px;line-height:1.3;color:#0B1220;">{{ rsSayPurpose }}</span>
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A839A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
                             </button>
                             <button onClick="{{ rsSayGo }}" disabled="{{ rsSayBtnOff }}" aria-label="{{ rsSayTip }}" title="{{ rsSayTip }}" style="flex:0 0 auto;height:40px;padding:0 16px;border:0;border-radius:11px;background:#2447C4;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;opacity:{{ rsSayBtnOp }};">{{ rsSayBtn }}</button>
@@ -2056,7 +2056,7 @@ input,textarea,button{font-family:inherit}
             <div style="position:absolute;top:6px;left:12px;right:12px;display:flex;flex-direction:column;gap:7px;">
               <button onClick="{{ omOpenArea }}" style="display:flex;align-items:center;gap:10px;padding:8px 8px 8px 13px;border:0;border-radius:14px;background:#fff;box-shadow:0 6px 18px -8px rgba(11,18,32,.35);cursor:pointer;text-align:left;">
                 <span style="width:10px;height:10px;border-radius:50%;background:#2447C4;box-shadow:0 0 0 4px rgba(36,71,196,.18);flex:0 0 10px;"></span>
-                <span style="flex:1;min-width:0;"><span style="display:block;font-size:11px;color:#2447C4;font-weight:650;">{{ omAreaKicker }}</span><span style="display:block;font-size:14px;font-weight:650;color:#0B1220;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ omAreaLabel }}</span></span>
+                <span style="flex:1;min-width:0;"><span style="display:block;font-size:11px;color:#2447C4;font-weight:650;">{{ omAreaKicker }}</span><span style="display:block;font-size:14px;line-height:1.3;font-weight:650;color:#0B1220;">{{ omAreaLabel }}</span></span>
                 <span style="padding:7px 11px;border-radius:9px;background:#2447C4;color:#fff;font-size:12.5px;font-weight:700;">Change</span>
               </button>
               <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
@@ -2180,7 +2180,7 @@ input,textarea,button{font-family:inherit}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
                     <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">
                       <span style="font-size:13.5px;font-weight:650;color:#0B1220;">Filters</span>
-                      <span style="font-size:12px;color:#5B6478;line-height:1.3;">{{ sphBarNote }}</span>
+                      <sc-if value="{{ sphBarNoteOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5B6478;line-height:1.3;">{{ sphBarNote }}</span></sc-if>
                     </div>
                     <sc-if value="{{ sphFiltOn }}" hint-placeholder-val="{{ false }}"><span style="min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#2447C4;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;box-sizing:border-box;">{{ sphFiltCount }}</span></sc-if>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
@@ -2422,7 +2422,7 @@ input,textarea,button{font-family:inherit}
                     </div>
                     <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;">
                       <sc-for list="{{ r.scores }}" as="x" hint-placeholder-count="4">
-                        <span title="{{ x.tip }}" style="display:flex;align-items:center;gap:5px;min-width:0;"><span style="flex:1;min-width:0;font-size:11.5px;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ x.title }}</span><span aria-label="{{ x.aria }}" style="flex:0 0 22px;height:20px;border-radius:6px;background:{{ x.bg }};color:{{ x.fg }};display:grid;place-items:center;font-size:11px;font-weight:700;">{{ x.v }}</span><span style="flex:0 0 10px;font-size:11px;font-weight:700;color:{{ x.arrowFg }};">{{ x.arrow }}</span></span>
+                        <span title="{{ x.tip }}" style="display:flex;align-items:center;gap:5px;min-width:0;"><span style="flex:1;min-width:0;font-size:11.5px;line-height:1.3;color:#5B6478;">{{ x.title }}</span><span aria-label="{{ x.aria }}" style="flex:0 0 22px;height:20px;border-radius:6px;background:{{ x.bg }};color:{{ x.fg }};display:grid;place-items:center;font-size:11px;font-weight:700;">{{ x.v }}</span><span style="flex:0 0 10px;font-size:11px;font-weight:700;color:{{ x.arrowFg }};">{{ x.arrow }}</span></span>
                       </sc-for>
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:4px 14px;">
@@ -2656,7 +2656,7 @@ input,textarea,button{font-family:inherit}
                   <button onClick="{{ r.toggle }}" style="display:flex;gap:11px;align-items:center;text-align:left;padding:12px 13px;border:1.5px solid {{ r.bd }};border-radius:14px;background:{{ r.bg }};cursor:pointer;color:#0B1220;">
                     <span style="width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:2px solid {{ r.boxBd }};background:{{ r.boxBg }};color:#fff;display:grid;place-items:center;font-size:12px;box-sizing:border-box;"><sc-if value="{{ r.check }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
                     <span style="flex:1;min-width:0;">
-                      <span style="display:block;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.title }}</span>
+                      <span style="display:block;font-size:14px;line-height:1.3;font-weight:650;">{{ r.title }}</span>
                       <span style="display:block;font-size:12px;color:#5B6478;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.meta }}</span>
                     </span>
                     <sc-if value="{{ r.sent }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;padding:3px 8px;border-radius:7px;background:{{ r.sentBg }};color:{{ r.sentFg }};font-size:11.5px;font-weight:700;">{{ r.sent }}</span></sc-if>
@@ -5723,7 +5723,7 @@ const SD_PHASE = p => { const m = /(\d)/.exec(p || ''); return m && m[1] === '3'
 const SD_STATUS = st => { const t = String(st || '').toLowerCase(); return /recruit/.test(t) ? ['#E3F5EC', '#1C7A4E'] : /active/.test(t) ? ['#E7ECFA', '#22409F'] : /complete/.test(t) ? ['#EEF1F7', '#3C4557'] : /terminat|withdraw/.test(t) ? ['#FFF3D6', '#8A5A00'] : ['#EEF1F7', '#3C4557']; };
 // what the model fills where a Sphere doctor profile isn't the screen (the converter reads every name)
 const SDOC_OFF = { sdBlocks:[], sdSegs:[], sdTags:[], sdContact:[], sdRadar:[], sdStats:[], sdScoreInfoRows:[], sdName:'', sdIni:'', sdPhoto:'', sdNpi:'', sdEyebrow:'', sdTagline:'', sdTop:'', sdInst:'', sdInstTap:false, sdInstStill:false, sdInstGo:() => {},
-  sdLoc:'', sdNpiLabel:'', sdScoreLabel:'', sdScore:'', sdScoreInfoOn:false, sdScoreInfoOpen:false, sdScoreInfoGo:() => {}, sdScoreInfoTitle:'', sdScoreInfoText:'', sdRadarOn:false, sdHeroNote:'', sdTargetOn:false, sdTargetGo:() => {} };
+  sdLoc:'', sdNpiLabel:'', sdScoreOn:false, sdScoreOut:false, sdScoreLabel:'', sdScore:'', sdScoreInfoOn:false, sdScoreInfoOpen:false, sdScoreInfoGo:() => {}, sdScoreInfoTitle:'', sdScoreInfoText:'', sdRadarOn:false, sdHeroNote:'', sdTargetOn:false, sdTargetGo:() => {} };
 // ── sdoc helpers end
 const SPH0 = { sphSeg:'feed', sphMonths:'3', sphBrand:'', sphWeak:false, sphList:'', sphDisease:'', sph:null, sphHead:null, sphTrk:null, sphTrkSort:'recent', sphBusy:false, sphErr:'', sphTrkBusy:false, sphTrkErr:'', sphTrkExporting:false, sphKol:null, sphKolRow:null, sphKolBusy:false, sphKolErr:'',
   sphFeed:null, sphMore:[], sphFeedList:'', sphFeedBusy:false, sphFeedErr:'', sphTypes:[], sphQ:'', sphDrugs:[], sphFeedPage:0, sphFeedUpPage:0, sphInfo:'', sphPage:0, sphTrkPage:0, skPage:0,
@@ -7652,6 +7652,10 @@ class Component extends DCLogic {
     const state = idn ? idn.state : '';
     const tagline = !idn ? '' : (frag.length ? (frag.length === 1 ? frag[0] : frag.length === 2 ? frag.join(' and ') : frag.slice(0, -1).join(', ') + ', and ' + frag[frag.length - 1]) + (state ? ', based in ' + state + '.' : '.') : state ? 'Practicing in ' + state + '.' : '');
     const pct = idn && idn.score != null ? Math.min(99, Math.max(1, 100 - Math.round(idn.score))) : 100;
+    // the radar as the website redraws it: the three count axes fill in as publications, trials and the network arrive ("…" until each has, "—" if its read failed); the match axis is known from the score
+    const rdIn = idn && V.identityWithCounts && (pubs || trials || net) ? V.identityWithCounts(idn, { pubs:pubs ? pubs.rows.length : 0, hIndex:pubs ? pubs.hIndex : 0, trials:trials ? trials.rows.length : 0, referrals:net && net.rawCounts ? net.rawCounts.incoming + net.rawCounts.outgoing : 0 }, hint.channels) : idn;
+    const rdWait = { Research:'publications', Trials:'trials', Referrals:'network' };
+    const rdAxes = rdIn && rdIn.radar.length >= 3 ? rdIn.radar.map(a => { const k = SDS[rdWait[a.label]] ? rdWait[a.label] : '', stt = k ? st(k) : 'ready'; return stt === 'ready' ? { label:a.label, w:Math.max(0, Math.min(100, Math.round(a.value))) + '%', v:String(Math.round(a.value)) } : { label:a.label, w:'0%', v:stt === 'failed' ? '—' : '…' }; }) : [];
     const newlyDx = !!(idn && idn.newlyDx) || !!(cl && (cl.newlyDiagnosedMonths || []).some(m => m.newPatients > 0));
     const tags = !idn ? [] : [
       idn.kolBadge && { label:idn.kolBadge, bg:'#FFF3D6', fg:'#8A5A00', bd:'#F2D58A' },
@@ -7898,10 +7902,10 @@ class Component extends DCLogic {
       sdTop:idn && idn.score != null && idn.scoreKind !== 'proxy' && pct <= 50 ? 'Top ' + pct + '% influence in ' + dName + (idn.state ? ' · ' + idn.state : '') : '',
       sdInst:(idn && idn.institution) || hint.institution || '', sdInstTap:false, sdInstStill:!!((idn && idn.institution) || hint.institution), sdInstGo:sdNope,
       sdLoc:(idn && idn.location) || hint.location || '', sdNpiLabel:'NPI ' + npi, sdContact:contact, sdTags:tags,
-      sdScoreLabel:idn && idn.score != null ? idn.scoreLabel : '', sdScore:idn && idn.score != null ? String(Math.round(idn.score)) : '',
+      sdScoreOn:!idn || idn.score != null, sdScoreOut:!!idn && idn.score != null, sdScoreLabel:!idn ? 'Influence Score' : idn.score != null ? idn.scoreLabel : '', sdScore:!idn ? '…' : idn.score != null ? String(Math.round(idn.score)) : '',
       sdScoreInfoOn:!!info, sdScoreInfoOpen:!!info && !!ui.scoreInfo, sdScoreInfoGo:() => set(u => ({ scoreInfo:!u.scoreInfo })), sdScoreInfoTitle:info ? info.title : '', sdScoreInfoText:info ? info.body : '',
       sdScoreInfoRows:info ? info.rows.map(r => ({ pct:r.weight, label:r.factor })) : [],
-      sdRadarOn:!!idn && idn.score != null && idn.radar.length >= 3, sdRadar:idn && idn.radar.length >= 3 ? idn.radar.map(a => ({ label:a.label, w:Math.max(0, Math.min(100, Math.round(a.value))) + '%', v:String(Math.round(a.value)) })) : [],
+      sdRadarOn:!!idn && idn.score != null && rdAxes.length >= 3, sdRadar:rdAxes,
       sdStats:stats, sdHeroNote:'', sdTargetOn:!!HCPS[npi], sdTargetGo:() => this.go('hcp', npi) };
   }
   // ── sdoc methods end
@@ -8113,7 +8117,7 @@ class Component extends DCLogic {
       sphDiseaseOn: here && ok && !!label, sphDisease: label,
       sphSegsOn: here && ok && views.length > 1,
       sphSegs: [['feed', 'Feed'], ['sentiment', 'Sentiment'], ['tracker', 'Sentiment Tracker']].filter(([id]) => views.includes(id)).map(([id, text]) => ({ label:text, ...seg(vw === id), go: () => this.setState({ sphSeg:id }) })),
-      sphBarOn: barOn, sphSearchOn: barOn && fd, sphWideOn: barOn && !fd, sphBarNote: note,
+      sphBarOn: barOn, sphSearchOn: barOn && fd, sphWideOn: barOn && !fd, sphBarNote: note, sphBarNoteOn: !!note,
       sphQ: s.sphQ, onSphQ: e => this.setState({ sphQ:e.target.value, sphFeedPage:0, sphFeedUpPage:0 }), hasSphQ: !!s.sphQ, clearSphQ: set({ sphQ:'', sphFeedPage:0, sphFeedUpPage:0 }),
       sphOpenFilters: set({ sheet:'sphfilters' }), sphFiltOn: N > 0, sphFiltCount: String(N),
       sphFiltBg: N > 0 ? '#E7ECFA' : '#fff', sphFiltBd: N > 0 ? '#22409F' : '#D7DEEC', sphFiltFg: N > 0 ? '#22409F' : '#0B1220',
