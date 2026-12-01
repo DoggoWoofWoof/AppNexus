@@ -11023,7 +11023,9 @@ class Component extends DCLogic {
     const measure = WORKSPACE.hcpMetric || 'VOLUME';
     const readableMetric = k => k === 'YOY' ? 'YoY' : capWord(String(k || '').toLowerCase());
     const accountCard = (lead, facts, { split = null, charges = '', context = '', showMetrics = false } = {}) => {
-      const stats = facts.filter(m => has(m.v)).map(m => ({ v:m.v, label:readableMetric(m.k), c:m.c }));
+      // every figure the account's card carries stays in its place, "—" when it has none (as a doctor's card does), so
+      // two cards of one list never carry different figures and a card never looks half read
+      const stats = facts.map(m => ({ v:or(m.v), label:readableMetric(m.k), c:has(m.v) ? m.c : '#5B6478' }));
       const leakageOn = !!(split || charges);
       return { lead:{ v:or(lead.v), label:readableMetric(lead.k) }, stats, split, charges, context, showMetrics,
         leakageOn, showPanel:showMetrics || leakageOn || !!context };
@@ -11074,7 +11076,8 @@ class Component extends DCLogic {
       const split = leakCols && measured ? { stayed:(100 - left) + '%', left:left + '%', out:leftLabel + ' out', label:'STAYED / LEFT · ' + stayedLabel + ' stayed · ' + leftLabel + ' left' } : null;
       const lead = opportunity && has(opportunity.v) ? opportunity : volume;
       const stats = WORKSPACE.drugAccount
-        ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }, yoy, { k:'CHANGE', v:h.delta, c:yoy.c }, { k:'340B', v:h.is340b, c:'#0B1220' }]
+        // "of list" is a share of one's own book (the website's My list page only), so Explore's cards, which are no list, don't carry the cell
+        ? [...(h.listShare != null ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }] : []), yoy, { k:'CHANGE', v:h.delta, c:yoy.c }, { k:'340B', v:h.is340b, c:'#0B1220' }]
         : [...(lead === opportunity ? [volume] : []), ...(leakCols ? [{ k:'SHARE', v:shareV, c:'#0B1220' }] : []), yoy];
       const charges = leakCols && has(leakV) ? leakV + ' leaking' + (leakFrom ? ' since ' + leakFrom : '') : '';
       return accountCard(lead,stats,{ split,charges,showMetrics:true,context });
