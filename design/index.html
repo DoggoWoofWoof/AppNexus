@@ -2699,11 +2699,11 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ c.status }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;padding:3px 8px;border-radius:7px;background:{{ c.stBg }};color:{{ c.stFg }};font-size:11.5px;font-weight:700;">{{ c.status }}</span></sc-if>
                     </div>
                     <sc-if value="{{ c.error }}" hint-placeholder-val="{{ false }}"><div style="padding:0 14px 9px;font-size:12px;color:#A94D1B;">{{ c.error }}</div></sc-if>
+                    <sc-if value="{{ c.note }}" hint-placeholder-val="{{ false }}"><div style="padding:0 14px 9px;font-size:12px;color:#5B6478;">{{ c.note }}</div></sc-if>
                     <sc-if value="{{ c.rowOn }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 14px 12px;">
                         <sc-if value="{{ c.deckOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.exportGo }}" disabled="{{ c.exportOff }}" style="padding:8px 12px;border:0;border-radius:10px;background:{{ c.exportBg }};color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;"><sc-if value="{{ c.exportIcon }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"></path></svg></sc-if>{{ c.exportLabel }}</button></sc-if>
                         <sc-if value="{{ c.detOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.detGo }}" style="padding:8px 12px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#0B1220;font-size:12.5px;font-weight:700;cursor:pointer;">{{ c.detLabel }}</button></sc-if>
-                        <sc-if value="{{ c.srcOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.srcGo }}" style="padding:8px 12px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#0B1220;font-size:12.5px;font-weight:700;cursor:pointer;">{{ c.srcLabel }}</button></sc-if>
                         <sc-if value="{{ c.retryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.retryGo }}" disabled="{{ c.retryOff }}" style="padding:8px 12px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#0B1220;font-size:12.5px;font-weight:700;cursor:pointer;">Retry report</button></sc-if>
                         <span style="flex:1;"></span>
                         <sc-if value="{{ c.binOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.binGo }}" disabled="{{ c.binOff }}" aria-label="Delete summary" style="width:34px;height:34px;display:grid;place-items:center;border:1px solid #F2C9C4;border-radius:10px;background:#fff;color:#C0392B;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></sc-if>
@@ -3213,54 +3213,6 @@ input,textarea,button{font-family:inherit}
               </div>
             </sc-if>
 
-            <sc-if value="{{ shSmySrc }}" hint-placeholder-val="{{ false }}">
-              <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:12px;">
-                <span style="font-size:12.5px;line-height:1.45;color:#5B6478;">Compare the interpretation with the saved passage and adjacent context. To change source facts, edit the original conversation and generate a fresh preview.</span>
-                <sc-if value="{{ srcErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:13px;line-height:1.45;color:#C0392B;">{{ srcErr }}</div></sc-if>
-                <sc-if value="{{ srcLoading }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:22px 16px;text-align:center;font-size:13px;color:#5B6478;">Loading saved sources…</div></sc-if>
-                <sc-if value="{{ srcShown }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;flex-direction:column;gap:12px;">
-                    <div style="display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;">
-                      <sc-if value="{{ srcIssuesOn }}" hint-placeholder-val="{{ false }}">
-                        <div style="display:flex;flex-direction:column;gap:8px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
-                          <span style="font-size:13.5px;font-weight:700;color:#0B1220;">What needs review</span>
-                          <sc-for list="{{ srcIssues }}" as="i" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.45;color:#1B2333;"><span>{{ i.detail }}</span><sc-if value="{{ i.expected }}" hint-placeholder-val="{{ false }}"><span>{{ i.expected }}</span></sc-if><sc-if value="{{ i.passage }}" hint-placeholder-val="{{ false }}"><span style="color:#5B6478;white-space:pre-wrap;">{{ i.passage }}</span></sc-if></div></sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{ srcInterpOn }}" hint-placeholder-val="{{ false }}">
-                        <div style="display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
-                          <span style="font-size:13.5px;font-weight:700;color:#0B1220;">Current interpretation</span>
-                          <sc-for list="{{ srcInterp }}" as="i" hint-placeholder-count="1"><div style="display:flex;gap:8px;font-size:13px;line-height:1.45;color:#1B2333;"><span style="color:#7A839A;">•</span><span style="flex:1;min-width:0;">{{ i.t }}</span></div></sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-for list="{{ srcSources }}" as="r" hint-placeholder-count="1">
-                        <div style="display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
-                          <span style="font-size:13.5px;font-weight:700;color:#0B1220;">{{ r.head }}</span>
-                          <span style="font-size:11.5px;color:#7A839A;">{{ r.meta }}</span>
-                          <sc-if value="{{ r.disposition }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#7A839A;">{{ r.disposition }}</span></sc-if>
-                          <span style="font-size:13px;line-height:1.5;color:#1B2333;white-space:pre-wrap;">{{ r.text }}</span>
-                          <sc-if value="{{ r.openOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.openGo }}" style="align-self:flex-start;padding:2px 0;border:0;background:none;color:#2447C4;font-size:12px;font-weight:650;text-decoration:underline;cursor:pointer;">Open conversation</button></sc-if>
-                        </div>
-                      </sc-for>
-                    </div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                      <button onClick="{{ srcPrev }}" disabled="{{ srcPrevOff }}" style="padding:8px 10px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#0B1220;font-size:12.5px;font-weight:650;cursor:pointer;">Previous sources</button>
-                      <span style="font-size:12px;color:#5B6478;text-align:center;">{{ srcRange }}</span>
-                      <button onClick="{{ srcNext }}" disabled="{{ srcNextOff }}" style="padding:8px 10px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#0B1220;font-size:12.5px;font-weight:650;cursor:pointer;">Next sources</button>
-                    </div>
-                    <sc-if value="{{ srcNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ srcNote }}</span></sc-if>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ srcRespondOn }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;gap:8px;">
-                    <button onClick="{{ srcReject }}" disabled="{{ srcRejectOff }}" style="flex:1;padding:13px 10px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#0B1220;font-size:13.5px;font-weight:650;cursor:pointer;">Reject interpretation</button>
-                    <button onClick="{{ srcConfirm }}" disabled="{{ srcConfirmOff }}" style="flex:1;padding:13px 10px;border:0;border-radius:13px;background:{{ srcConfirmBg }};color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">{{ srcConfirmLabel }}</button>
-                  </div>
-                </sc-if>
-                <button onClick="{{ srcClose }}" disabled="{{ srcSaving }}" style="padding:13px 10px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#5B6478;font-size:14px;font-weight:650;cursor:pointer;">Close</button>
-              </div>
-            </sc-if>
-
             <sc-if value="{{ shMeet }}" hint-placeholder-val="{{ false }}">
               <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:14px;">
                 <div style="font-size:12.5px;color:#5B6478;">{{ meetWho }} <span style="color:#7A839A;">· no insight required</span></div>
@@ -3602,7 +3554,6 @@ input,textarea,button{font-family:inherit}
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">WEBSITE *</span>
                     <textarea value="{{ sphReqWebsite }}" onChange="{{ onSphReqWebsite }}" placeholder="https://www.hematology.org/annual-meeting" aria-label="Conference website" style="min-height:64px;border:1px solid #D7DEEC;border-radius:11px;padding:11px 12px;font-size:14px;line-height:1.4;background:#fff;color:#0B1220;outline:0;"></textarea>
-                    <span style="font-size:11.5px;color:#7A839A;line-height:1.4;">One link per line. An agenda or speakers page helps us find the right data faster.</span>
                   </div>
                   <div style="display:flex;flex-direction:column;gap:6px;">
                     <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">LOCATION</span>
@@ -5340,11 +5291,8 @@ const SERVICE = {
     { category:'Competitive Landscape', subcategory:'imlunestrant', insights:[{ id:'i1', text:'Physicians see it as a useful option after the first oral treatment.', who:'Dr. Sample One', day:'Sep 12, 2026', whole:false },
       { id:'i2', text:'Questions came up about how long the response lasts.', who:'Dr. Sample Two', day:'Sep 14, 2026', whole:false }] },
     { category:'Sequencing', subcategory:'dual mutations', insights:[{ id:'i3', text:'Full conversation about choosing a treatment after progression.', who:'Dr. Sample One', day:'Sep 12, 2026', whole:true }] }] }),
-  // Stemline's Retry report, and Review sources: a page of the saved interpretation, then the rep's answer to it
+  // Stemline's Retry report
   summaryRetry: id => later(null),
-  summarySource: (id, offset) => later({ state:'pending', canConfirm:true, reviewFingerprint:'sample', candidateHash:'sample', interpretations:['Doctors see it as a useful option after the first oral treatment.'], issues:[],
-    sources:[{ id:'e1', transcriptId:'t1', speaker:'Dr. Sample One', day:'Sep 12, 2026', fileName:'Sample conversation', role:'Supporting passage', text:'I would try it after the first line, if the response lasts.', positions:'3, 4', disposition:'' }], total:1, next:null }),
-  summaryResolve: (id, response) => later(null),
   // Insights' Transcripts: the team's transcripts, or what the server's search finds (rows as My Insights' are, each with who added
   // it and its doctors), Reanalyze, and Export Excel, which saves the workbook of the ids on show and resolves with its name
   transcriptList: search => later([]),
@@ -5797,7 +5745,7 @@ class Component extends DCLogic {
     territory: initial.territory || (TERRS[0] ? TERRS[0].id || TERRS[0].name : ''), targetPage: initial.targetPage || 0, targetPageKey: initial.targetPageKey || '', toast: null, toastUndo: null, toastAct: null, toastTip: null, omKind:'acc', omRadius:25, mapTypes:null, omTypeNote:'', omHeat:{ status:'idle', err:'' }, omMode:AREA.mode || 'near', omStart:AREA.centre, omCity:AREA.city, omGroup:'all', omSel:null, omQ:'', omExpanded:false, omLayer:'Pins', omCmd:{ kind:'', n:0 }, speaking: null,
     ...this.insFresh([], A),
     smySeg:'new', smyQ:'', smySel:[], smyName:'', smyOpen:null, ...smyFresh(),
-    smyDet:null, smyDets:{}, smyDetTab:'overview', smyDrugs:[], smyDetExp:false, smyAsk:null, smyDel:null, smyRev:null, smySrc:null, smyRetrying:null,
+    smyDet:null, smyDets:{}, smyDetTab:'overview', smyDrugs:[], smyDetExp:false, smyAsk:null, smyDel:null, smyRev:null, smyRetrying:null,
     signedIn: !pr.signedOut, authEmail:'', ...this.authFresh()
     };
   })();
@@ -6434,42 +6382,6 @@ class Component extends DCLogic {
     SERVICE.summaryRetry(String(sm.id)).then(() => { this.setState({ smyRetrying:null }); this.refreshSummaryHistory(false); },
       e => { this.setState({ smyRetrying:null }); this.toast((e && e.message) || 'The report could not be retried.'); });
   }
-  // History's Review sources / Source evidence (StemlineSourceReview): a report's saved interpretation and its sources, twenty at a time
-  smySrcOpen(sm) {
-    if (!SERVICE.summarySource) return this.toast('Summaries aren’t connected yet');
-    this.setState({ sheet:'smysrc', sheetData:null, smySrc:{ id:String(sm.id), offset:0, loading:true, view:null, err:'', saving:false } });
-    this.smySrcLoad(0);
-  }
-  smySrcLoad(offset) {
-    const id = (this.state.smySrc || {}).id;
-    if (!id || !SERVICE.summarySource) return;
-    const n = this._srcN = (this._srcN || 0) + 1;
-    this.setState(st => st.smySrc ? { smySrc:{ ...st.smySrc, offset, loading:true, view:null, err:'' } } : null);
-    SERVICE.summarySource(id, offset).then(view => {
-      if (n === this._srcN) this.setState(st => st.smySrc ? { smySrc:{ ...st.smySrc, loading:false, view } } : null);
-    }, e => {
-      if (n === this._srcN) this.setState(st => st.smySrc ? { smySrc:{ ...st.smySrc, loading:false, err:(e && e.message) || 'The saved sources could not be loaded.' } } : null);
-    });
-  }
-  smySrcClose() {
-    const sr = this.state.smySrc;
-    if (sr && sr.saving) return;
-    this._srcN = (this._srcN || 0) + 1;
-    this.setState({ sheet:null, smySrc:null });
-  }
-  // Confirm or Reject interpretation, sent with the fingerprint and hash the page was read under; the list is read again once it is saved
-  smySrcRespond(decision) {
-    const sr = this.state.smySrc, v = sr && sr.view;
-    if (!v || !v.reviewFingerprint || !v.candidateHash || sr.saving || sr.loading || !SERVICE.summaryResolve) return;
-    this.setState(st => ({ smySrc:{ ...st.smySrc, saving:true, err:'' } }));
-    SERVICE.summaryResolve(sr.id, { decision, reviewFingerprint:v.reviewFingerprint, candidateHash:v.candidateHash }).then(() => {
-      this._srcN = (this._srcN || 0) + 1;
-      this.setState({ sheet:null, smySrc:null });
-      this.refreshSummaryHistory(true);
-    }, e => {
-      this.setState(st => st.smySrc ? { smySrc:{ ...st.smySrc, saving:false, err:(e && e.message) || 'The save could not be confirmed. Reopen this review before trying again.' } } : null);
-    });
-  }
   // History's Export PPT: the server's deck for the summary's template, saved on the device
   smyExport(sm) {
     if (this.state.smyExporting) return;
@@ -6489,7 +6401,7 @@ class Component extends DCLogic {
     const known = new Map([...(s.smyAll || []), ...s.smyShown].map(c => [c.id, c]));
     const n = s.smySel.length, chosen = new Set(s.smySel), allOn = shown.length > 0 && shown.every(c => chosen.has(c.id));
     const tick = (key, v) => this.setState(st => ({ smyManual:true, [key]: st[key].includes(v) ? st[key].filter(x => x !== v) : [...st[key], v] }));
-    const pages = Math.ceil(shown.length / 10), page = Math.min(s.smyPage, Math.max(0, pages - 1)), first = Math.max(0, page - 2);
+    const pages = Math.ceil(shown.length / TARGET_PAGE_SIZE), page = Math.min(s.smyPage, Math.max(0, pages - 1)), first = Math.max(0, page - 2);
     const pretty = day => { const [y, m, d] = day.split('-').map(Number); return MO[m - 1] + ' ' + d + ', ' + y; };
     // a filter reads "All …" once All is ticked and "Select …" while nothing is (CongressSummaries.tsx:919-926)
     const named = (key, all, none, many, nameOf) => { const v = f[key]; return v.includes('all') ? all : !v.length ? none : v.length === 1 ? (nameOf ? nameOf(v[0]) : v[0]) : v.length + ' ' + many + ' selected'; };
@@ -6555,7 +6467,6 @@ class Component extends DCLogic {
     const aQuery = (s.smyAnalyticsQ || '').trim().toLowerCase(), aPage = s.smyAnalyticsPage || 1;
     const aRows = (analytics.find(x => x.id === tab)?.rows || []).filter(r => !aQuery || (r.title + ' ' + r.meta + ' ' + r.detail).toLowerCase().includes(aQuery));
     const rv = R || { groups:[], loading:false, err:'', stale:false, uncertain:false, busy:false, exact:[] }, refresh = rv.stale || (!!rv.err && !rv.groups.length), nExact = rv.exact.length;
-    const sr = s.smySrc || { id:'', offset:0, loading:false, view:null, err:'', saving:false }, sv = sr.view;
     return {
       showSummaries: on,
       smySegsOn: det == null,
@@ -6587,28 +6498,6 @@ class Component extends DCLogic {
       revGo: () => this.smyReviewGo(), revOff: rv.loading || rv.busy || (!rv.groups.length && !refresh),
       revBg: rv.loading || rv.busy || (!rv.groups.length && !refresh) ? '#9DB0E8' : '#2447C4',
       revLabel: refresh ? 'Refresh preview' : rv.uncertain ? 'Retry same request' : 'Generate Template',
-      // Review sources / Source evidence
-      shSmySrc: s.sheet === 'smysrc',
-      srcErr: sr.err, srcLoading: sr.loading, srcShown: !!sv, srcSaving: !!sr.saving,
-      srcIssuesOn: !!sv && sv.issues.length > 0,
-      srcIssues: sv ? sv.issues.map(i => ({ detail:i.detail, expected: i.expected ? 'Required meaning: ' + i.expected : '', passage: i.excerpt ? 'Saved passage' + (i.speaker ? ' · ' + i.speaker : '') + ': ' + i.excerpt : '' })) : [],
-      srcInterpOn: !!sv && sv.interpretations.length > 0, srcInterp: sv ? sv.interpretations.map(t => ({ t })) : [],
-      // the conversation opens from the rep's own or, once Transcripts has read them, the team's
-      srcSources: sv ? sv.sources.map(r => { const v = (s.visits || []).find(x => String(x.id) === r.transcriptId) || (s.trRows || []).find(x => String(x.id) === r.transcriptId);
-        return { head:r.role + ' · ' + (r.speaker || 'Unnamed source'), meta:[r.fileName || 'Saved conversation', r.day, 'Saved position ' + r.positions].filter(Boolean).join(' · '),
-          // one neither list has read yet opens by its id
-          disposition:r.disposition, text:r.text, openOn:!!v || !!(r.transcriptId && SERVICE.visitById), openGo: () => { this.setState({ smySrc:null }); if (v) this.openVisit(v); else this.openById(r.transcriptId); } }; }) : [],
-      srcPrevOff: !sr.offset || sr.saving || sr.loading, srcPrev: () => this.smySrcLoad(Math.max(0, sr.offset - 20)),
-      srcRange: sv ? (sv.total ? `${sr.offset + 1}–${sr.offset + sv.sources.length} of ${sv.total}` : 'No saved sources') : '',
-      srcNextOff: !sv || sv.next === null || sr.saving || sr.loading, srcNext: () => { if (sv && sv.next !== null) this.smySrcLoad(sv.next); },
-      srcNote: !sv ? '' : sv.state === 'pending' && !sv.canConfirm ? 'This draft needs a source correction before it can be confirmed.'
-        : sv.state === 'expired' ? 'This report request expired. Generate a fresh preview to continue.'
-        : sv.state === 'pending' ? 'Confirm only if this reading matches the saved source and context. Reject it if the meaning remains unclear.' : '',
-      srcRespondOn: !!sv && sv.state === 'pending',
-      srcRejectOff: !!sr.saving || sr.loading, srcReject: () => this.smySrcRespond('reject'),
-      srcConfirmOff: !!sr.saving || sr.loading || !sv || !sv.canConfirm, srcConfirm: () => this.smySrcRespond('confirm'),
-      srcConfirmBg: sr.saving || sr.loading || !sv || !sv.canConfirm ? '#9DB0E8' : '#2447C4', srcConfirmLabel: sr.saving ? 'Saving…' : 'Confirm interpretation',
-      srcClose: () => this.smySrcClose(),
       smySegs: [['new','New Summary'], ['hist','History']].map(([k, label]) => ({ label, ...chip(s.smySeg === k), go: () => this.setState({ smySeg:k }) })),
       smyNew: s.smySeg === 'new' && det == null, smyHist: s.smySeg === 'hist' && det == null,
       smyAllOn: wired && !s.smyLoading && shown.length > 0, smyAllLabel: allOn ? 'Clear all' : 'Select all',
@@ -6627,11 +6516,11 @@ class Component extends DCLogic {
       smyCount: n > 0 && wired && !s.smyLoading ? n + ' of ' + shown.length + ' selected' : '',
       smyStatus: !wired ? 'Summaries aren’t connected yet' : s.smyLoading ? 'Loading conversations...' : s.smyReadErr ? 'Conversations couldn’t load.' : '',
       smyRetryOn:!!s.smyReadErr, smyRetry:() => { this._smyKey = null; this.loadSummaries(); },
-      smyRows: !wired || s.smyLoading ? [] : shown.slice(page * 10, page * 10 + 10).map(c => { const t = SMY_SENT[c.sentiment] || SMY_SENT.neutral;
+      smyRows: !wired || s.smyLoading ? [] : shown.slice(page * TARGET_PAGE_SIZE, (page + 1) * TARGET_PAGE_SIZE).map(c => { const t = SMY_SENT[c.sentiment] || SMY_SENT.neutral;
         return { title:String(c.title || '').replace(/([_./])(?=[A-Za-z0-9])/g, '$1\u200B'), meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
           sentBg:t[0], sentFg:t[1], ...box(s.smySel.includes(c.id)), toggle: () => tick('smySel', c.id) }; }),
       smyEmpty: wired && !s.smyLoading && !s.smyReadErr && shown.length === 0 && (s.smyAll !== null || s.smyApplied),
-      smyPageLine: !wired || s.smyLoading || !shown.length ? '' : pages > 1 ? 'Showing ' + (page * 10 + 1) + ' to ' + Math.min(page * 10 + 10, shown.length) + ' of ' + shown.length + ' conversations'
+      smyPageLine: !wired || s.smyLoading || !shown.length ? '' : pages > 1 ? 'Showing ' + (page * TARGET_PAGE_SIZE + 1) + ' to ' + Math.min((page + 1) * TARGET_PAGE_SIZE, shown.length) + ' of ' + shown.length + ' conversations'
         : 'Showing ' + shown.length + ' conversation' + (shown.length !== 1 ? 's' : ''),
       smyPagesOn: pages > 1,
       smyPages: Array.from({ length:Math.max(0, Math.min(pages, first + 5) - first) }, (_, i) => first + i).map(i => ({ n:String(i + 1), ...chip(i === page), go: () => this.setState({ smyPage:i }) })),
@@ -6672,15 +6561,14 @@ class Component extends DCLogic {
         const count = sm.count != null ? sm.count : sm.ids.length, status = sm.busy ? 'Generating...' : sm.status || '';
         const tone = sm.busy ? ['#FFF3D6', '#8A5A00'] : sm.status === 'completed' ? ['#E3F5EC', '#1C7A4E'] : ['#FDECEA', '#C0392B'];
         const ready = sm.status === 'completed' && !sm.busy, going = s.smyExporting === sm.id;
-        // Review sources and Retry report are the creator's own, as the website's History has them
+        // Retry report is the creator's own, as the website's History has it
         const mine = !!sm.creator && !!ME.email && sm.creator.toLowerCase() === String(ME.email).toLowerCase();
         // the six deck templates have Export PPT (and Kura View Analytics); any other summary, Gilead's, has View Details, its page (CongressSummaries.tsx:2179-2258)
         const six = sm.template ? !!SMY_DECKS[sm.template] : ['stemline', 'kura', 'b1', 'targetedoncology'].includes(s.account);
         // the summary's first 100 characters under its meta, as the website's card (CongressSummaries.tsx:2156-2158); empty while the server leaves the text out of History
         return { name:sm.name, meta:[sm.creator ? nameOf(sm.creator) : '', sm.date, count + ' ' + (sm.countWord || 'conversations')].filter(Boolean).join(' · '),
-          preview:sm.preview || '', status, error:sm.error, stBg:tone[0], stFg:tone[1], edge:SMY_DECKS[sm.template] || '#2447C4', rowOn:true,
+          preview:sm.preview || '', status, error:sm.error, note:sm.note || '', stBg:tone[0], stFg:tone[1], edge:SMY_DECKS[sm.template] || '#2447C4', rowOn:true,
           detOn:!!SERVICE.summaryDetail && (six ? ready && sm.template === 'kura' : typeof sm.id !== 'number'), detLabel: six ? 'View Analytics' : 'View Details', detGo: () => this.smyOpenDetail(sm),
-          srcOn:six && !!SERVICE.summarySource && mine && sm.revision === 'content-v2' && ['completed', 'failed'].includes(sm.status), srcLabel: sm.review === 'pending' ? 'Review sources' : 'Source evidence', srcGo: () => this.smySrcOpen(sm),
           retryOn:six && !!SERVICE.summaryRetry && mine && sm.status === 'failed' && ['notes-v1', 'content-v1', 'content-v2'].includes(sm.revision) && !['pending', 'rejected'].includes(sm.review || ''), retryOff:!!s.smyRetrying, retryGo: () => this.smyRetry(sm),
           // every card has the bin, one still generating too (CongressSummaries.tsx:2260-2274), once the server has given it an id
           binOn:!!SERVICE.summaryDelete && !(sm.busy && typeof sm.id === 'number'), binGo: () => this.setState({ smyAsk:sm.id }), binOff:s.smyDel === sm.id,
@@ -6715,7 +6603,7 @@ class Component extends DCLogic {
       // the day's plan before the account's own seed, so a plan kept on the phone (how far through today) comes back, as at the start
       const A = ACCOUNTS[account], out = { account, sheet:null,email:null,emailCard:null,captureConfig:null,captureError:'',routeOpen: {}, runIdx: 0, runDone: [], runSkip: [], ...this.insFresh([], A), codeSpec: null, ...seed(A), iSort: 'Last met', ...I_FILTERS,
         thread: [], askIn: '', logged: [], smySel: [], smyOpen: null, smyQ: '', smyName: '', ...smyFresh(),
-        smyDet:null, smyDets:{}, smyDetTab:'overview', smyDrugs:[], smyDetExp:false, smyAsk:null, smyDel:null, smyRev:null, smySrc:null, smyRetrying:null,
+        smyDet:null, smyDets:{}, smyDetTab:'overview', smyDrugs:[], smyDetExp:false, smyAsk:null, smyDel:null, smyRev:null, smyRetrying:null,
         toast: null, toastUndo: null, toastAct: null, toastTip: null,
         impJobs:[], impErr:'', impAccepting:false, impBusy:false, impDialog:null, impDialogErr:'',
         stack:[],dAdding:false,hcoAdding:null,hcoAddFailed:null,stBusy:null,tgtBusy:null,tagDraft:'',dash:null,leakage:null,bk:null,booked:{},briefing:null,briefErr:{},noteBusy:false,meetBusy:false,trBusy:null,trRows:null,trLoad:false,trErr:'',trPage:0,trF:{ ...TR_F0 },actQ:'',...SPH0,...SD0,visitById:{},omSearch:null,omMoney:null,mineF:null,mineFs:null,omState:null,omCity:'All cities',omStart:null,omAnchor:null };
@@ -10089,7 +9977,7 @@ class Component extends DCLogic {
   go(s, id, more) { if (s === 'hco' && !this.acct().fieldPro) return; if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => { const top = st.stack[st.stack.length - 1], keep = top && top.s === 'sdoc' ? [...st.stack.slice(0, -1), { ...top, ui:st.sdUi }] : st.stack; return { stack: [...keep, { s, id, ...more }], sheet:null,pSeg:'overview',hPeoplePage:0,hDestPage:0,hcoAddFailed:null, ...(s === 'sdoc' ? { sdUi:{} } : {}) }; }); }
   replaceTop(s, id) { if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
   setTab(t, extra) { if (t !== 'ask') this.stopListening(); if (t === 'insights' && this.acct().sphere) t = 'activity'; if (t === 'map' && AREA.geo && SERVICE.heat && SERVICE.heat.warm) SERVICE.heat.warm(); this.setState({ tab: t, stack: [], sheet: null, ...(extra || {}) }); }
-  sheet(sheet, data) { this._sheetVersion=(this._sheetVersion || 0)+1; this.setState({ sheet, sheetData: data == null ? null : data }); }
+  sheet(sheet, data) { this._sheetVersion=(this._sheetVersion || 0)+1; this.setState({ sheet, sheetData: data == null ? null : data, signOutAsk:false }); }
   toggleTargetMetrics() {
     const open = !this.state.targetMetricsOpen;
     this.setState({ targetMetricsOpen:open });
@@ -10727,7 +10615,13 @@ class Component extends DCLogic {
       authErr: (e && e.message) || { signIn:'Sign in failed', newPassword:'Password change failed', forgot:'Could not send reset code', reset:'Password reset failed' }[step] }));
   }
   signOutTo(step) { this.setState({ ...this.authFresh(step), signedIn:false, sheet:null }); }
-  signOut() { AUTH.signOut().then(() => this.setState({ ...this.authFresh(), signedIn:false, sheet:null, authEmail:'' })); }
+  // what has not reached the server: the outbox's changes and the drafts. Signing out clears the drafts (kept.ts) and keeps the outbox
+  unsentCount() { return this.obxRows().length + (this.state.drafts || []).length; }
+  signOut() {
+    // the first tap says what is still unsent, the second signs out
+    if (this.unsentCount() && !this.state.signOutAsk) { this.setState({ signOutAsk:true }); return; }
+    AUTH.signOut().then(() => this.setState({ ...this.authFresh(), signedIn:false, sheet:null, authEmail:'', signOutAsk:false }));
+  }
   authVals() {
     const s = this.state, step = s.auth, gap = this.authGap();
     // the website's headings, subheadings and buttons; while it works, the button shows a spinner and no words
@@ -11448,7 +11342,7 @@ class Component extends DCLogic {
       + (xv.filtered ? ' · filtered from ' + xTop : '') + ' · ' + (xv.capped ? 'the top ' + xTop + ' by ' + xv.unit : 'with ' + xv.unit) + ' ' + xIn
       + ' · ' + xv.group + ' · ' + xv.year + xSearch
       // a territory with states and ZIP codes is listed by its states: said here, at the foot, not as a banner over the list
-      + (xv.unreadZips > 0 ? ' · its ' + xv.unreadZips.toLocaleString('en-US') + ' ZIP ' + (xv.unreadZips === 1 ? 'code isn’t' : 'codes aren’t') + ' read: Field Pro lists a territory that has states by its states' : '') : '';
+      + (xv.unreadZips > 0 ? '. Its ' + xv.unreadZips.toLocaleString('en-US') + ' ZIP ' + (xv.unreadZips === 1 ? 'code isn’t' : 'codes aren’t') + ' read here: Field Pro lists a territory that has states by its states.' : '') : '';
 
     // hco / hcp detail
     const hId = scr === 'hco' ? top.id : activeOnly ? null : Object.keys(HCOS)[0];
@@ -11593,7 +11487,7 @@ class Component extends DCLogic {
     const pCanOpenHco = !ins && !!HCOS[P.hco] && !String(P.hco).startsWith('org:') && (!P.profileSite || P.profileSite === pSite);
     const hCanReport = !!SH.reports && !WORKSPACE.drugAccount && !String(H.id).startsWith('org:');
     // where the cases went (the website's DestinationsCard): five to a page, each one's share of the destinations listed
-    const hDestAll = H.profileDestinations || [], hDestSize = 5, hDestTotal = hDestAll.reduce((n, d) => n + d.count, 0);
+    const hDestAll = H.profileDestinations || [], hDestSize = TARGET_PAGE_SIZE, hDestTotal = hDestAll.reduce((n, d) => n + d.count, 0);
     const hDestPages = Math.max(1, Math.ceil(hDestAll.length / hDestSize)), hDestPage = Math.min(s.hDestPage || 0, hDestPages - 1);
     const hDestBilled = hDestAll.some(d => d.billed !== undefined);
     const hDestUnit = H.profileLeakUnit || 'case', hLeakWait = !H.profileLeakState && CODE_GROUPS.length > 0 && !String(H.id).startsWith('org:');
@@ -12202,16 +12096,16 @@ class Component extends DCLogic {
         ['Meeting Types', MY.types.length]].map(([label, n]) => ({ label, value:String(n) })) : [],
       myChips: ins ? MY.selects.map(x => { const set = x.value != null, now = set ? (x.options.find(o => o.value === x.value) || {}).label || x.allLabel : x.allLabel;
         return { value:now, bd:set ? '#9DB3EE' : '#D7DEEC', bg:set ? '#EEF3FD' : '#fff', fg:set ? '#22409F' : '#0B1220', go:() => this.sheet('xf', x.key) }; }) : [],
-      ...(() => { const n = ins ? MY.shown.length : 0, pages = Math.ceil(n / 5), page = Math.min(ACTPG, Math.max(0, pages - 1)), go = p => this.setState({ [ACTPK]:p });
+      ...(() => { const n = ins ? MY.shown.length : 0, pages = Math.ceil(n / TARGET_PAGE_SIZE), page = Math.min(ACTPG, Math.max(0, pages - 1)), go = p => this.setState({ [ACTPK]:p });
         // Transcripts says where you are on every page, My Insights only when there is more than one
         return { myPagesOn: TRON ? n > 0 : pages > 1, myBtnsOn: pages > 1,
-          myPageLine: TRON ? (n ? 'Showing ' + (page * 5 + 1) + ' to ' + Math.min(page * 5 + 5, n) + ' of ' + n + ' transcripts' : '') : pages > 1 ? 'Showing ' + (page * 5 + 1) + '-' + Math.min(page * 5 + 5, n) + ' of ' + n : '',
+          myPageLine: TRON ? (n ? 'Showing ' + (page * TARGET_PAGE_SIZE + 1) + ' to ' + Math.min((page + 1) * TARGET_PAGE_SIZE, n) + ' of ' + n + ' transcripts' : '') : pages > 1 ? 'Showing ' + (page * TARGET_PAGE_SIZE + 1) + '-' + Math.min((page + 1) * TARGET_PAGE_SIZE, n) + ' of ' + n : '',
           myPrev: () => go(Math.max(0, page - 1)), myPrevFg: page === 0 ? '#B9C3D8' : '#0B1220',
           myNext: () => go(Math.min(pages - 1, page + 1)), myNextFg: page >= pages - 1 ? '#B9C3D8' : '#0B1220', myPageNow: page }; })(),
       actNoQ: !s.actQ.trim() && !TRON,
       // a summary is built from the pill that appears once conversations are picked, as a route is
       // the centre button adds an entry
-      visitList: ins ? MY.shown.slice(Math.min(ACTPG, Math.max(0, Math.ceil(MY.shown.length / 5) - 1)) * 5).slice(0, 5).map(v => this.visitView(v)) : actShown.slice(visPage * TARGET_PAGE_SIZE, (visPage + 1) * TARGET_PAGE_SIZE).map(v => this.visitView(v)),
+      visitList: ins ? MY.shown.slice(Math.min(ACTPG, Math.max(0, Math.ceil(MY.shown.length / TARGET_PAGE_SIZE) - 1)) * TARGET_PAGE_SIZE).slice(0, TARGET_PAGE_SIZE).map(v => this.visitView(v)) : actShown.slice(visPage * TARGET_PAGE_SIZE, (visPage + 1) * TARGET_PAGE_SIZE).map(v => this.visitView(v)),
       visPager: ins ? [] : this.pager(visPage, actShown.length, p => this.setState({ myPage:p })),
       // a card's menu: Open, Delete, and the website's delete dialog
       myMenuAsk: s.myMenu, myMenuOpts: !s.myMenu,
@@ -12230,10 +12124,9 @@ class Component extends DCLogic {
       ...(shown('summaries', 'summary') || /^(smy|summary)/.test(s.sheet || '') ? this.smyView(scr) : { showSummaries:false }),
 
       // sheets
-      hasSheet: !!s.sheet, sheetHeight: s.sheet === 'insight' || s.sheet === 'coverage' ? '88%' : 'auto', sheetTitle: s.sheet === 'leakage' ? 'Leakage report' : s.sheet === 'views' ? 'Workspace view' : s.sheet === 'smysrc' ? (s.smySrc && s.smySrc.view && s.smySrc.view.state === 'pending' ? 'Review the saved source interpretation' : 'Saved source evidence') : titles[s.sheet] || '', closeSheet: () => {
+      hasSheet: !!s.sheet, sheetHeight: s.sheet === 'insight' || s.sheet === 'coverage' ? '88%' : 'auto', sheetTitle: s.sheet === 'leakage' ? 'Leakage report' : s.sheet === 'views' ? 'Workspace view' : titles[s.sheet] || '', closeSheet: () => {
         if (s.sheet === 'range') { this.setState({ ...s.omBefore, sheet:null, omBefore:null, omStatesOn:false }); return; }
         if (s.sheet === 'form' && s.fm && s.fm.fromCov) { if (!s.fm.busy) this.formDone(false); return; }
-        if (s.sheet === 'smysrc') { this.smySrcClose(); return; }
         if (s.sheet === 'sphreq' && s.sphReqBusy) return;
         if (s.sheet === 'sphconf') this.sphConfDone();
         if (s.sheet === 'tracker' && (s.trkBusy || this.trkDirty())) { if (!s.trkBusy) this.setState({ trkBlocked:true }); return; }
@@ -12295,7 +12188,7 @@ class Component extends DCLogic {
         ...(ME.staff ? [{ icon:'⇄', label:'Account', meta:(PICKS.find(p => ME.pick ? p.id === ME.pick : p.account === s.account) || A).name, go: () => this.sheet('account') }] : []),
         ...(canChangeView ? [{ icon:'▤', label:'Workspace view', meta:viewPickLabel, go:openViews }] : []),
         { icon:'▤',label:'Privacy policy',meta:'docnexus.ai',go:() => this.openPrivacy() },
-        { icon:'↪', label:'Sign out', meta:'', go: () => this.signOut() }
+        { icon:'↪', ...(() => { const n = this.unsentCount(); return s.signOutAsk && n ? { label:'Sign out anyway', meta:n + (n === 1 ? ' change has not been sent yet' : ' changes have not been sent yet') } : { label:'Sign out', meta:'' }; })(), go: () => this.signOut() }
       ].map(r => ({ ...r, iconD:glyphD(r.icon) })),
 
       // add insight sheet
