@@ -1205,7 +1205,7 @@ input,textarea,button{font-family:inherit}
               <sc-if value="{{ pt.hasCap }}" hint-placeholder-val="{{ false }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">{{ pt.cap }}</span></sc-if>
               <div style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                 <sc-for list="{{ pt.opts }}" as="o" hint-placeholder-count="2">
-                  <button onClick="{{ o.go }}" aria-label="{{ o.aria }}" style="flex:1 0 auto;padding:7px 8px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
+                  <button onClick="{{ o.go }}" aria-label="{{ o.aria }}" style="flex:1 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};cursor:pointer;"><span style="font-size:12.5px;font-weight:650;white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:20px;padding:1px 6px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.4;text-align:center;">{{ o.count }}</div></sc-if></button>
                 </sc-for>
               </div>
             </div>
@@ -1491,7 +1491,7 @@ input,textarea,button{font-family:inherit}
               </div>
             </sc-if>
             <sc-if value="{{ routeDirectionsOn }}" hint-placeholder-val="{{ false }}"><div style="margin:12px 18px 0;display:flex;flex-direction:column;gap:8px;"><sc-for list="{{ routeMapsLinks }}" as="ml" hint-placeholder-count="1"><button onClick="{{ ml.go }}" style="padding:11px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#2447C4;font-size:13px;font-weight:700;cursor:pointer;">{{ ml.label }}</button></sc-for></div></sc-if>
-            <sc-if value="{{ routeBestOn }}" hint-placeholder-val="{{ false }}"><div style="margin:12px 18px 0;"><button onClick="{{ bestOrder }}" style="width:100%;padding:11px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#22409F;font-size:13px;font-weight:700;cursor:pointer;">Put in the best order</button></div></sc-if>
+            <sc-if value="{{ routeBestOn }}" hint-placeholder-val="{{ false }}"><div style="margin:12px 18px 0;"><button onClick="{{ bestOrder }}" title="Put the stops in the best order" style="width:100%;padding:11px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#22409F;font-size:13px;font-weight:700;cursor:pointer;">Best order</button></div></sc-if>
             <div style="padding:16px 18px 0;display:flex;flex-direction:column;gap:0;">
               <sc-for list="{{ routeGroups }}" as="g" hint-placeholder-count="2">
                 <div style="display:flex;gap:12px;">
@@ -1528,7 +1528,7 @@ input,textarea,button{font-family:inherit}
               <sc-if value="{{ noRoute }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:24px 16px;text-align:center;background:#fff;border:1px dashed #C9D2E4;border-radius:16px;font-size:13.5px;color:#5B6478;">No visits yet. Add doctors from Targets.</div>
               </sc-if>
-              <button onClick="{{ toTargets }}" style="margin-top:2px;width:100%;padding:13px;border:1px dashed #B9C3D8;border-radius:14px;background:#EDF1FB;color:#22409F;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"></path></svg>Add visits from Targets</button>
+              <button onClick="{{ toTargets }}" title="Add visits from Targets" style="margin-top:2px;width:100%;padding:13px;border:1px dashed #B9C3D8;border-radius:14px;background:#EDF1FB;color:#22409F;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"></path></svg>Add visits</button>
               <sc-if value="{{ canStart }}" hint-placeholder-val="{{ true }}">
                 <button onClick="{{ startRun }}" style="margin-top:12px;padding:15px;border:0;border-radius:14px;background:#2447C4;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px -10px rgba(36,71,196,.8);">{{ startRunLabel }}</button>
               </sc-if>
@@ -1561,7 +1561,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ runBooked }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:row;margin-top:8px;"><div style="display:flex;flex-direction:row;align-items:center;gap:5px;padding:3px 10px 3px 8px;border-radius:999px;background:#E7ECFA;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22409F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:11.5px;font-weight:700;color:#22409F;">Booked</span></div></div></sc-if>
               </div>
             </div>
-            <sc-if value="{{ runDirectionsOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runDirections }}" aria-label="Directions to this stop" style="margin:12px 18px 0;padding:11px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#2447C4;font-size:13px;font-weight:700;cursor:pointer;">Directions to this stop</button></sc-if>
+            <sc-if value="{{ runDirectionsOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runDirections }}" aria-label="Directions to this stop" title="Directions to this stop" style="margin:12px 18px 0;padding:11px;border:1px solid #D7DEEC;border-radius:13px;background:#fff;color:#2447C4;font-size:13px;font-weight:700;cursor:pointer;">Directions</button></sc-if>
             <div style="display:flex;gap:8px;padding:14px 18px 0;">
               <sc-if value="{{ runHasRecord }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runRecord }}" style="padding:13px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#DD6134" stroke="none"><circle cx="12" cy="12" r="6"></circle></svg>Record</button></sc-if>
               <button onClick="{{ runLog }}" style="padding:13px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9 M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>{{ runLogBtn }}</button>
@@ -1952,24 +1952,27 @@ input,textarea,button{font-family:inherit}
               <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;margin-bottom:-6px;">{{ repEyebrow }}</div>
               <div style="font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:-.02em;">Reports</div>
               <div style="font-size:13.5px;color:#5B6478;line-height:1.45;">{{ repSub }}</div>
-              <div style="display:flex;padding:3px;border-radius:12px;background:#E6EAF2;">
-                <sc-for list="{{ repTabs }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:1;padding:9px 4px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;line-height:1.25;cursor:pointer;">{{ o.label }} <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7A839A;">{{ o.count }}</span></button></sc-for>
+              <div style="display:flex;gap:2px;padding:3px;border-radius:12px;background:#E6EAF2;">
+                <sc-for list="{{ repTabs }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:9px 6px 8px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};cursor:pointer;"><span style="font-size:12.5px;font-weight:650;line-height:1.2;text-align:center;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ true }}"><div style="min-width:22px;padding:1px 7px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.45;text-align:center;">{{ o.count }}</div></sc-if></button></sc-for>
               </div>
               <div style="background:#fff;border:1px solid #E1E6F0;border-radius:14px;overflow:hidden;">
-                <div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.9fr);gap:8px;padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">
-                  <span>{{ repH1 }}</span><span>{{ repH2 }}</span><span>{{ repH3 }}</span><span style="text-align:right;">STATUS</span>
+                <sc-if value="{{ repMsgOn }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;font-size:13.5px;color:#5B6478;line-height:1.45;">{{ repMsg }}</div></sc-if><sc-if value="{{ repRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ repRetryGo }}" style="margin:0 14px 14px;padding:10px 16px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#2447C4;font-size:14px;font-weight:600;cursor:pointer;">{{ repRetryLabel }}</button></sc-if>
+                <sc-if value="{{ repEmptyMine }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;font-size:13.5px;color:#5B6478;line-height:1.45;">No reports yet. Open an account and choose <b>Generate leakage report</b>.</div></sc-if>
+                <sc-if value="{{ repEmptyEmails }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;font-size:13.5px;color:#5B6478;line-height:1.45;">No batch emails yet. On Home, tick HCPs under <b>My HCPs</b> and choose <b>Write emails</b>.</div></sc-if>
+                <div style="display:flex;flex-direction:column;margin-top:-1px;">
+                  <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="2">
+                    <button onClick="{{ r.go }}" style="display:flex;flex-direction:column;gap:6px;width:100%;padding:13px 14px;border:0;border-top:1px solid #F0F3F8;background:#fff;text-align:left;cursor:pointer;opacity:{{ r.op }};">
+                      <div style="display:flex;align-items:flex-start;gap:10px;">
+                        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                          <div style="font-size:14px;font-weight:650;color:#0B1220;line-height:1.3;">{{ r.nm }}</div>
+                          <sc-if value="{{ r.subOn }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#5B6478;line-height:1.35;">{{ r.sub }}</div></sc-if>
+                        </div>
+                        <div style="flex:0 0 auto;font-size:11px;font-weight:650;padding:3px 8px;border-radius:6px;background:{{ r.bg }};color:{{ r.fg }};">{{ r.badge }}</div>
+                      </div>
+                      <div style="font-size:12px;color:#7A839A;line-height:1.35;">{{ r.meta }}</div>
+                    </button>
+                  </sc-for>
                 </div>
-                <sc-if value="{{ repMsgOn }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">{{ repMsg }}</div></sc-if><sc-if value="{{ repRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ repRetryGo }}" style="margin:0 14px 14px;padding:10px 16px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#2447C4;font-size:14px;font-weight:600;cursor:pointer;">{{ repRetryLabel }}</button></sc-if>
-                <sc-if value="{{ repEmptyMine }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">No reports yet. Open an account and choose <b>Generate leakage report</b>.</div></sc-if>
-                <sc-if value="{{ repEmptyEmails }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 14px;border-top:1px solid #F0F3F8;font-size:13.5px;color:#5B6478;line-height:1.45;">No batch emails yet. On Home, tick HCPs under <b>My HCPs</b> and choose <b>Write emails</b>.</div></sc-if>
-                <sc-for list="{{ repRows }}" as="r" hint-placeholder-count="2">
-                  <button onClick="{{ r.go }}" style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.9fr);gap:8px;align-items:center;width:100%;padding:12px;border:0;border-top:1px solid #F0F3F8;background:#fff;text-align:left;cursor:pointer;opacity:{{ r.op }};">
-                    <span style="min-width:0;"><span style="display:block;font-size:13px;font-weight:650;color:#0B1220;line-height:1.25;">{{ r.nm }}</span><sc-if value="{{ r.subOn }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:11.5px;color:#5B6478;margin-top:2px;">{{ r.sub }}</span></sc-if></span>
-                    <span style="min-width:0;"><span style="display:block;font-size:12px;color:#0B1220;">{{ r.c1 }}</span><sc-if value="{{ r.c2On }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:11px;color:#7A839A;margin-top:2px;">{{ r.c2 }}</span></sc-if></span>
-                    <span style="font-size:12px;color:#5B6478;">{{ r.size }}</span>
-                    <span style="display:flex;justify-content:flex-end;"><span style="display:block;font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;background:{{ r.bg }};color:{{ r.fg }};">{{ r.badge }}</span></span>
-                  </button>
-                </sc-for>
               </div>
             </div>
             <div style="height:120px;"></div>
@@ -2067,7 +2070,7 @@ input,textarea,button{font-family:inherit}
                   <sc-for list="{{ omLayers }}" as="l" hint-placeholder-count="4"><button onClick="{{ l.go }}" title="{{ l.hint }}" style="min-height:44px;padding:7px 7px;border:0;border-radius:9px;background:{{ l.bg }};color:{{ l.fg }};font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">{{ l.label }}</button></sc-for>
                 </div>
               </div>
-              <sc-if value="{{ omShowClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ omClearArea }}" style="align-self:flex-start;padding:5px 10px;border:1px solid #9DB3EE;border-radius:999px;background:#EEF3FD;color:#22409F;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;">Clear map filters<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button></sc-if>
+              <sc-if value="{{ omShowClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ omClearArea }}" title="Clear map filters" style="align-self:flex-start;padding:5px 10px;border:1px solid #9DB3EE;border-radius:999px;background:#EEF3FD;color:#22409F;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;">Clear filters<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button></sc-if>
             </div>
 
             <sc-if value="{{ omGeo }}" hint-placeholder-val="{{ false }}">
@@ -2548,7 +2551,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ v.heroOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;font-weight:500;line-height:1.4;color:{{ v.cardHeroC }};font-style:{{ v.cardHeroFs }};display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">{{ v.cardHero }}</span></sc-if>
                       <span style="display:flex;align-items:center;gap:10px;padding-top:11px;border-top:1px solid #E1E6F0;">
                         <span data-kit="avatar" data-photo="{{ v.photo }}" data-npi="{{ v.npi }}" data-initials="{{ v.cardIni }}" style="width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:10.5px;font-weight:700;">{{ v.cardIni }}</span>
-                        <span style="flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span style="font-weight:650;color:#0B1220;">{{ v.cardName }}</span><span style="font-size:11.5px;color:#7A839A;">{{ v.cardBy }}</span></span>
+                        <span style="flex:1;min-width:0;font-size:13px;line-height:1.35;"><span style="font-weight:650;color:#0B1220;">{{ v.cardName }}</span><span style="font-size:11.5px;color:#7A839A;">{{ v.cardBy }}</span></span>
                         <span style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:0 1 auto;"><sc-for list="{{ v.cardChips }}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;background:{{ c.bg }};color:{{ c.fg }};">{{ c.label }}</span></sc-for></span>
                       </span>
                     </button>
@@ -2618,6 +2621,7 @@ input,textarea,button{font-family:inherit}
                 </sc-if>
               </div>
             </sc-if>
+            <div style="height:120px;"></div>
           </div>
         </sc-if>
 
@@ -2984,8 +2988,8 @@ input,textarea,button{font-family:inherit}
                   </div>
                 </sc-if>
                 <sc-if value="{{ pkCoverOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><button onClick="{{ pkCover }}" style="border:0;background:none;padding:2px 0;cursor:pointer;"><span style="display:flex;align-items:center;gap:2px;font-size:13px;font-weight:650;color:#2447C4;">Territory coverage<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></span></button><sc-if value="{{ pkExportOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ pkExport }}" style="flex:0 0 auto;padding:6px 4px;border:0;background:none;color:#2447C4;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"></path></svg>Export</button></sc-if></div></sc-if>
-                <sc-if value="{{ pkWhoseOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ pkWhose }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for></div></sc-if>
-                <sc-if value="{{ pkCoversOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ pkCovers }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for></div></sc-if>
+                <sc-if value="{{ pkWhoseOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ pkWhose }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;"><span style="white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:18px;padding:0 5px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.45;text-align:center;">{{ o.count }}</div></sc-if></button></sc-for></div></sc-if>
+                <sc-if value="{{ pkCoversOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ pkCovers }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;"><span style="white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:18px;padding:0 5px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.45;text-align:center;">{{ o.count }}</div></sc-if></button></sc-for></div></sc-if>
                 <sc-if value="{{ pkSortsOn }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ pkSorts }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.go }}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for></div>
                 </sc-if>
@@ -3120,7 +3124,7 @@ input,textarea,button{font-family:inherit}
                 <div style="display:flex;flex-direction:column;gap:7px;max-height:288px;overflow-y:auto;">
                   <sc-for list="{{ smyPickedRows }}" as="r" hint-placeholder-count="2">
                     <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #E1E6F0;border-radius:11px;background:#fff;">
-                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:13.5px;font-weight:650;color:#0B1220;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.hcp }}</span><span style="display:block;font-size:12px;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.snippet }}</span></span>
+                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:13.5px;font-weight:650;line-height:1.3;color:#0B1220;">{{ r.hcp }}</span><span style="display:block;font-size:12px;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.snippet }}</span></span>
                       <button onClick="{{ r.drop }}" aria-label="Remove" style="width:28px;height:28px;flex:0 0 28px;border:0;border-radius:8px;background:#F1F4F9;color:#5B6478;font-size:12px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
                     </div>
                   </sc-for>
@@ -3745,7 +3749,7 @@ input,textarea,button{font-family:inherit}
                     </div>
                   </div>
                 </sc-for>
-                <sc-if value="{{ obxRetryAllOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ obxRetryAll }}" style="padding:11px 18px;border-radius:999px;border:0;background:#2447C4;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Send everything now</button></sc-if>
+                <sc-if value="{{ obxRetryAllOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ obxRetryAll }}" title="Send everything now" style="padding:11px 18px;border-radius:999px;border:0;background:#2447C4;color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Send all</button></sc-if>
               </div>
             </sc-if>
 
@@ -4821,21 +4825,6 @@ input,textarea,button{font-family:inherit}
                   </div>
                 </sc-if>
                 <sc-if value="{{ covReady }}" hint-placeholder-val="{{ false }}">
-                  <sc-if value="{{ covFocusOn }}" hint-placeholder-val="{{ false }}">
-                    <div style="display:flex;align-items:center;gap:8px;">
-                      <span style="width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:{{ covFocusDot }};"></span>
-                      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;color:#0B1220;">{{ covFocusName }}</span>
-                      <button onClick="{{ covAllGo }}" aria-label="Show all territories" title="Show all territories" style="width:32px;height:32px;flex:0 0 32px;border:1px solid #D7DEEC;border-radius:9px;background:#fff;color:#5B6478;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
-                    </div>
-                  </sc-if>
-                  <sc-if value="{{ covShowingOn }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:#5B6478;">{{ covShowing }}</div></sc-if>
-                  <sc-if value="{{ covKeyOn }}" hint-placeholder-val="{{ false }}">
-                    <div aria-live="polite" style="display:flex;flex-direction:column;gap:3px;">
-                      <sc-if value="{{ covKeyHeadOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-weight:700;color:#0B1220;">{{ covKeyHead }}</span></sc-if>
-                      <sc-for list="{{ covKeyLines }}" as="k" hint-placeholder-count="1"><span style="font-size:12px;color:{{ k.fg }};line-height:1.4;">{{ k.text }}</span></sc-for>
-                      <sc-if value="{{ covLocRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ covLocRetry }}" style="align-self:flex-start;border:0;background:none;padding:2px 0;font-size:12.5px;font-weight:650;color:#2447C4;cursor:pointer;">Retry locations</button></sc-if>
-                    </div>
-                  </sc-if>
                   <sc-if value="{{ covStageOn }}" hint-placeholder-val="{{ false }}"><div style="padding:22px 14px;border:1px dashed #D7DEEC;border-radius:14px;background:#F7F9FC;font-size:13px;color:#5B6478;line-height:1.45;text-align:center;">{{ covStage }}</div></sc-if>
                   <sc-if value="{{ covMapOn }}" hint-placeholder-val="{{ true }}">
                   <div aria-label="Territory map" style="position:relative;height:300px;border-radius:14px;overflow:hidden;border:1px solid #E1E6F0;background:#EEF1F4;">
@@ -4853,6 +4842,21 @@ input,textarea,button{font-family:inherit}
                       <button onClick="{{ covReload }}" aria-label="Reload map" style="width:34px;padding:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:9px;background:#fff;color:#0B1220;box-shadow:0 4px 12px -6px rgba(11,18,32,.4);cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6 M20.5 15a9 9 0 1 1-2.1-9.4L21 10"></path></svg></button>
                     </div>
                   </div>
+                  </sc-if>
+                  <sc-if value="{{ covFocusOn }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:{{ covFocusDot }};"></span>
+                      <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;color:#0B1220;">{{ covFocusName }}</span>
+                      <button onClick="{{ covAllGo }}" aria-label="Show all territories" title="Show all territories" style="width:32px;height:32px;flex:0 0 32px;border:1px solid #D7DEEC;border-radius:9px;background:#fff;color:#5B6478;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ covShowingOn }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:#5B6478;">{{ covShowing }}</div></sc-if>
+                  <sc-if value="{{ covKeyOn }}" hint-placeholder-val="{{ false }}">
+                    <div aria-live="polite" style="display:flex;flex-direction:column;gap:3px;">
+                      <sc-if value="{{ covKeyHeadOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;font-weight:700;color:#0B1220;">{{ covKeyHead }}</span></sc-if>
+                      <sc-for list="{{ covKeyLines }}" as="k" hint-placeholder-count="1"><span style="font-size:12px;color:{{ k.fg }};line-height:1.4;">{{ k.text }}</span></sc-for>
+                      <sc-if value="{{ covLocRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ covLocRetry }}" style="align-self:flex-start;border:0;background:none;padding:2px 0;font-size:12.5px;font-weight:650;color:#2447C4;cursor:pointer;">Retry locations</button></sc-if>
+                    </div>
                   </sc-if>
                   <sc-if value="{{ covSelOn }}" hint-placeholder-val="{{ false }}">
                     <div aria-label="Selected result" style="display:flex;flex-direction:column;gap:4px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
@@ -4877,8 +4881,8 @@ input,textarea,button{font-family:inherit}
                   <sc-if value="{{ covCrumbOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ covCrumbGo }}" aria-label="{{ covCrumbAria }}" style="align-self:flex-start;display:flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>{{ covCrumb }}</button></sc-if>
                   <sc-if value="{{ covTerrOn }}" hint-placeholder-val="{{ true }}">
                     <div style="display:flex;flex-direction:column;gap:8px;">
-                      <sc-if value="{{ covWhoseOn }}" hint-placeholder-val="{{ false }}"><div aria-label="Whose territories" style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ covWhose }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for></div></sc-if>
-                      <div aria-label="Territory coverage" style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ covCovers }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for></div>
+                      <sc-if value="{{ covWhoseOn }}" hint-placeholder-val="{{ false }}"><div aria-label="Whose territories" style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ covWhose }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;"><span style="white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:18px;padding:0 5px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.45;text-align:center;">{{ o.count }}</div></sc-if></button></sc-for></div></sc-if>
+                      <div aria-label="Territory coverage" style="display:flex;gap:6px;overflow-x:auto;"><sc-for list="{{ covCovers }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer;"><span style="white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:18px;padding:0 5px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.45;text-align:center;">{{ o.count }}</div></sc-if></button></sc-for></div>
                       <div aria-label="Territories shown on map" style="background:#fff;border:1px solid #E1E6F0;border-radius:14px;overflow:hidden;">
                         <sc-for list="{{ covLegend }}" as="o" hint-placeholder-count="3">
                           <div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-bottom:1px solid #F0F3F8;">
@@ -5974,7 +5978,7 @@ class Component extends DCLogic {
     this._exploreFigKey = key;
     this._exploreFigRead = read;
     const done = () => { if (!this._gone) this.setState(st => ({ exploreTick:(st.exploreTick || 0) + 1 })); };
-    read(query.request).then(done, done);
+    read(query.request, done).then(done, done);
   }
 
   loadTargetWeekdays() {
@@ -6624,7 +6628,7 @@ class Component extends DCLogic {
       smyStatus: !wired ? 'Summaries aren’t connected yet' : s.smyLoading ? 'Loading conversations...' : s.smyReadErr ? 'Conversations couldn’t load.' : '',
       smyRetryOn:!!s.smyReadErr, smyRetry:() => { this._smyKey = null; this.loadSummaries(); },
       smyRows: !wired || s.smyLoading ? [] : shown.slice(page * 10, page * 10 + 10).map(c => { const t = SMY_SENT[c.sentiment] || SMY_SENT.neutral;
-        return { title:c.title, meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
+        return { title:String(c.title || '').replace(/([_./])(?=[A-Za-z0-9])/g, '$1\u200B'), meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
           sentBg:t[0], sentFg:t[1], ...box(s.smySel.includes(c.id)), toggle: () => tick('smySel', c.id) }; }),
       smyEmpty: wired && !s.smyLoading && !s.smyReadErr && shown.length === 0 && (s.smyAll !== null || s.smyApplied),
       smyPageLine: !wired || s.smyLoading || !shown.length ? '' : pages > 1 ? 'Showing ' + (page * 10 + 1) + ' to ' + Math.min(page * 10 + 10, shown.length) + ' of ' + shown.length + ' conversations'
@@ -7606,7 +7610,7 @@ class Component extends DCLogic {
     K.label = (text, sub) => ({ isLabel:true, text, sub:sub || '', hasSub:!!sub });
     K.note = (text, o = {}) => ({ isNote:true, text, fg:o.fg || '#5B6478', go:o.go || sdNope, goLabel:o.goLabel || '', hasGo:!!o.go });
     K.tiles = arr => ({ isTiles:true, tiles:arr.map(t => ({ bg:'#fff', bd:'#E1E6F0', fg:'#0B1220', sub:'', ...t, hasSub:!!t.sub })) });
-    K.toggle = (cap, opts, cur, on) => ({ isToggle:true, cap:cap || '', hasCap:!!cap, opts:opts.map(([k, label, n]) => ({ label:n == null ? label : label + ' · ' + n, aria:label, ...seg(cur === k), go:() => on(k) })) });
+    K.toggle = (cap, opts, cur, on) => ({ isToggle:true, cap:cap || '', hasCap:!!cap, opts:opts.map(([k, label, n]) => ({ label, aria:label, countOn:n != null, count:n == null ? '' : n, chipBg:cur === k ? '#E7ECFA' : '#F4F6FB', chipFg:cur === k ? '#22409F' : '#5B6478', ...seg(cur === k), go:() => on(k) })) });
     K.search = (ph, value, on) => ({ isSearch:true, ph, q:value || '', hasQ:!!value, setQ:e => on(e.target.value), clearQ:() => on('') });
     K.btn = (label, go, o = {}) => ({ isBtn:true, label, go, aria:o.aria || label, bg:o.bg || '#fff', fg:o.fg || '#22409F', bd:o.bd || '#C9D5F5' });
     // a dropdown: `cur` is a list (multi) or one value; `opts` are { id, label, sub }
@@ -8453,8 +8457,8 @@ class Component extends DCLogic {
   terrChips(tf, then) {
     const n = v => v.toLocaleString('en-US');
     return {
-      whose: [['all', 'All', tf.own.length], ['mine', 'Mine', tf.own.length - tf.sharedN], ['shared', 'Shared with me', tf.sharedN]].map(([k, label, c]) => ({ label:label + ' · ' + n(c), ...chip(tf.whoseNow === k), go: () => this.setState(st => ({ terrWhose:k, ...then(st) })) })),
-      covers: [['all', 'All'], ['states', 'States'], ['zips', 'ZIP codes']].map(([k, label]) => ({ label:label + ' ' + n(tf.own.filter(t => tf.covers(t, k)).length), ...chip(tf.coverNow === k), go: () => this.setState(st => ({ terrCover:k, ...then(st) })) })),
+      whose: [['all', 'All', tf.own.length], ['mine', 'Mine', tf.own.length - tf.sharedN], ['shared', 'Shared with me', tf.sharedN]].map(([k, label, c]) => ({ label, count:n(c), countOn:true, chipBg:tf.whoseNow === k ? '#4A68D2' : '#F1F4F9', chipFg:tf.whoseNow === k ? '#fff' : '#5B6478', ...chip(tf.whoseNow === k), go: () => this.setState(st => ({ terrWhose:k, ...then(st) })) })),
+      covers: [['all', 'All'], ['states', 'States'], ['zips', 'ZIP codes']].map(([k, label]) => ({ label, count:n(tf.own.filter(t => tf.covers(t, k)).length), countOn:true, chipBg:tf.coverNow === k ? '#4A68D2' : '#F1F4F9', chipFg:tf.coverNow === k ? '#fff' : '#5B6478', ...chip(tf.coverNow === k), go: () => this.setState(st => ({ terrCover:k, ...then(st) })) })),
     };
   }
   // Field Pro's territory coverage map (TerritoryMapPanel.tsx): the counties each territory covers, shaded on the map; a state
@@ -8557,12 +8561,15 @@ class Component extends DCLogic {
     const savedDots = saved.rows.filter(r => placed(r) && !inCounty.has(r.id)).map(r => dot(view ? 'saved:' + r.id : r.id, r, 10, !view && c.savedSel === r.id, () => pickSaved(r.id)));
     const max = view ? view.rows.reduce((m, r) => r.count != null && r.count > m ? r.count : m, 0) : 0;
     const resultDots = view ? view.rows.filter(placed).map(r => dot(r.id, r, r.count != null && max > 0 ? Math.round(8 + 20 * Math.sqrt(r.count / max)) : 10, c.sel === r.id, () => pickRow(r.id))) : [];
-    // the camera, kept on a county or a result: the territory in focus, else the saved accounts with a margin, else every territory
+    // the camera, kept on a county or a result: the territory in focus, else every territory shown. Never the saved accounts (they load later and
+    // moved the camera, and one far-off account framed the world); they frame it only when no territory can be drawn.
     const spots = saved.rows.filter(placed), corners = r => [{ lat:r.box.s, lng:r.box.w }, { lat:r.box.n, lng:r.box.e }];
     const around = pts => { let lo = 90, hi = -90, w = 180, e = -180;
       pts.forEach(p => { lo = Math.min(lo, p.lat); hi = Math.max(hi, p.lat); w = Math.min(w, p.lng); e = Math.max(e, p.lng); });
       const dy = Math.max(0.25, (hi - lo) * 0.04), dx = Math.max(0.25, (e - w) * 0.04); return [{ lat:lo - dy, lng:w - dx }, { lat:hi + dy, lng:e + dx }]; };
-    const fit = focusRow ? (focusRow.box ? corners(focusRow) : []) : spots.length ? around(spots) : rows.filter(r => r.box).flatMap(corners);
+    const terrFit = rows.filter(r => r.box).flatMap(corners);
+    const fit = focusRow ? (focusRow.box ? corners(focusRow) : []) : terrFit.length ? terrFit : spots.length ? around(spots) : [];
+    const steady = focusRow ? !!focusRow.box : terrFit.length > 0;
     // what the map says in its place (TerritoryMapPanel.tsx:520-535): a rep with no territories at all is told how to get one, not to change the filters
     const stage = !rows.length ? (f.own.length ? 'No territories match these filters.' : 'No territories yet. Create a territory or upload ZIP codes to see its coverage.') : !shapes.length && !savedDots.length && !resultDots.length ? 'No mappable coverage. Open the territory for its details.' : '';
     // the result key: what the dots are and how many have a place
@@ -8634,7 +8641,7 @@ class Component extends DCLogic {
       covKeyOn:!!key, covKeyHeadOn:!!(key && key.head), covKeyHead: key ? key.head : '', covKeyLines: key ? key.lines : [],
       covLocRetryOn: !!key && hcp && view.locateFailed && set.rows.length > 0, covLocRetry: () => this.countyRead(req),
       covStageOn:!!stage, covStage:stage, covMapOn:!stage,
-      covMap: { pins:[...savedDots, ...resultDots], shapes, fit, start:null, radiusMi:null, halos:[], sel:null, cmd:c.cmd, fitKey:JSON.stringify([focus, [...shown], saved.state, spots.length]), fitAll:true,
+      covMap: { pins:[...savedDots, ...resultDots], shapes, fit, start:null, radiusMi:null, halos:[], sel:null, cmd:c.cmd, fitKey:JSON.stringify([focus, [...shown], steady ? 0 : [saved.state, spots.length]]), fitAll:true,
         inset:{ top:20, bottom:20 }, ...(SERVICE.county ? { onArea: k => this.covCounty(k) } : {}) },
       covZoomIn: () => this.covCmd('in'), covZoomOut: () => this.covCmd('out'), covReset: () => this.covReset(), covReload: () => this.covReload(),
       covSelOn:!!card, covSelEyebrow: cardHcp ? 'HCP' : 'ORGANIZATION', covSelName: card ? nameOf(card, cardHcp) : '', covSelClose: () => this.covSet({ sel:null, savedSel:null }),
@@ -8658,7 +8665,7 @@ class Component extends DCLogic {
           zipOn:zips.length > 0, zip: n(zips.length) + ' saved ZIP ' + (zips.length === 1 ? 'code' : 'codes') + ' · Approximate ZIP coverage', missOn:!!miss, miss,
           openAria:'Open ' + r.name, open: () => openList(r.id),
           editOn: t.owner !== false && !!t.id, editTip: zipsOnly ? 'Edit ZIP codes' : 'Edit states', edit: () => zipsOnly ? this.openZipEdit(t, true) : this.openTerrEdit(t, true),
-          go: () => { if (drawn) this.covReset({ focus:r.id, savedQ:'', savedPage:0 }); } }; }),
+          go: () => { if (drawn) { this.covReset({ focus:r.id, savedQ:'', savedPage:0 }); toMap(); } } }; }),
       covTerrPager: this.pager(tPage, rows.length, p => { this.covSet({ terrPage:p }); panelTop('Territories shown on map'); }, PER, true).map(p => ({ ...p, label:p.label + ' territories' })) };
   }
   // Insights' Create target list: a name, and for a smart list at least one rule
@@ -9916,19 +9923,21 @@ class Component extends DCLogic {
     // the name column is narrow on a phone: Android never breaks a line after a hyphen (it leaves that to hyphenation, which is off),
     // so "Healthcare-Cleveland" was cut as "Health / care-Cleveland". A zero-width space after the hyphen lets it wrap there, as the web does
     const hy = t => String(t || '').replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1-\u200B');
-    const row = x => { const [bg, fg] = tone[x.tone || '']; return { sub:'', c2:'', op:1, ...x, nm:hy(x.nm), subOn:!!x.sub, c2On:!!x.c2, bg, fg }; };
+    const row = x => { const [bg, fg] = tone[x.tone || '']; return { sub:'', op:1, ...x, nm:hy(x.nm), subOn:!!x.sub, bg, fg }; };
+    // a row reads as one line under its name: who, when, how big (a dash is not a size)
+    const meta = (...p) => p.filter(x => x && x !== '—').join(' · ');
     const finished = s.reports.filter(r => !r.busy), running = s.reports.some(r => r.busy);
-    const rows = tab === 'emails' ? (jobs || []).map(j => row({ nm:j.purpose, sub:j.count, c1:j.when, c2:j.time, size:j.emails, badge:j.badge, tone:j.tone, go: () => this.toast('Opening a batch email job isn’t connected yet') }))
-      : tab === 'shared' ? shared.map(e => row({ nm:e.name, sub:e.group, c1:e.sharedBy, c2:e.when, size:e.size, badge:e.missing ? 'Removed' : e.unresolved ? 'Checking…' : 'Shared', tone:e.missing || e.unresolved ? '' : 'new', op:e.missing ? .5 : 1, go: () => e.missing ? null : this.sheet('report', 's:' + e.id) }))
-      : s.reports.map(r => r.busy ? row({ nm:nameOf(r), c1:'You', c2:'Usually 3–5 minutes', size:'—', badge:'Generating', tone:'run', go: () => this.sheet('report', 'job') })
-        : row({ nm:nameOf(r), sub:r.group, c1:'You', c2:r.when || r.date, size:r.size || '—', badge:'Ready', tone:'ok', go: () => this.sheet('report', String(r.id)) }));
+    const rows = tab === 'emails' ? (jobs || []).map(j => row({ nm:j.purpose, sub:j.count, meta:meta(j.when, j.time, j.emails ? j.emails + ' emails' : ''), badge:j.badge, tone:j.tone, go: () => this.toast('Opening a batch email job isn’t connected yet') }))
+      : tab === 'shared' ? shared.map(e => row({ nm:e.name, sub:e.group, meta:meta(e.sharedBy ? 'Shared by ' + e.sharedBy : '', e.when, e.size), badge:e.missing ? 'Removed' : e.unresolved ? 'Checking…' : 'Shared', tone:e.missing || e.unresolved ? '' : 'new', op:e.missing ? .5 : 1, go: () => e.missing ? null : this.sheet('report', 's:' + e.id) }))
+      : s.reports.map(r => r.busy ? row({ nm:nameOf(r), meta:'You · Usually 3–5 minutes', badge:'Generating', tone:'run', go: () => this.sheet('report', 'job') })
+        : row({ nm:nameOf(r), sub:r.group, meta:meta('You', r.when || r.date, r.size), badge:'Ready', tone:'ok', go: () => this.sheet('report', String(r.id)) }));
     const msg = (tab === 'mine' ? (RV.loading ? 'Loading your reports…' : RV.failed ? 'Your reports could not be loaded. Try again.' : '')
       : tab === 'shared' ? (RV.loading ? 'Loading shared reports…' : RV.sharedFailed ? 'Shared reports could not be loaded. Try again.' : shared.length ? '' : 'Nobody has shared a report with you yet.') : '');
     return {
       repEyebrow: RV.eyebrow, repSub: tab === 'emails' ? 'Emails written for your HCPs, one row per batch. Open one to fill in its blanks and download it for a mail merge.' : 'One PDF per account. Shared links open in DocNexus.',
       repTabs: [['mine', 'My reports', s.reports.length], ['shared', 'Shared with me', shared.length], ...(jobs ? [['emails', 'Batch email jobs', jobs.length]] : [])]
-        .map(([k, label, count]) => ({ label, count, ...segOf(tab === k), go: () => this.setState({ repTab:k }) })),
-      repH1: tab === 'emails' ? 'PURPOSE' : 'ACCOUNT', repH2: tab === 'shared' ? 'SHARED BY' : 'CREATED', repH3: tab === 'emails' ? 'EMAILS' : 'SIZE',
+        // the count is a chip under the label, and only when there is something to count
+        .map(([k, label, count]) => { const on = tab === k; return { label, count, countOn: count > 0, chipBg: on ? '#E7ECFA' : '#F4F6FB', chipFg: on ? '#22409F' : '#5B6478', ...segOf(on), go: () => this.setState({ repTab:k }) }; }),
       repRows: msg ? (tab === 'mine' ? rows.filter((r, i) => s.reports[i].busy) : []) : rows,
       repMsg: msg, repMsgOn: !!msg,
       repRetryOn:!RV.loading && (tab === 'mine' ? RV.failed : tab === 'shared' && RV.sharedFailed), repRetryGo:() => this.retryLoad(), repRetryLabel:s.retrying ? 'Trying again…' : 'Try again',
@@ -11064,27 +11073,33 @@ class Component extends DCLogic {
     const leakCols = !WORKSPACE.drugAccount && WORKSPACE.view !== 'hema_sales';
     const hcoFigureCard = (h, context = '') => {
       const yoyN = h.listYoyN == null ? h.yoyN : h.listYoyN;
-      const volume = { k:WORKSPACE.metric || 'PROCEDURES', v:h.listProc || h.proc, c:'#0B1220' }, yoy = { k:'YOY', v:h.listYoy || h.yoy, c:yoyN < 0 ? '#A94D1B' : '#1C7A4E' };
-      const opportunity = !WORKSPACE.companyId || WORKSPACE.explore?.opportunity ? { k:'OPPORTUNITY', v:h.opp, c:'#22409F' } : null;
+      // a figure the card's own read (the page's prior year, opportunity and saved figures) has not brought yet reads "…": "—" means it was read and there is none
+      const wait = v => h.figWait && !has(v) ? '…' : v;
+      const volume = { k:WORKSPACE.metric || 'PROCEDURES', v:h.listProc || h.proc, c:'#0B1220' }, yoy = { k:'YOY', v:wait(h.listYoy || h.yoy), c:yoyN < 0 ? '#A94D1B' : '#1C7A4E' };
+      const opportunity = !WORKSPACE.companyId || WORKSPACE.explore?.opportunity ? { k:'OPPORTUNITY', v:wait(h.opp), c:'#22409F' } : null;
       // an account its own page has measured since (the page's live leakage and market reads) shows those here until the store has them
       const pl = Number.isFinite(h.leftN) ? null : h.profileLeak;
       const left = pl ? pl.leftN : h.leftN, measured = Number.isFinite(left) && left >= 0 && left <= 100;
       const leftLabel = !pl && has(h.left) ? h.left : pl && has(pl.left) ? pl.left : sharePct(left);
       const stayedLabel = !pl && has(h.stayed) ? h.stayed : pl && has(pl.stayed) ? pl.stayed : sharePct(100 - left);
-      const shareV = has(h.share) ? h.share : h.profileMarket?.share || h.share;
+      const shareV = wait(has(h.share) ? h.share : h.profileMarket?.share || h.share);
       const leakV = has(h.leak) ? h.leak : pl?.leak, leakFrom = has(h.leak) ? h.leakFrom : pl?.since;
       const split = leakCols && measured ? { stayed:(100 - left) + '%', left:left + '%', out:leftLabel + ' out', label:'STAYED / LEFT · ' + stayedLabel + ' stayed · ' + leftLabel + ' left' } : null;
       const lead = opportunity && has(opportunity.v) ? opportunity : volume;
       const stats = WORKSPACE.drugAccount
         // "of list" is a share of one's own book (the website's My list page only), so Explore's cards, which are no list, don't carry the cell
-        ? [...(h.listShare != null ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }] : []), yoy, { k:'CHANGE', v:h.delta, c:yoy.c }, { k:'340B', v:h.is340b, c:'#0B1220' }]
+        ? [...(h.listShare != null ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }] : []), yoy, { k:'CHANGE', v:wait(h.delta), c:yoy.c }, { k:'340B', v:wait(h.is340b), c:'#0B1220' }]
         : [...(lead === opportunity ? [volume] : []), ...(leakCols ? [{ k:'SHARE', v:shareV, c:'#0B1220' }] : []), yoy];
       const charges = leakCols && has(leakV) ? leakV + ' leaking' + (leakFrom ? ' since ' + leakFrom : '') : '';
       return accountCard(lead,stats,{ split,charges,showMetrics:true,context });
     };
-    const hcpFigureMetrics = p => [{ k:measure, v:or(p.claims), c:'#0B1220' }, { k:'YOY', v:or(p.yoy), c:!has(p.yoy) ? '#5B6478' : p.yoyN < 0 ? '#A94D1B' : '#1C7A4E' },
-      { k:measure + ' ' + (bookY - 1), v:p.priorN == null ? '—' : p.priorN.toLocaleString('en-US'), c:'#5B6478' },
-      ...(SH.lightest ? [{ k:'LIGHTEST DAY', v:or(p.day), tip:has(p.day) ? p.dayL || p.day : 'No weekday data yet', c:has(p.day) ? '#22409F' : '#5B6478' }] : [])];
+    // "…" while the card's own read (the year before's count; the lightest day, read per doctor) is under way, "—" once it was read and there is none
+    const hcpFigureMetrics = p => {
+      const yoyWait = !!p.figWait && !has(p.yoy), dayWait = !has(p.day) && !!SERVICE.weekdayWait?.(p.id);
+      return [{ k:measure, v:or(p.claims), c:'#0B1220' }, { k:'YOY', v:yoyWait ? '…' : or(p.yoy), c:!has(p.yoy) ? '#5B6478' : p.yoyN < 0 ? '#A94D1B' : '#1C7A4E' },
+        { k:measure + ' ' + (bookY - 1), v:p.priorN == null ? (p.figWait ? '…' : '—') : p.priorN.toLocaleString('en-US'), c:'#5B6478' },
+        ...(SH.lightest ? [{ k:'LIGHTEST DAY', v:dayWait ? '…' : or(p.day), tip:has(p.day) ? p.dayL || p.day : dayWait ? 'Reading the weekdays' : 'No weekday data yet', c:has(p.day) ? '#22409F' : '#5B6478' }] : [])];
+    };
     if (scr !== 'targets') items = [];
     else if (ins) {
       const prOf = id => tlist.profiles?.[id];
@@ -11771,7 +11786,7 @@ class Component extends DCLogic {
       groupsChip: cgOn.length + (cgOn.length === 1 ? ' group · ' : ' groups · ') + cgOn.reduce((n, g) => n + g.codes, 0) + (cgOn.reduce((n, g) => n + g.codes, 0) === 1 ? ' code' : ' codes'),
       targetWeekdayPages:this._targetWeekdayPages,
       profileHints:!ins && scr === 'targets' && !s.sheet && !openingTargets && !workspaceFailed
-        ? pageRows.slice(0,2).map(row => ({ kind:s.kind,id:row.id || row.npi })).filter(row => !!row.id) : [],
+        ? pageRows.slice(0,8).map(row => ({ kind:s.kind,id:row.id || row.npi })).filter(row => !!row.id) : [],
       targetItems: targetCards.map(t => ({ prio:'', prioTip:'', rmOn:false, insRmOn:false, rmGo:() => {}, ...t, rmLabel:'Remove ' + t.name + (ins ? ' from this list' : ' from your list'), rmTitle: ins ? 'Remove from list' : 'Remove from your list',
         profileLabel:'Open ' + t.name, routeLabel:(t.addLabel === 'Add' ? 'Add to route' : t.addLabel) + (t.addIcon === '✓' ? ', ' : ' ') + t.name,
         leadingOnly:!!t.hcoCard && !t.hcoCard.showMetrics,
