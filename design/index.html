@@ -12230,7 +12230,7 @@ class Component extends DCLogic {
       ...(shown('summaries', 'summary') || /^(smy|summary)/.test(s.sheet || '') ? this.smyView(scr) : { showSummaries:false }),
 
       // sheets
-      hasSheet: !!s.sheet, sheetHeight: s.sheet === 'insight' ? '88%' : 'auto', sheetTitle: s.sheet === 'leakage' ? 'Leakage report' : s.sheet === 'views' ? 'Workspace view' : s.sheet === 'smysrc' ? (s.smySrc && s.smySrc.view && s.smySrc.view.state === 'pending' ? 'Review the saved source interpretation' : 'Saved source evidence') : titles[s.sheet] || '', closeSheet: () => {
+      hasSheet: !!s.sheet, sheetHeight: s.sheet === 'insight' || s.sheet === 'coverage' ? '88%' : 'auto', sheetTitle: s.sheet === 'leakage' ? 'Leakage report' : s.sheet === 'views' ? 'Workspace view' : s.sheet === 'smysrc' ? (s.smySrc && s.smySrc.view && s.smySrc.view.state === 'pending' ? 'Review the saved source interpretation' : 'Saved source evidence') : titles[s.sheet] || '', closeSheet: () => {
         if (s.sheet === 'range') { this.setState({ ...s.omBefore, sheet:null, omBefore:null, omStatesOn:false }); return; }
         if (s.sheet === 'form' && s.fm && s.fm.fromCov) { if (!s.fm.busy) this.formDone(false); return; }
         if (s.sheet === 'smysrc') { this.smySrcClose(); return; }
