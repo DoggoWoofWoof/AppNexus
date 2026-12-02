@@ -5083,7 +5083,7 @@ const caseSpecs = s => String(s ?? '').split(',').map(x => caseSpec(x)).filter(B
 const caseName = s => {
   const t = String(s ?? '').trim();
   if (!t || t !== t.toUpperCase() || t === t.toLowerCase()) return t;
-  return t.toLowerCase().replace(/(^|[ \-'.\/(])([a-z])/g, (m, a, c) => a + c.toUpperCase()).replace(/\b(ii|iii|iv|md|do|phd|np|pa|rn|dds|dmd|mba|dpm)\b/gi, w => w.toUpperCase());
+  return t.toLowerCase().replace(/(^|[ \-'.\/(])([a-z])/g, (m, a, c) => a + c.toUpperCase()).replace(/\b(ii|iii|iv|md|do|phd|np|pa|rn|dds|dmd|mba|dpm|npi)\b/gi, w => w.toUpperCase());
 };
 // a city line: the name cased, a two-letter state kept in capitals (NEW YORK, NY -> New York, NY)
 const casePlace = s => {
