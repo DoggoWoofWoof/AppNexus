@@ -10830,7 +10830,12 @@ class Component extends DCLogic {
       : legMiles.length && legMiles.every(x => x === null || Number.isFinite(x)) && legMiles.some(Number.isFinite) ? legMiles.reduce((t, x) => t + (Number.isFinite(x) ? x : 0), 0) : null;
     const humanSec = sec => { const m = Math.round(sec / 60); return m < 60 ? m + ' m' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2,'0') + ' m'; };
     const driveParts = [routeRoad ? '~' + humanSec(routeRoad.sec) : '',driveMi != null ? '≈ ' + Math.round(driveMi).toLocaleString() + ' mi of driving' : ''].filter(Boolean);
+    // the website's one-day check (routePlanning.ts impossibleAsOneDay, RouteView.tsx:434): more than ten hours on the road, or stops in more than two states
+    const placeState = p => (String(p?.city || '').match(/,\s*([A-Za-z]{2})\s*$/) || [])[1]?.toUpperCase();
+    const routeStates = new Set(routePlaces.filter(onEarth).map(placeState).filter(Boolean));
+    const oneDayOver = !!SERVICE.routeStop && ((!!routeRoad && routeRoad.sec > 10 * 3600) || routeStates.size > 2);
     const routeNotes = [
+      ...(oneDayOver ? ['This is more than one day’s driving. Pick the accounts you can reach today.'] : []),
       ...(noRoadN ? [noRoadN + (noRoadN === 1 ? ' leg has no road route and is' : ' legs have no road route and are') + ' left out of the totals.'] : []),
       ...(unplacedN ? [unplacedN + (unplacedN === 1 ? ' stop has' : ' stops have') + ' no location on file and can’t be routed.'] : []),
     ];
