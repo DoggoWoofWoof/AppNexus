@@ -6,7 +6,7 @@ How Ask should take questions in the phone app. A rep can ask in three ways:
 - **Push-to-talk.** Tap the mic, speak, pause. The words appear as they are heard, and the question is sent when the rep stops.
 - **Hands-free.** The app reads each answer aloud, then listens again, until the rep says "stop" or turns hands-free off.
 
-**Where it stands (2026-11-18):** Ask is on Field Pro accounts only; Insights accounts have no Ask; Stemline and Kura have Sphere of Influence in its place, as their website does. Typing and push-to-talk are built, with speech recognised on the device, and every answer has **Listen** to read it aloud. Hands-free and Live mode are not built. None of it has been tried on a phone yet.
+**Where it stands (2026-12-03):** Ask is on Field Pro accounts only; Insights accounts have no Ask; Stemline and Kura have Sphere of Influence in its place, as their website does. Typing and push-to-talk are built, with speech recognised on the device where it can and otherwise by the phone's own speech service (Google's on Android, Apple's on iPhone), and every answer has **Listen** to read it aloud. Hands-free and Live mode are not built. None of it has been tried on a phone yet.
 
 Every answer has the same shape, so it is quick to read, and it is the same card a live voice mode would fill:
 
@@ -70,7 +70,7 @@ The app side is the same either way: tools, cards and confirmations.
 
 | Piece | How |
 | --- | --- |
-| Speech to text (push-to-talk) | `expo-speech-recognition`, on the device (built) |
+| Speech to text (push-to-talk) | `expo-speech-recognition`, on the device or the phone's own speech service (built) |
 | Read aloud | `expo-speech` (built) |
 | Live mode audio | WebRTC (OpenAI) or a WebSocket with raw mic audio (Gemini). Both need a development build, not Expo Go. |
 | Answer cards | One answer card in the design, used by typed and push-to-talk answers, and later by Live ones |

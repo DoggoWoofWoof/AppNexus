@@ -13,9 +13,9 @@ The [field app design](../design/) is one HTML page that anyone can open in a br
 | Data loading, cache, retry | The app's own HTTP client, with a read cache and retry. Every screen shows its saved copy at once and swaps in fresh data the moment it arrives. |
 | On-device data | Saved copies of each account's lists and figures (IndexedDB or local storage on the web, files on the phone), sign-in tokens in the secure store, and an outbox that keeps every change, recordings included, until the server has it |
 | Maps | Mapbox's map tiles drawn by the app itself, so the pins, the radius circle and the ZIP areas sit on a map you can drag and pinch, with road times from Mapbox's routing |
-| Recording and voice | `expo-audio` and the document picker for Record and Upload, set to keep recording with the screen locked; `expo-speech-recognition` for the mic, on the device; `expo-speech` for Listen. A realtime session comes later (see [ask-and-voice.md](ask-and-voice.md)). |
+| Recording and voice | `expo-audio` and the document picker for Record and Upload, set to keep recording with the screen locked; `expo-speech-recognition` for the mic, on the device where it can and otherwise through the phone's own speech service (Google's on Android, Apple's on iPhone); `expo-speech` for Listen. A realtime session comes later (see [ask-and-voice.md](ask-and-voice.md)). |
 | Large text | The system font scale isn't set or tested yet |
-| Tests | Jest, for the logic, the adapters and the writes; no screen or flow tests yet |
+| Tests | Jest, for the logic, the adapters, the writes and a consolidated set of screen and flow checks (account switches, navigation, saves, stale replies); no end-to-end tests on a device yet |
 
 Not adopted, though planned earlier: NativeWind, react-native-reusables, `lucide-react-native`, TanStack Query, SQLite or MMKV, and Maestro. Generating the screens from the design made the component and token layers unnecessary, and the app's own cache and outbox cover the rest.
 
@@ -39,7 +39,7 @@ The app uses the services below. Most already existed in the backends the websit
 | Log a visit or note | Exists: the app saves to each account's own backend, as its website does. A change made offline waits on the phone and is sent when the connection is back. |
 | Tasks and follow-ups | Left out on both products (2026-11-25): no one uses them, so the app has no task board, Add task or follow-ups. |
 | The route (the day plan) | Field Pro accounts only, kept on the phone, as the website keeps it in the browser. The visits themselves reach the server. |
-| Road routing and drive times | Mapbox's driving times, as the website uses, with its public token; without one, Add places stops by straight-line distance. The route shows the miles between stops and a map of them. |
+| Road routing and drive times | Mapbox's driving times, as the website uses, with its public token; without one, Add places stops by straight-line distance. The route shows the miles between stops and a map of them, and says when it is more than one day's driving, as the website does. |
 | The opportunity map | Exists: Mapbox tiles you drag and pinch, with zoom and fit buttons, numbered pins that name the doctor on a tap, the radius around the start, and ZIP areas. It needs a latitude and longitude on each account, which the book gives. |
 | Reading answers aloud | Exists: each answer has a Listen button, and a question asked by voice is answered aloud, using the phone's own voice. |
 | CRM sync | Not in the app (2026-11-25): the server syncs a customer's CRM, so the phone has no CRM page, no Sync to CRM and no Export to CRM. |
