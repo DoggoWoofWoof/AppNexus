@@ -2549,10 +2549,10 @@ input,textarea,button{font-family:inherit}
                         <sc-if value="{{ v.menuOn }}" hint-placeholder-val="{{ true }}"><span style="width:26px;flex:0 0 26px;"></span></sc-if>
                       </span>
                       <sc-if value="{{ v.heroOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;font-weight:500;line-height:1.4;color:{{ v.cardHeroC }};font-style:{{ v.cardHeroFs }};display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">{{ v.cardHero }}</span></sc-if>
-                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:11px;border-top:1px solid #E1E6F0;">
+                      <span style="display:flex;flex-direction:column;gap:9px;padding-top:11px;border-top:1px solid #E1E6F0;"><span style="display:flex;align-items:center;gap:10px;">
                         <span data-kit="avatar" data-photo="{{ v.photo }}" data-npi="{{ v.npi }}" data-initials="{{ v.cardIni }}" style="width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:10.5px;font-weight:700;">{{ v.cardIni }}</span>
-                        <span style="flex:1 1 100px;min-width:0;font-size:13px;line-height:1.35;"><span style="font-weight:650;color:#0B1220;">{{ v.cardName }}</span><span style="font-size:11.5px;color:#7A839A;">{{ v.cardBy }}</span></span>
-                        <span style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;flex:0 0 auto;margin-left:auto;"><sc-for list="{{ v.cardChips }}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;background:{{ c.bg }};color:{{ c.fg }};">{{ c.label }}</span></sc-for></span>
+                        <span style="flex:1;min-width:0;font-size:13px;line-height:1.35;"><span style="font-weight:650;color:#0B1220;">{{ v.cardName }}</span><span style="font-size:11.5px;color:#7A839A;">{{ v.cardBy }}</span></span></span>
+                        <sc-if value="{{ v.cardChipsOn }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-wrap:wrap;gap:5px;padding-left:40px;"><sc-for list="{{ v.cardChips }}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;background:{{ c.bg }};color:{{ c.fg }};">{{ c.label }}</span></sc-for></span></sc-if>
                       </span>
                     </button>
                     <sc-if value="{{ v.menuOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ v.menu }}" aria-label="More actions" style="position:absolute;top:6px;right:4px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#7A839A;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01 M12 12h.01 M12 19h.01"></path></svg></button></sc-if>
@@ -9796,10 +9796,12 @@ class Component extends DCLogic {
     const topicOn = !!v.topic && v.topic !== v.type, typeLine = topicOn ? v.type + ' · ' + v.topic : v.type;
     const name = p ? caseName(p.name) + (ids.length > 1 ? ' +' + (ids.length - 1) : '') : v.vendor || v.type.split(' · ')[0], ini = p ? p.ini : '3P';
     const srcLabel = v.src === 'manual' ? 'Logged manually' : v.conv === 'Note' ? 'Note' : v.src === 'Notes' ? wordsOf(A).one : v.src ? 'From ' + v.src.toLowerCase() : '';
-    return { ...v, cardNote, topicOn, typeLine, photo:p && p.photo, npi:p && p.id, name, ini, chips, hasChips: chips.length > 0 || !!v.src, hasSrc: !!v.src, srcLabel, open: () => this.openVisit(v),
+    const out = { ...v, cardNote, topicOn, typeLine, photo:p && p.photo, npi:p && p.id, name, ini, chips, hasChips: chips.length > 0 || !!v.src, hasSrc: !!v.src, srcLabel, open: () => this.openVisit(v),
       ...(ixCard || { cardType:typeLine.toUpperCase(), cardC:mtColor(v.type.split(' · ')[0], false), cardWhen:v.date, heroOn:!!cardNote, cardHero:cardNote, cardHeroC:'#0B1220', cardHeroFs:'normal',
         cardName:name, cardBy:'', cardIni:ini, menuOn:false,
         cardChips:[...(v.src ? [{ label:srcLabel, bg:'#E7ECFA', fg:'#22409F' }] : []), ...chips.map(c => ({ label:c, bg:'#EEF1F7', fg:'#3C4557' }))] }) };
+    out.cardChipsOn = out.cardChips.length > 0;
+    return out;
   }
   // Reports, as the website's Reports page: My reports, Shared with me and, when the server has them, Batch email jobs
   reportView() {
