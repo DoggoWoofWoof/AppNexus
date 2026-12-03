@@ -1503,7 +1503,12 @@ input,textarea,button{font-family:inherit}
                     <div style="background:#fff;border:1px solid #E1E6F0;border-radius:14px;overflow:hidden;">
                       <div style="display:flex;align-items:center;gap:4px;padding-right:8px;">
                         <button onClick="{{ g.open }}" aria-label="{{ g.openTip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 4px 11px 13px;border:0;background:none;cursor:pointer;text-align:left;"><span style="font-size:15px;font-weight:700;color:#0B1220;">{{ g.name }}</span><span style="font-size:12px;color:#5B6478;line-height:1.4;">{{ g.meta }}</span></button>
-                        <button onClick="{{ g.toggle }}" aria-label="{{ g.toggleTip }}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:0;background:#F4F6FA;color:#22409F;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ g.chevD }}"></path></svg></button>
+                        <sc-if value="{{ g.dropOn }}" hint-placeholder-val="{{ true }}">
+                          <button onClick="{{ g.toggle }}" aria-label="{{ g.toggleTip }}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:0;background:#F4F6FA;color:#22409F;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ g.chevD }}"></path></svg></button>
+                        </sc-if>
+                        <sc-if value="{{ g.solo }}" hint-placeholder-val="{{ false }}">
+                          <button onClick="{{ g.soloRemove }}" aria-label="Remove" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:0;background:#F4F6FA;color:#7A839A;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
+                        </sc-if>
                       </div>
                       <sc-if value="{{ g.expanded }}" hint-placeholder-val="{{ false }}">
                         <div style="border-top:1px solid #F0F3F8;">
@@ -11982,10 +11987,13 @@ class Component extends DCLogic {
         const site = HCOS[g.place?.id] ? g.place.id : HCOS[g.hco] ? g.hco : '';
         const toggle = () => this.setState(st => ({ routeOpen:{ ...st.routeOpen,[key]:!st.routeOpen[key] } }));
         const visits = g.ids.length + (g.ids.length === 1 ? ' visit' : ' visits');
+        const solo = g.ids.length === 1 && !!this.stopOf(g.ids[0]).isHco;
         return { n:i+1,name,meta:[location,visits,dist].filter(Boolean).join(' · '),up:() => this.moveStop(i,-1),down:() => this.moveStop(i,1),upFg:i ? '#22409F' : '#C3CAD8',downFg:i < viewGroups.length - 1 ? '#22409F' : '#C3CAD8',
-          expanded:open,toggle,toggleTip:open ? 'Hide visits' : 'Show visits',chevD:open ? ICON_D.chu : ICON_D.chd,
+          // a stop that is only the hospital itself is the hospital: a ✕ where the dropdown arrow is, and nothing under it but Earlier / Later
+          solo,dropOn:!solo,soloRemove:() => this.toggleRoute(g.ids[0]),
+          expanded:solo ? viewGroups.length > 1 : open,toggle,toggleTip:open ? 'Hide visits' : 'Show visits',chevD:open ? ICON_D.chu : ICON_D.chd,
           open:site ? () => this.go('hco',site) : toggle,openTip:site ? 'Open ' + name : open ? 'Hide visits' : 'Show visits',
-          rows:g.ids.map((id,k) => {
+          rows:solo ? [] : g.ids.map((id,k) => {
             const st = this.stopOf(id);
             return { name:caseName(st.name),spec:caseSpec(st.spec),line:k === g.ids.length - 1 && !(viewGroups.length > 1) ? 'transparent' : '#F0F3F8',open:() => this.go(st.isHco ? 'hco' : 'hcp',id),remove:() => this.toggleRoute(id) };
           }) };
