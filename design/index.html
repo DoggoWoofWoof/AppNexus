@@ -10509,7 +10509,7 @@ class Component extends DCLogic {
   }
   addFromMap(r) {
     const id = this.ensureEntity(r), h = HCOS[id];
-    if (h && h.hcps.length) return this.sheet('choose', id);
+    if (h) return this.sheet('choose', id);
     this.toggleRoute(id);
   }
   // Ask's "Brief me on <doctor>" (Ask is Field Pro's): the visit brief their page writes on the server (surgeon-brief),
@@ -10967,7 +10967,7 @@ class Component extends DCLogic {
     // what every Targets card shares, whichever account builds it: who it is, whether it is on the day's route, where a tap goes
     // and its status pill; each builder below adds only its own figures
     const entityBase = (e, isHcp) => ({ name:isHcp ? caseName(e.name) : e.name, sub2Wide:'', photo:e.photo, npi:isHcp ? e.id : '', ini:e.ini, avBg:isHcp ? '#E7ECFA' : '#EEF1F7', avFg:isHcp ? '#22409F' : '#3C4557', avR:isHcp ? '50%' : '13px',
-      addOn:!!SH.route, ...addSt(inRoute(e.id)), toggle: () => this.toggleRoute(e.id), open: () => this.go(isHcp ? 'hcp' : 'hco', e.id) });
+      addOn:!!SH.route, ...addSt(inRoute(e.id)), toggle: () => isHcp ? this.toggleRoute(e.id) : this.sheet('choose', e.id), open: () => this.go(isHcp ? 'hcp' : 'hco', e.id) });
     const flagBase = f => ({ hasFlag:!!f, flag:f ? f.label : '', flagBg:f ? f.bg : '', flagFg:f ? f.fg : '' });
     // what an organization's and a doctor's card shows, in My targets and in Explore alike: the same figures from the same
     // reads, so a card reads the same wherever it is. Explore's tag sits under the header, as a doctor's card has it.
@@ -11101,7 +11101,7 @@ class Component extends DCLogic {
       makeCard = h => {
         const hcoCard = hcoFigureCard(h,AREA.here && has(h.dist) ? h.dist + ' away' : '');
         return { ...entityBase(h, false), sub:[h.city,h.type].filter(has).join(' · '),
-          toggle: () => h.hcps.length ? this.sheet('choose', h.id) : this.toggleRoute(h.id), rmOn:!!SERVICE.removedPut && !!h.mine && !!showOf(this.acct()).removeRow, rmGo: () => this.openRemoveTarget(h.id, 'account'), hcoCard, metrics:[] };
+          toggle: () => this.sheet('choose', h.id), rmOn:!!SERVICE.removedPut && !!h.mine && !!showOf(this.acct()).removeRow, rmGo: () => this.openRemoveTarget(h.id, 'account'), hcoCard, metrics:[] };
       };
     } else {
       items = hcpRows().filter(p => s.scope === 'explore' || p.mine).filter(mineOk).filter(p => fieldMatches(p,true)).filter(specOk);
@@ -11835,7 +11835,7 @@ class Component extends DCLogic {
         // the website's report button: Generate leakage report, then Generating…, then the report once it is written
         ...(hCanReport ? [hRep ? act('▤', hRep.busy ? 'Generating…' : 'Report', () => this.sheet('report', hRep.busy ? 'job' : String(hRep.id)), false, hRep.busy ? 'Open the report being generated' : 'Open the leakage report') : act('▤', 'Report', () => this.leakReport(H.id), false, (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report')] : []),
         act('✎', 'Log visit', () => this.openInsight([], 'notes', H.id), false, 'Log a visit'),
-        act(hIn ? '✓' : '+', hIn ? 'In route' : 'To route', () => H.hcps.length ? this.sheet('choose', H.id) : this.toggleRoute(H.id), hIn, hIn ? 'In today’s route' : 'Add to today’s route'),
+        act(hIn ? '✓' : '+', hIn ? 'In route' : 'To route', () => this.sheet('choose', H.id), hIn, hIn ? 'In today’s route' : 'Add to today’s route'),
         act('✳', 'Ask', () => this.ask('Brief me on ' + H.name)),
         ...(H.mine && !!SERVICE.removedPut && !!SH.removeRow ? [rmAct(() => this.openRemoveTarget(H.id, 'account'), 'Remove from your list')] : [])
       ],
@@ -12055,7 +12055,7 @@ class Component extends DCLogic {
         hasListen: !m.pending && !!m.a, listenLabel: s.speaking === m.id ? 'Stop' : 'Listen', listenD: s.speaking === m.id ? ICON_D.stop : ICON_D.play, listenBg: s.speaking === m.id ? '#2447C4' : '#fff', listenFg: s.speaking === m.id ? '#fff' : '#22409F', listen: () => this.say(m.id, m.insight ? m.a + ' ' + m.insight : m.a),
         rows: m.rows.map(id => { const st = this.stopOf(id), isDoc = !st.isHco, h = HCOS[st.hco];
           return { name:st.name, ini:st.ini, photo:st.photo, npi:isDoc ? st.id : '', isDoc, hasFigure: !!(m.figures || {})[id], figure:(m.figures || {})[id] || '', meta: [st.spec, isDoc ? (ins ? 'Last met ' + this.lastOf(id).label : has(st.claims) ? st.claims + ' ' + unitFor(+st.claims, (WORKSPACE.hcpMetric || 'claims').toLowerCase()) : '') : h && has(h.dist) ? h.dist : ''].filter(Boolean).join(' · '),
-            open: () => this.go(isDoc ? 'hcp' : 'hco', id), toggle: () => !isDoc && h.hcps.length ? this.sheet('choose', id) : this.toggleRoute(id),
+            open: () => this.go(isDoc ? 'hcp' : 'hco', id), toggle: () => isDoc ? this.toggleRoute(id) : this.sheet('choose', id),
             hasLog: isDoc && ins, log: () => this.openLog(id), ...addSt(inRoute(id)) }; }) })),
       askReset: () => { this.hush(); this.setState({ thread: [] }); },
       askBar: scr === 'ask',
@@ -12187,7 +12187,9 @@ class Component extends DCLogic {
       ].map(filterGroup) }),
       resetFilter: () => this.setState(ins ? { iSort:'Last met', iDir:'desc', ...I_FILTERS, targetPage:0 } : { sort:WORKSPACE.lens === 'hcp' ? 'Volume' : 'Opportunity', spec:'All codes', cgs: CODE_GROUPS.map(g => g.name) }),
       chooseHco: caseName((HCOS[chId] || NO_HCO).name),
-      chooseRows: (HCOS[chId] || NO_HCO).hcps.map(id => { const on = viewList.includes(id); return { name:caseName(HCPS[id].name), spec:caseSpec(HCPS[id].spec), check: on ? '✓' : '', bg: on ? '#EDF1FB' : '#fff', bd: on ? '#2447C4' : '#E1E6F0', boxBd: on ? '#2447C4' : '#B9C3D8', boxBg: on ? '#2447C4' : '#fff', toggle: () => this.toggleRoute(id,chId) }; }),
+      // the hospital itself comes first: a visit to the account with no one in particular, ticked while it is in the route
+      chooseRows: [{ name:'The hospital itself', spec:'No one in particular', check: viewList.includes(chId) ? '✓' : '', bg: viewList.includes(chId) ? '#EDF1FB' : '#fff', bd: viewList.includes(chId) ? '#2447C4' : '#E1E6F0', boxBd: viewList.includes(chId) ? '#2447C4' : '#B9C3D8', boxBg: viewList.includes(chId) ? '#2447C4' : '#fff', toggle: () => this.toggleRoute(chId) },
+        ...(HCOS[chId] || NO_HCO).hcps.map(id => { const on = viewList.includes(id); return { name:caseName(HCPS[id].name), spec:caseSpec(HCPS[id].spec), check: on ? '✓' : '', bg: on ? '#EDF1FB' : '#fff', bd: on ? '#2447C4' : '#E1E6F0', boxBd: on ? '#2447C4' : '#B9C3D8', boxBg: on ? '#2447C4' : '#fff', toggle: () => this.toggleRoute(id,chId) }; })],
       ...this.emailVals(),
       meSub: [ins ? A.name : WORKSPACE.company || A.name, ins ? tlist.name : territoryName, !ins && WORKSPACE.unitLabel ? 'Unit: ' + WORKSPACE.unitLabel : '', WORKSPACE.viewLabel].filter(Boolean).join(' · '),
       meRows: [
