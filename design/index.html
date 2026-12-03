@@ -2551,7 +2551,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ v.heroOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;font-weight:500;line-height:1.4;color:{{ v.cardHeroC }};font-style:{{ v.cardHeroFs }};display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">{{ v.cardHero }}</span></sc-if>
                       <span style="display:flex;flex-direction:column;gap:9px;padding-top:11px;border-top:1px solid #E1E6F0;"><span style="display:flex;align-items:center;gap:10px;">
                         <span data-kit="avatar" data-photo="{{ v.photo }}" data-npi="{{ v.npi }}" data-initials="{{ v.cardIni }}" style="width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:10.5px;font-weight:700;">{{ v.cardIni }}</span>
-                        <span style="flex:1;min-width:0;font-size:13px;line-height:1.35;"><span style="font-weight:650;color:#0B1220;">{{ v.cardName }}</span><span style="font-size:11.5px;color:#7A839A;">{{ v.cardBy }}</span></span></span>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13px;line-height:1.35;font-weight:650;color:#0B1220;">{{ v.cardName }}</span><sc-if value="{{ v.cardBy }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;line-height:1.35;color:#7A839A;">{{ v.cardBy }}</span></sc-if></span></span>
                         <sc-if value="{{ v.cardChipsOn }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-wrap:wrap;gap:5px;padding-left:40px;"><sc-for list="{{ v.cardChips }}" as="c" hint-placeholder-count="1"><span style="font-size:11px;font-weight:650;padding:3px 7px;border-radius:6px;background:{{ c.bg }};color:{{ c.fg }};">{{ c.label }}</span></sc-for></span></sc-if>
                       </span>
                     </button>
@@ -9784,7 +9784,7 @@ class Component extends DCLogic {
       const realTags = staged ? (v.tags || []).filter(t => t && !/^[a-f0-9]{24}$/i.test(t)) : [];
       return { cardType:(staged ? v.stage : ix.mtype || 'Meeting').toUpperCase(), cardC:mtColor(ix.mtype, third), cardWhen:(ix.mins ? ix.mins + 'm · ' : '') + (ix.day || '—'), heroOn:true,
         cardHero:ix.preview || (ix.status === 'pending' || ix.status === 'processing' ? (this.trOn() ? 'Processing transcript...' : 'Processing transcript…') : ix.status === 'failed' ? 'Transcription failed' : 'No transcript available'),
-        cardHeroC:ix.preview ? '#0B1220' : '#7A839A', cardHeroFs:ix.preview ? 'normal' : 'italic', cardName:caseName(ix.hcp) || (ix.noHcp ? 'No HCP attributed' : 'Third-party'), cardBy:ix.by ? ' · Added by ' + ix.by : '',
+        cardHeroC:ix.preview ? '#0B1220' : '#7A839A', cardHeroFs:ix.preview ? 'normal' : 'italic', cardName:caseName(ix.hcp) || (ix.noHcp ? 'No HCP attributed' : 'Third-party'), cardBy:ix.by ? 'Added by ' + ix.by : '',
         cardIni:((w[0] || '')[0] || '') + (w.length > 1 ? w[w.length - 1][0] : ''),
         cardChips:[...(sent && sent !== 'neutral' ? [{ label:capWord(sent), bg:tone[0], fg:tone[1] }] : []),
           ...(A.conv ? [ix.filed === 'Insight' ? { label:'Insight', bg:'#E7ECFA', fg:'#22409F' } : { label:'Note', bg:'#EEF1F7', fg:'#5B6478' }] : []),
