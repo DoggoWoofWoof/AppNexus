@@ -5078,8 +5078,10 @@ const placed = h => !!h && h.lat !== null && h.x != null;
 // a specialty the data sends in capitals, cased for reading ("CARDIOVASCULAR DISEASE" → "Cardiovascular Disease"); the first of a comma list; OB/GYN and ENT stay as they are
 const caseSpec = s => {
   const t = String(s ?? '').split(',')[0].trim();
-  if (!t || t !== t.toUpperCase()) return t;
-  return t.toLowerCase().split(/([ \/(-])/).map(w => /^(and|of|the|for|in)$/.test(w) ? w : w.length <= 3 && /^[a-z]+$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join('');
+  // mixed case is left as written, but for a joining word inside it ("Hematology And Medical Oncology")
+  if (!t || t !== t.toUpperCase()) return t.replace(/ (And|An|As|At|By|For|In|Of|On|Or|The|To|With)(?= )/g, m => m.toLowerCase());
+  // a short word is an acronym ("ENT", "GI") unless it is one of English's small words ("Student in an Organized …")
+  return t.toLowerCase().split(/([ \/(-])/).map(w => /^(a|an|and|as|at|by|for|in|of|on|or|the|to|with)$/.test(w) ? w : w.length <= 3 && /^[a-z]+$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join('');
 };
 // a long file name or link breaks at its joints (after _ / ? & = and before a long part after a dot), never inside a word or before a short extension
 const softBreak = s => String(s ?? '').replace(/([_\/?&=])(?=[^\s\u200B])/g, '$1\u200B').replace(/\.(?=[A-Za-z0-9]{5,})/g, '.\u200B');
@@ -5091,7 +5093,8 @@ const someNames = (names, sep, max) => names.length > max ? names.slice(0, max).
 const caseSpecs = s => String(s ?? '').split(',').map(x => caseSpec(x)).filter(Boolean).join(', ');
 // a person a list stores as "Last, First" reads as "First Last"; a credential or suffix after the comma ("Smith, MD") stays as it is
 const NAME_TAILS = /^(md|do|phd|np|pa|rn|dds|dmd|mba|dpm|mph|ms|msc|mbbs|facc|facp|facs|jr|sr|ii|iii|iv)\.?$/i;
-const firstLast = s => { const t = String(s ?? '').trim(), m = /^([^,]+),\s*([^,]+)$/.exec(t);
+// a stray comma at either end ("Maya Patel," on a Sentiment list) is the record's, not the name's
+const firstLast = s => { const t = String(s ?? '').trim().replace(/^[,;\s]+|[,;\s]+$/g, ''), m = /^([^,]+),\s*([^,]+)$/.exec(t);
   return m && /^[A-Za-z][A-Za-z .'\-]*$/.test(m[2]) && !m[2].split(/\s+/).some(w => NAME_TAILS.test(w)) ? m[2].trim() + ' ' + m[1].trim() : t; };
 const caseName = s => {
   const t = String(s ?? '').trim();
@@ -5135,7 +5138,7 @@ const milesApart = (a, b) => {
   let m;
   if (onEarth(a) && onEarth(b)) m = earthMiles(a, b);
   else m = Math.hypot(parseFloat(a.x) - parseFloat(b.x), parseFloat(a.y) - parseFloat(b.y)) * (AREA.miPerPct || 0.08);
-  return (m < 10 ? Math.round(m * 10) / 10 : Math.round(m)) + ' mi';
+  return (m < 10 ? Math.round(m * 10) / 10 : Math.round(m).toLocaleString('en-US')) + ' mi';
 };
 // a new territory's states, as the website's (AccountWorkspace lib/territories.ts STATE_CHOICES): every state and DC, by name
 const COV_COLOURS = ['#2447C4', '#0F766E', '#B45309', '#7C3AED', '#BE185D', '#047857', '#C2410C', '#4338CA'];
@@ -5442,7 +5445,7 @@ const SERVICE = {
   // Insights' Priority (1-5, or null to clear) and Tags (the whole list) on someone on a list
   targetPriority: (listId, id, priority) => { const t = TLISTS.find(l => l.id === listId)?.profiles?.[id]; if (t) t.priority = priority; return later(null); },
   targetTags: (listId, id, tags) => { const t = TLISTS.find(l => l.id === listId)?.profiles?.[id]; if (t) t.tags = tags; return later(null); },
-  targetRemove: (listId, id) => { const l = TLISTS.find(t => t.id === listId); if (l) { l.ids = l.ids.filter(x => x !== id); if (l.profiles) delete l.profiles[id]; l.meta = l.ids.length + ' HCPs'; } return later(null); },
+  targetRemove: (listId, id) => { const l = TLISTS.find(t => t.id === listId); if (l) { l.ids = l.ids.filter(x => x !== id); if (l.profiles) delete l.profiles[id]; l.meta = l.ids.length + (l.ids.length === 1 ? ' HCP' : ' HCPs'); } return later(null); },
   // Field Pro's Add target accounts, "Upload spreadsheet": a read sheet's rows, matched to organizations as the website matches
   // them (the stand-in fits a row to the sample's account of the same name); the matched accounts are then added together
   accountSheet: {
@@ -6423,7 +6426,7 @@ class Component extends DCLogic {
     const member = e => (o.members.find(m => m.email === e) || {}).name || e;
     // the filter sheet: its choices, "All …" first
     const fKey = s.sheet === 'smyf' ? s.sheetData : null, cur = fKey ? f[fKey] : [];
-    const choices = fKey === 'conferenceTag' ? o.tags.map(t => [t, t]) : fKey === 'topic' ? o.topics.map(t => [t, t]) : fKey === 'representativeName' ? o.hcps.map(t => [t, t])
+    const choices = fKey === 'conferenceTag' ? o.tags.map(t => [t, t]) : fKey === 'topic' ? o.topics.map(t => [t, t]) : fKey === 'representativeName' ? o.hcps.map(t => [t, caseName(t)])
       : fKey === 'teamEmails' ? o.members.map(m => [m.email, m.name, o.teamName === 'All' ? m.team || '' : '']) : [];
     const optionQuery = s.smyOptQ.trim().toLowerCase(), optionRows = choices.filter(([,label]) => label.toLowerCase().includes(optionQuery));
     // All is ticked when it was picked or every choice is; ticking it picks every choice, as the website's (937-947)
@@ -6505,7 +6508,7 @@ class Component extends DCLogic {
       revErr: rv.err, revLoading: rv.loading,
       revEmpty: !rv.loading && !rv.groups.length ? (rv.err ? 'Refresh the preview to try again.' : 'No eligible insights found in the selected date range.') : '',
       revGroups: rv.groups.map(g => ({ category:g.category, subcategory:g.subcategory, n:String(g.insights.length), insights:g.insights.map(i => { const kept = rv.exact.includes(i.id);
-        return { text:i.text, by:[i.who, i.day].filter(Boolean).join(' · '), label:i.whole ? 'Full Doc' : kept ? '📌 Exact' : 'Keep Exact', off:i.whole || rv.uncertain, go: () => this.smyReviewKeep(i),
+        return { text:i.text, by:[caseName(i.who), i.day].filter(Boolean).join(' · '), label:i.whole ? 'Full Doc' : kept ? '📌 Exact' : 'Keep Exact', off:i.whole || rv.uncertain, go: () => this.smyReviewKeep(i),
           tip:i.whole ? 'Full transcripts are always AI-summarized' : kept ? 'This insight will be included exactly as written' : 'Click to keep this insight exactly as written (no AI changes)',
           bg:i.whole ? '#EEF1F7' : kept ? '#B8892B' : '#fff', fg:i.whole ? '#7A839A' : kept ? '#fff' : '#5B6478', bd:i.whole ? '#E1E6F0' : kept ? '#B8892B' : '#D7DEEC' }; }) })),
       revCount: nExact > 0 ? `${nExact} insight${nExact > 1 ? 's' : ''} marked as Exact` : 'All insights will be AI-summarized',
@@ -6520,7 +6523,7 @@ class Component extends DCLogic {
       // typing only sets the search: conversations ticked by hand stay ticked (CongressSummaries.tsx:1858, 613-620)
       smyQ: s.smyQ, onSmyQ: e => this.setState({ smyQ:e.target.value }),
       smyFilterChips: [stem ? ['topic', named('topic', 'All topics', 'Select topics', 'topics')] : ['conferenceTag', named('conferenceTag', 'All tags', 'Select tags', 'tags')],
-        ['representativeName', named('representativeName', 'All HCPs', 'Select HCP names', 'HCPs')],
+        ['representativeName', named('representativeName', 'All HCPs', 'Select HCP names', 'HCPs', caseName)],
         ...(stem && o.members.length ? [['teamEmails', named('teamEmails', ('All ' + (o.teamName === 'All' ? '' : o.teamName || 'team') + ' members').replace('All  members', 'All members'), 'Select members', 'members', member)]] : [])]
         .map(([key, label]) => ({ label, ...chip(f[key].length > 0 && !f[key].includes('all')), go: () => this.setState({ sheet:'smyf',sheetData:key,smyOptQ:'' }) })),
       smyDatesLabel: (f.startDate ? pretty(f.startDate) : 'Start date') + ' – ' + (f.endDate ? pretty(f.endDate) : 'End date'),
@@ -6532,7 +6535,7 @@ class Component extends DCLogic {
       smyStatus: !wired ? 'Summaries aren’t connected yet' : s.smyLoading ? 'Loading conversations...' : s.smyReadErr ? 'Conversations couldn’t load.' : '',
       smyRetryOn:!!s.smyReadErr, smyRetry:() => { this._smyKey = null; this.loadSummaries(); },
       smyRows: !wired || s.smyLoading ? [] : shown.slice(page * TARGET_PAGE_SIZE, (page + 1) * TARGET_PAGE_SIZE).map(c => { const t = SMY_SENT[c.sentiment] || SMY_SENT.neutral;
-        return { title:softBreak(c.title), meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
+        return { title:softBreak(c.title), meta:[caseName(c.hcp), c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
           sentBg:t[0], sentFg:t[1], ...box(s.smySel.includes(c.id)), toggle: () => tick('smySel', c.id) }; }),
       smyEmpty: wired && !s.smyLoading && !s.smyReadErr && shown.length === 0 && (s.smyAll !== null || s.smyApplied),
       smyPageLine: !wired || s.smyLoading || !shown.length ? '' : pages > 1 ? 'Showing ' + (page * TARGET_PAGE_SIZE + 1) + ' to ' + Math.min((page + 1) * TARGET_PAGE_SIZE, shown.length) + ' of ' + shown.length + ' conversations'
@@ -6543,12 +6546,12 @@ class Component extends DCLogic {
       smyNext: () => this.setState({ smyPage:Math.min(pages - 1, page + 1) }), smyNextOff: page >= pages - 1, smyNextFg: page >= pages - 1 ? '#B9C3D8' : '#0B1220',
       // the picks' pill, as the route's: how many, who they're with, clear, Build summary
       ...(on && s.smySeg === 'new' && n > 0 && !s.sheet ? { pillOn:true, pillTitle: n === 1 ? '1 conversation' : n + ' conversations',
-        pillSub: someNames([...new Set(s.smySel.map(id => (known.get(id) || {}).hcp).filter(Boolean))], ' · ', 2),
+        pillSub: someNames([...new Set(s.smySel.map(id => caseName((known.get(id) || {}).hcp)).filter(Boolean))], ' · ', 2),
         pillClear: () => this.setState({ smySel:[], smyManual:true }), pillGo: () => this.smyBuild(), pillGoLabel:'Build summary' } : {}),
       smyBuild: () => this.smyBuild(), clearSmy: () => this.setState({ smySel:[], smyManual:true }),
       // Build your summary
       smySelN: String(n), smyNoSel: n === 0,
-      smyPickedRows: picked.map(c => ({ hcp:c.hcp || 'Unknown HCP', snippet:softBreak(c.title), drop: () => tick('smySel', c.id) })),
+      smyPickedRows: picked.map(c => ({ hcp:caseName(c.hcp) || 'Unknown HCP', snippet:softBreak(c.title), drop: () => tick('smySel', c.id) })),
       smyNamed: !stem, smyName: s.smyName, onSmyName: e => this.setState({ smyName: e.target.value }),
       smyTemplateOn:!!A.smy?.length, smyTemplateOpts:(A.smy || []).map(label => ({ label, ...chip(s.smyArea === label), go:() => this.setState({ smyArea:label }) })),
       smyGoBtns: stem ? [{ label:'Generate Insights Template (' + (n || shown.length) + ')', off:shown.length === 0, bg:shown.length ? '#2447C4' : '#9DB0E8', go: () => this.smyGo('') }]
@@ -6581,7 +6584,7 @@ class Component extends DCLogic {
         // the six deck templates have Export PPT (and Kura View Analytics); any other summary, Gilead's, has View Details, its page (CongressSummaries.tsx:2179-2258)
         const six = sm.template ? !!SMY_DECKS[sm.template] : ['stemline', 'kura', 'b1', 'targetedoncology'].includes(s.account);
         // the summary's first 100 characters under its meta, as the website's card (CongressSummaries.tsx:2156-2158); empty while the server leaves the text out of History
-        return { name:sm.name, meta:[sm.creator ? nameOf(sm.creator) : '', sm.date, count + ' ' + (sm.countWord || 'conversations')].filter(Boolean).join(' · '),
+        return { name:sm.name, meta:[sm.creator ? nameOf(sm.creator) : '', sm.date, count + ' ' + ((w => +count === 1 ? w.replace(/ies$/, 'y').replace(/s$/, '') : w)(sm.countWord || 'conversations'))].filter(Boolean).join(' · '),
           preview:sm.preview || '', status, error:sm.error, note:sm.note || '', stBg:tone[0], stFg:tone[1], edge:SMY_DECKS[sm.template] || '#2447C4', rowOn:true,
           detOn:!!SERVICE.summaryDetail && (six ? ready && sm.template === 'kura' : typeof sm.id !== 'number'), detLabel: six ? 'View Analytics' : 'View Details', detGo: () => this.smyOpenDetail(sm),
           retryOn:six && !!SERVICE.summaryRetry && mine && sm.status === 'failed' && ['notes-v1', 'content-v1', 'content-v2'].includes(sm.revision) && !['pending', 'rejected'].includes(sm.review || ''), retryOff:!!s.smyRetrying, retryGo: () => this.smyRetry(sm),
@@ -7101,7 +7104,8 @@ class Component extends DCLogic {
       upRowsOn: n > 0, upPreviewTitle: 'Preview (' + Math.min(5, n) + ' of ' + n + ')', upNoRows: !!up.parsed && n === 0,
       upRows: (up.parsed ? up.parsed.rows.slice(0, 5) : []).map(r => { const meta = [r.hcpNpi && 'NPI ' + r.hcpNpi, r.hcpSpecialty, r.hcpInstitution].filter(Boolean).join(' · ');
         return { name:r.hcpName || '', hasName:!!r.hcpName, noName:!r.hcpName, meta, hasMeta:!!meta, noMeta:!meta }; }),
-      upResultOn: !!res, upResult: res ? 'Added ' + res.created + ' of ' + res.total + ' HCPs' + (res.skipped > 0 ? ' · ' + res.skipped + ' skipped (duplicates)' : '') + (res.errors.length > 0 ? ' · ' + res.errors.length + ' errors' : '') : '',
+      // the website's words (AddTargetDialog.tsx:501-503), with "1 HCP" and "1 error" in the singular
+      upResultOn: !!res, upResult: res ? (res.total === 1 ? 'Added ' + res.created + ' of 1 HCP' : 'Added ' + res.created + ' of ' + res.total + ' HCPs') + (res.skipped > 0 ? ' · ' + res.skipped + ' skipped (duplicates)' : '') + (res.errors.length === 1 ? ' · 1 error' : res.errors.length > 0 ? ' · ' + res.errors.length + ' errors' : '') : '',
       upErrsOn: !!res && res.errors.length > 0, upErrs: res ? 'Errors: ' + res.errors.slice(0, 3).map(e => e.message).join('; ') : '',
       upErrOn: !!up.err, upErr: up.err,
       upCancelLabel: res ? 'Done' : 'Cancel', upCancel: () => { if (!up.busy) this.setState({ sheet:null }); },
@@ -7641,7 +7645,7 @@ class Component extends DCLogic {
         else if (lot.empty) parts.push(K.note('No treatment lines started in the selected years. Widen the range above to see the rest of this doctor\'s history.'));
         else parts.push(
           K.tiles([{ label:disease + ' patients treated', value:sdFmt(lot.tiles.patientsInvolved), sub:'Appeared on any line of theirs' }, { label:'Patients they started', value:sdFmt(lot.tiles.patientsStarted), sub:'Theirs was the first claim' }, { label:'Median time on therapy', value:lot.tiles.medianDays != null ? sdNum(lot.tiles.medianDays) + 'd' : '—', sub:'Across the lines they touched' }]),
-          K.rows([{ title:'They started ' + sp.pct + '% of the treatment lines they were involved in', val:sdNum(sp.started) + ' of ' + sdNum(sp.involved) + ' lines', ...split(sp.started, sp.involved) }]),
+          K.rows([{ title:'They started ' + sp.pct + '% of the treatment lines they were involved in', val:sdNum(sp.started) + ' of ' + sdNum(sp.involved) + (sp.involved === 1 ? ' line' : ' lines'), ...split(sp.started, sp.involved) }]),
           K.note('Dark: started by this doctor. Light: already on therapy. A high share means they initiate therapy; a low share means they mostly co-manage patients another prescriber started.'),
           K.label('LINES BY STAGE'),
           K.rows(stages.map(g => ({ title:g.short, val:sdCount(g.lines, 'line', 'lines'), aria:g.started + ' started by this doctor, ' + g.alreadyOn + ' already on therapy', ...split(g.started, g.alreadyOn) }))),
@@ -7671,7 +7675,7 @@ class Component extends DCLogic {
           K.label('NEWLY DIAGNOSED' + (win ? ' (' + win.toUpperCase() + ')' : ''), 'Patients with first-ever ' + dName + ' claim at this doctor'),
           K.pick('nd', 'Window', SD_WINDOWS.map(([id, label]) => ({ id, label })), ndWin, { onChange:v => set({ nd:v }) }),
           nd.length ? K.stack(K.cols(nd.map((m, i) => ({ label:every(0, i, nd.length) ? sdMM(m.year, m.month) : '', tip:'New Patients ' + sdMM(m.year, m.month) + ': ' + sdNum(m.newPatients), parts:[{ v:m.newPatients, color:SD_TEAL }] })), 110), null, 130) : K.note(cl.deferredReady ? 'No newly diagnosed patients in this window.' : 'Loading…'),
-          stTot > 0 ? K.label('DISEASE STATUS BREAKDOWN', sdNum(stTot) + ' patients with status records') : null,
+          stTot > 0 ? K.label('DISEASE STATUS BREAKDOWN', sdNum(stTot) + (stTot === 1 ? ' patient with status records' : ' patients with status records')) : null,
           stTot > 0 ? K.rows([['Active', 'Not in remission', st3.active, SD_NAVY], ['Remission', 'Stable response', st3.remission, SD_TEAL], ['Relapse', 'Disease return', st3.relapse, SD_AMBER]].map(([l, sub, v, c]) => ({ title:l, sub, val:sdNum(v), valSub:pt(v, stTot) + '%', w:pt(v, stTot) + '%', color:c, aria:l + ': ' + sdNum(v) + ' (' + pt(v, stTot) + '%)' }))) : null,
           cl.payerMix.length ? K.label('PAYER MIX') : null,
           cl.payerMix.length ? K.rows(cl.payerMix.map(p => ({ title:p.name, val:Math.round(p.patients / (payTot || 1) * 100) + '%', w:Math.round(p.patients / pmax * 100) + '%', color:SD_PAYER[p.name] || '#64748B' }))) : null,
@@ -7682,9 +7686,9 @@ class Component extends DCLogic {
           cl.race.length ? K.label('RACE') : null,
           cl.race.length ? K.rows(cl.race.slice(0, 4).map(g => ({ title:g.label, val:Math.round(g.patients / (raceTot || 1) * 100) + '%', w:Math.round(g.patients / (raceTot || 1) * 100) + '%', color:'#64748B' }))) : null,
           cl.locations.length ? K.label('PRACTICE LOCATIONS') : null,
-          cl.locations.length ? K.rows(cl.locations.slice(0, 5).map(l => ({ title:l.name, sub:[l.type, l.state, l.firstClaim || l.lastClaim ? 'Active ' + sdMY(l.firstClaim) + ' – ' + sdMY(l.lastClaim) : ''].filter(Boolean).join(' · '), val:sdFmt(l.patients), valSub:'Patients · ' + sdNum(l.claims) + ' claims' }))) : null,
+          cl.locations.length ? K.rows(cl.locations.slice(0, 5).map(l => ({ title:l.name, sub:[l.type, l.state, l.firstClaim || l.lastClaim ? 'Active ' + sdMY(l.firstClaim) + ' – ' + sdMY(l.lastClaim) : ''].filter(Boolean).join(' · '), val:sdFmt(l.patients), valSub:'Patients · ' + sdNum(l.claims) + (l.claims === 1 ? ' claim' : ' claims') }))) : null,
           cl.procedures.length ? K.label('TOP PROCEDURES', sdCount(cl.procedures.length, 'CPT code', 'CPT codes')) : null,
-          cl.procedures.length ? K.rows(cl.procedures.slice(0, 8).map(p => ({ title:p.code, sub:p.description || '—', val:sdNum(p.claims) + ' claims', w:Math.round(p.claims / pmaxM * 100) + '%', color:SD_NAVY }))) : null ]));
+          cl.procedures.length ? K.rows(cl.procedures.slice(0, 8).map(p => ({ title:p.code, sub:p.description || '—', val:sdNum(p.claims) + (p.claims === 1 ? ' claim' : ' claims'), w:Math.round(p.claims / pmaxM * 100) + '%', color:SD_NAVY }))) : null ]));
       } else if (st('claims') === 'loading' || st('claims') === 'idle') blocks.push(loadingBlock('claims', 'Claims Intelligence', 'Loading…'));
       else if (st('claims') === 'failed') blocks.push(K.block('claims', { title:'Claims Intelligence' }, [K.note('Could not load claims. ' + err('claims'), { go:() => this.setState(x => ({ sd:{ ...x.sd, [npi]:{ ...x.sd[npi], claims:{ state:'idle' } } } })), goLabel:'Try again' })]));
     }
@@ -7752,7 +7756,7 @@ class Component extends DCLogic {
         blocks.push(K.block('pubs', { eyebrow:'RESEARCH OUTPUT', title:disease + ' Publications', right:sdNum(pubs.total) + ' total' + (pubs.hIndex ? ' · h-index ' + pubs.hIndex : ''), sub:(ys.length ? rows.length + ' of ' + pubs.rows.length : pubs.rows.length) + ' disease-relevant' }, [
           yOpts.length > 1 ? K.pick('pyear', 'Year', yOpts.map(y => ({ id:y, label:y })), ys, { multi:true, all:'All years', onChange:v => set({ pYears:v, pages:{} }) }) : null,
           rows.length ? K.cards(rows.slice(pg.from, pg.to).map(r => ({ title:r.title || 'Untitled', go:r.link ? () => this.openLink(r.link) : null, openLabel:r.link ? 'Open paper' : '', aria:(r.title || 'Untitled') + (r.link ? ', opens the paper' : ''),
-            chips:[{ label:r.journal || 'Journal', bg:'#E7ECFA', fg:'#22409F' }, { label:r.year != null ? String(r.year) : '—', bg:'#EEF1F7', fg:'#3C4557' }, ...(r.citations > 0 ? [{ label:sdNum(r.citations) + ' citations', bg:'#EEF1F7', fg:'#3C4557' }] : []), ...(r.impactFactor > 0 ? [{ label:'IF ' + r.impactFactor.toFixed(1), bg:'#FFF3D6', fg:'#8A5A00' }] : [])],
+            chips:[{ label:r.journal || 'Journal', bg:'#E7ECFA', fg:'#22409F' }, { label:r.year != null ? String(r.year) : '—', bg:'#EEF1F7', fg:'#3C4557' }, ...(r.citations > 0 ? [{ label:sdCount(r.citations, 'citation', 'citations'), bg:'#EEF1F7', fg:'#3C4557' }] : []), ...(r.impactFactor > 0 ? [{ label:'IF ' + r.impactFactor.toFixed(1), bg:'#FFF3D6', fg:'#8A5A00' }] : [])],
             lines:r.authors.length ? [r.authors.join(', ')] : [] }))) : K.note('No publications match this filter.'), pg.part ]));
       } else if (st('publications') === 'failed') blocks.push(K.block('pubs', { title:disease + ' Publications' }, [K.note('Could not load publications. ' + err('publications'), { go:retryOf('publications'), goLabel:'Try again' })]));
       else blocks.push(loadingBlock('pubs', disease + ' Publications', 'Loading publications...'));
@@ -7762,7 +7766,7 @@ class Component extends DCLogic {
         const rows = trials.rows.filter(r => (!tY.length || tY.includes(yOf(r))) && (!tS.length || tS.includes(sOf(r))) && (!tP.length || tP.includes(pOf(r)))), pg = K.pager('trial', rows.length);
         const opts = f => { const set1 = [...new Set(trials.rows.map(f))]; const named = set1.filter(x => x !== NS), tail = set1.includes(NS) ? [NS] : []; return [...named.sort((a, b) => /^\d+$/.test(a) && /^\d+$/.test(b) ? b - a : a.localeCompare(b)), ...tail].map(x => ({ id:x, label:x })); };
         const yO = opts(yOf), sO = opts(sOf), pO = opts(pOf), filt = tY.length || tS.length || tP.length;
-        blocks.push(K.block('trials', { eyebrow:'INVESTIGATOR ACTIVITY', title:'Clinical Trials', sub:filt ? rows.length + ' of ' + trials.rows.length + ' trials' : sdCount(trials.rows.length, 'trial', 'trials') + ' as investigator' }, [
+        blocks.push(K.block('trials', { eyebrow:'INVESTIGATOR ACTIVITY', title:'Clinical Trials', sub:filt ? rows.length + ' of ' + sdCount(trials.rows.length, 'trial', 'trials') : sdCount(trials.rows.length, 'trial', 'trials') + ' as investigator' }, [
           yO.length > 1 ? K.pick('tyear', 'Year', yO, tY, { multi:true, all:'All years', onChange:v => set({ tYears:v, pages:{} }) }) : null,
           sO.length > 1 ? K.pick('tstatus', 'Status', sO, tS, { multi:true, all:'All statuses', onChange:v => set({ tStatuses:v, pages:{} }) }) : null,
           pO.length > 1 ? K.pick('tphase', 'Phase', pO, tP, { multi:true, all:'All phases', onChange:v => set({ tPhases:v, pages:{} }) }) : null,
@@ -8125,7 +8129,7 @@ class Component extends DCLogic {
       dashTotal: st ? n(st.transcripts) : '',
       // a coverage read that fails shows the empty text, as the website's card does
       dashCoverage: ready && !states.length ? 'No HCP location data yet for your team.' : '', dashTopOn: states.length > 0,
-      dashStates: states.map((x, i) => ({ rank:String(i + 1), name:x.name, meta:n(x.insights) + ' insights · ' + n(x.interactions) + ' interactions · ' + n(x.hcps) + ' HCPs', w:Math.round(x.interactions / most * 100) + '%' })),
+      dashStates: states.map((x, i) => ({ rank:String(i + 1), name:x.name, meta:[[x.insights, 'insight'], [x.interactions, 'interaction'], [x.hcps, 'HCP']].map(([v, w]) => n(v) + ' ' + w + (Number(v || 0) === 1 ? '' : 's')).join(' · '), w:Math.round(x.interactions / most * 100) + '%' })),
     };
   }
   // Insights' What changed on the open list, read once a session per list (WhispersPanel.tsx); a failed read is asked for again half a minute later
@@ -8520,7 +8524,7 @@ class Component extends DCLogic {
             : !view.rows.length ? [msg('No ' + noun + ' matched ' + view.group + ' here in ' + view.year + '. Saved account locations remain visible on the map.')] : [])],
         covRowsOn: view.rows.length > 0,
         covRows: view.rows.slice(cPage * PER, cPage * PER + PER).map(r => row(r, hcp, c.sel === r.id, { tagOn:!!r.saved, metricOn:true,
-          metric: r.count != null ? n(r.count) + ' ' + view.unit + ' · ' + view.year : 'Volume unavailable', pick: () => { pickRow(r.id); toMap(); },
+          metric: r.count != null ? n(r.count) + ' ' + (r.count === 1 ? String(view.unit).replace(/s$/, '') : view.unit) + ' · ' + view.year : 'Volume unavailable', pick: () => { pickRow(r.id); toMap(); },
           openOn: !!(hcp ? HCPS[r.id] : HCOS[r.id]), open: () => openResult(r) })),
         covAfter: [...(view.more && !view.reading && !view.moreFailed && cPage >= lastPage ? [msg('More results available. Next loads the following page.')] : []),
           ...(view.moreFailed ? [msg('More results couldn’t load.', '#C0392B', retry, 'Retry', 'Retry loading results')] : [])],
@@ -9793,7 +9797,8 @@ class Component extends DCLogic {
     // Insights fills it from the transcript and has the ⋮ menu, Field Pro from the visit it logged
     const ix = v.ix, ixCard = !ix ? null : (() => {
       const third = ix.source === 'third_party', sent = ix.sentiment ? ix.sentiment.overall.toLowerCase() : '', who = ix.hcp || ix.by || 'NA';
-      const tone = SMY_SENT[sent] || SMY_SENT.neutral, w = who.replace(/^dr\.?\s+/i, '').split(/\s+/).filter(Boolean);
+      // the first person's initials when a card names several ("Maya Patel, Jordan Lee" is MP, not ML), skipping a word that starts with a digit
+      const tone = SMY_SENT[sent] || SMY_SENT.neutral, w = who.split(',')[0].replace(/^dr\.?\s+/i, '').split(/\s+/).filter(x => /^[A-Za-z]/.test(x));
       // an account with stages (Gilead) shows the stage on top, its priority and its tags, leaving out tags named by a 24-character id (Transcripts.tsx:1641-1714)
       const staged = !!v.stage && this.trOn(), prioTone = { High:LIST_TONES.rose, Medium:LIST_TONES.amber }[v.prio] || LIST_TONES.slate;
       const realTags = staged ? (v.tags || []).filter(t => t && !/^[a-f0-9]{24}$/i.test(t)) : [];
@@ -10717,7 +10722,7 @@ class Component extends DCLogic {
     if (s.omLayer === 'County') regions = [{ x:'52%', y:'36%', size:'260px', off:'-130px', r:'38%', bg:'rgba(63,116,214,.16)', bd:'rgba(63,116,214,.45)' }];
     // a book with real places gets a real map: pins by latitude and longitude, the circle around the start, ZIP halos
     const unit = live ? (priced ? '$' : data?.unit || WORKSPACE.explore?.metric?.toLowerCase() || 'claims') : OM_UNIT[s.omKind];
-    const fmt = v => unit === '$' ? money(v) : unit === '$K' ? '$' + v.toLocaleString('en-US') + 'K' : v.toLocaleString('en-US') + ' ' + unit;
+    const fmt = v => unit === '$' ? money(v) : unit === '$K' ? '$' + v.toLocaleString('en-US') + 'K' : v.toLocaleString('en-US') + ' ' + (v === 1 ? unit.replace(/s$/, '') : unit);
     const geo = live || !!AREA.geo, startAt = geo && near ? this.startPoint() : null;
     // the heat views: County and State shade the rows by value on the website's county outlines (read once, heat.ts); ZIP keeps its circles.
     // The website shades one state by county or ZIP only
@@ -10791,7 +10796,7 @@ class Component extends DCLogic {
       omQHint: s.omKind === 'acc' ? 'Name or city' : 'Name, hospital or city',
       omQEmpty: omQ && !mapIssue && !src.length ? 'No ' + noun[1] + ' match “' + (s.omQ || '').trim() + '” in these ' + srcArea.length + (data?.capped ? '. The area is cut at its top ' + (search.request.wide ? '1,000' : '200') + ', so narrow it to look further.' : '.') : '',
       omSummary: mapIssue || (hState === 'ready' ? hv.regions.length + ' ' + heatNoun[hv.regions.length === 1 ? 0 : 1] + ' · ' + hv.regions.reduce((t, r) => t + r.n, 0) + ' ' + noun[hv.regions.reduce((t, r) => t + r.n, 0) === 1 ? 0 : 1] + ' · ' + fmt(hv.regions.reduce((t, r) => t + r.value, 0)) + ' value'
-        : src.length + ' ' + (src.length === 1 ? noun[0] : noun[1]) + ' · ' + zips.length + ' ZIPs · ' + fmt(total) + (priced || !live ? ' value' : '')),
+        : src.length + ' ' + (src.length === 1 ? noun[0] : noun[1]) + ' · ' + zips.length + (zips.length === 1 ? ' ZIP · ' : ' ZIPs · ') + fmt(total) + (priced || !live ? ' value' : '')),
       omMoneyNote: !mapIssue && src.length > 0 && data?.hasOpportunity && !priced ? (moneyRead?.status === 'failed' ? 'Billed charges unavailable. Showing activity.' : 'Loading billed charges…') : '',
       omLimitNote: !mapIssue && data?.capped ? 'Top ' + (search.request.wide ? '1,000' : '200') + ' by activity. Narrow the area to find more.' : '',
       // the colour steps (omColor) in the map's own unit, on the scale the largest value in view set
@@ -10802,9 +10807,9 @@ class Component extends DCLogic {
       omGroups: [['all','All'], ['zip','By ' + (detail ? heatNoun[0] : 'ZIP')]].map(([k, label]) => ({ label, ...segOf(s.omGroup === k), go: () => this.setState({ omGroup:k, omSel:null }) })),
       omIsAll: s.omGroup === 'all', omIsZip: s.omGroup === 'zip',
       omRows: src.slice(omPage * TARGET_PAGE_SIZE, (omPage + 1) * TARGET_PAGE_SIZE).map((r, i) => { const [bg, fg] = omColor(vn(r.v)); const dayList = s.route, inR = dayList.includes(r.id) || (!!HCOS[r.id] && HCOS[r.id].hcps.some(x => dayList.includes(x))); const on = s.omSel === r.id;
-        return { n:omPage * TARGET_PAGE_SIZE + i + 1, bg, fg, name:r.name, meta:[r.area,r.type && !typeOn ? r.type : '',r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + ' mi'].filter(Boolean).join(' · '), value:fmt(r.v), rowBg: on ? '#EEF3FD' : '#fff',
+        return { n:omPage * TARGET_PAGE_SIZE + i + 1, bg, fg, name:r.name, meta:[r.area,r.type && !typeOn ? r.type : '',r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist).toLocaleString('en-US')) + ' mi'].filter(Boolean).join(' · '), value:fmt(r.v), rowBg: on ? '#EEF3FD' : '#fff',
           select: () => on ? openRow(r) : this.setState({ omSel:r.id }),
-          toggle: () => { SERVICE.rememberEntity?.(r); this.addFromMap(r); }, ...addSt(inR), addAria:(inR ? 'In route, ' : 'Add to route ') + r.name }; }),
+          toggle: () => { SERVICE.rememberEntity?.(r); this.addFromMap(r); }, ...addSt(inR), addAria:inR ? 'In route, ' + r.name : 'Add ' + r.name + ' to route' }; }),
       omPager: s.omGroup === 'all' ? this.pager(omPage, src.length, p => this.setState({ omPage:p, omPageKey })) : [],
       omZips: groups.map((z, i) => { const on = selZip === z.key, cnt = z.items.length + ' ' + (z.items.length === 1 ? noun[0] : noun[1]);
         return { n:i + 1, zip:z.key, title:z.title, value:fmt(z.v), meta: hv ? cnt + ' · ' + (total > 0 ? sharePct(z.v / total * 100) : '—') + ' of range' : cnt + ' not in your book · ' + (total > 0 ? sharePct(z.v / total * 100) : '—') + ' of the value in range', pct:Math.max(4, Math.round(z.v / (groups[0].v || 1) * 100)) + '%', on, rowBg: on ? '#EEF3FD' : '#fff', see: z.see.replace('{n}', cnt),
@@ -10946,7 +10951,8 @@ class Component extends DCLogic {
     const exTickedSet = new Set(exTicked);
     const exPage = exPickOn && xv?.status === 'ready' ? xv.rows.filter(r => r.tone === 'none' && exOk.has(r.id)).map(r => r.id) : [];
     const measure = WORKSPACE.hcpMetric || 'VOLUME';
-    const readableMetric = k => k === 'YOY' ? 'YoY' : capWord(String(k || '').toLowerCase());
+    // a word with a digit in it ("340B") stays as written: lower-cased it read "340b" on a drug book's cards; "PATIENTS 2024" is "Patients 2024"
+    const readableMetric = k => k === 'YOY' ? 'YoY' : capWord(String(k || '').split(' ').map(w => /\d/.test(w) ? w : w.toLowerCase()).join(' '));
     const accountCard = (lead, facts, { split = null, charges = '', context = '', showMetrics = false } = {}) => {
       // every figure the account's card carries stays in its place, "—" when it has none (as a doctor's card does), so
       // two cards of one list never carry different figures and a card never looks half read
@@ -11348,7 +11354,7 @@ class Component extends DCLogic {
       ? [note('Your targets couldn’t be refreshed. Showing the last confirmed list.', { bg:'#FDF4EE', hasGo:!failure && !!AUTH.refreshWorkspace,
         go:() => this.retryLoad(), goLabel:s.retrying ? 'Trying again…' : 'Try again' })] : [];
     const xNotes = [...loadNote, ...keptNote, ...partialTargets, ...(!exploreMode ? [] : [
-      ...(WORKSPACE.explore.national ? [note(' This target list has no assigned geographic area. Explore across all 50 states and DC, or use State to narrow the results.', { lead:'National · United States.' })] : []),
+      ...(WORKSPACE.explore.national ? [note('This target list has no assigned geographic area. Explore across all 50 states and DC, or use State to narrow the results.', { lead:'National · United States. ' })] : []),
       ...(xv && xv.status === 'ready' && xv.marks === 'failed' ? [note(xHcp ? 'Targeting status couldn’t be loaded. HCP activity is still shown.' : 'Target status couldn’t be loaded. Organization activity is still shown.',
         { bg:'#FDF4EE', hasGo:!!AUTH.refreshWorkspace, go:() => AUTH.refreshWorkspace?.() })] : []),
     ])];
@@ -11543,7 +11549,7 @@ class Component extends DCLogic {
     const hPeople = H.profilePeople || (WORKSPACE.companyId ? [] : H.hcps.map(id => ({ id,count:HCPS[id]?.claimsN || 0 })).sort((a,b) => b.count - a.count));
     const hPeoplePage = Math.min(s.hPeoplePage || 0, Math.max(0, Math.ceil(hPeople.length / TARGET_PAGE_SIZE) - 1));
     // the people here as rows (one page of 20), and each long card's "Show more" (CARD_LIMITS)
-    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:(viewList.includes(id) ? 'In route, ' : 'Add to route ') + caseName(p.name),open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
+    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:viewList.includes(id) ? 'In route, ' + caseName(p.name) : 'Add ' + caseName(p.name) + ' to route',open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
     const hPeopleMore = this.moreOf('hco:' + H.id + '|people|more', cardHidden(hPeopleRows, CARD_LIMITS.people));
     const hBriefAll = H.visitBrief?.sections || [], hBriefMore = this.moreOf('hco:' + H.id + '|brief|more', cardHidden(hBriefAll, CARD_LIMITS.brief));
     const hCapAll = H.profileCapacity || [], hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
@@ -11594,7 +11600,7 @@ class Component extends DCLogic {
     const pStats = (pTarget ? [] : ins ? [
       A.adv ? { k:'ADVOCACY', v: pAdv ? pAdv + ' / 5' : '—', s: pAdv ? (A.advLabels ? A.advLabels[pAdv - 1] : 'last rated ' + pLast.label) : 'not rated yet', c:advC(pAdv) }
         : { k:'LAST MEETING', v: pLastV ? pLastV.type.split(' · ')[0] : '—', s: pLastV ? pLastV.topic : 'none logged', c:'#0B1220', on: SH.lastMeeting },
-      { k:'LAST MEETING', v:pLast.label, s: pLast.n === 0 ? 'today' : pLast.n < 999 ? pLast.n + ' days ago' : 'not met yet', c:'#0B1220', on: SH.lastMet },
+      { k:'LAST MEETING', v:pLast.label, s: pLast.n === 0 ? 'today' : pLast.n === 1 ? '1 day ago' : pLast.n < 999 ? pLast.n + ' days ago' : 'not met yet', c:'#0B1220', on: SH.lastMet },
       { k:'INSIGHTS', v:String(this.convCount(pId)), s: this.convCount(pId) === 1 ? 'conversation logged' : 'conversations logged', c:'#22409F', on: SH.insightCount }
     ] : [
       // the website's strip (SurgeonView.tsx): the volume with its change and the year before, the quietest weekday, the top code, referrals in
@@ -11704,7 +11710,8 @@ class Component extends DCLogic {
       profileHints:!ins && scr === 'targets' && !s.sheet && !openingTargets && !workspaceFailed
         ? pageRows.slice(0,8).map(row => ({ kind:s.kind,id:row.id || row.npi })).filter(row => !!row.id) : [],
       targetItems: targetCards.map(t => ({ prio:'', prioTip:'', rmOn:false, insRmOn:false, rmGo:() => {}, ...t, rmLabel:'Remove ' + t.name + (ins ? ' from this list' : ' from your list'), rmTitle: ins ? 'Remove from list' : 'Remove from your list',
-        profileLabel:'Open ' + t.name, routeLabel:(t.addLabel === 'Add' ? 'Add to route' : t.addLabel) + (t.addIcon === '✓' ? ', ' : ' ') + t.name,
+        // the name goes before where it goes ("Add Dr. X to route", "Remove Dr. X from Arizona"); a state reads first ("In route, Dr. X")
+        profileLabel:'Open ' + t.name, routeLabel:((l, m) => m ? m[1] + ' ' + t.name + ' ' + m[2] + ' ' + m[3] : l + (t.addIcon === '✓' ? ', ' : ' ') + t.name)(t.addLabel === 'Add' ? 'Add to route' : t.addLabel, /^(Add|Remove) (to|from) (.+)$/.exec(t.addLabel === 'Add' ? 'Add to route' : t.addLabel)),
         leadingOnly:!!t.hcoCard && !t.hcoCard.showMetrics,
         standardMetrics:!ins && !t.hcoCard && !!t.metrics.length, insCard:ins && !t.hcoCard && !!t.metrics.length,
         flagTap:!!t.flagTap, flagStill:!t.flagTap, flagBelow:!ins && !!t.hasFlag,
@@ -12081,7 +12088,7 @@ class Component extends DCLogic {
       askFull, askSendOp: askFull ? .4 : 1,
       askHasThread:s.thread.length > 0,
       askScopeOn:!ins,
-      askScope:syncAccounts || bookDoctorCount ? (territoryName || 'Target list') + ' · ' + syncAccounts + ' HCOs · ' + bookDoctorCount + ' HCPs'
+      askScope:syncAccounts || bookDoctorCount ? (territoryName || 'Target list') + ' · ' + syncAccounts + (syncAccounts === 1 ? ' HCO · ' : ' HCOs · ') + bookDoctorCount + (bookDoctorCount === 1 ? ' HCP' : ' HCPs')
         : this.props?.loading || WORKSPACE.hcpTargetsState === 'loading' || WORKSPACE.hcoTargetsState === 'loading' ? 'Loading saved targets…'
           : WORKSPACE.hcpTargetsState === 'failed' || WORKSPACE.hcoTargetsState === 'failed' ? 'Saved targets unavailable' : '',
       // the website's Answer scope (TargetAskAiView.tsx): what the answers use. Adding or finding targets is done on Targets only.
@@ -12112,7 +12119,7 @@ class Component extends DCLogic {
       actStatus: TRON ? MY.status : ins ? (MY.shown.length || (!s.actQ.trim() && s.drafts.some(d => !d.auto)) ? '' : (this.props || {}).loading ? 'Loading…' : 'No insights found')
         : !s.actQ.trim() ? (actShown.length || s.drafts.some(d => !d.auto) ? '' : 'No ' + W.many.toLowerCase() + ' yet.') : !actShown.length ? 'Nothing matches “' + s.actQ.trim() + '”.' : '',
       myReadErrorOn:TRON && !!s.trErr, myReadError:s.trErr || '', myReadRetry:() => { this._trKey = null; this.loadTranscripts(); },
-      myOn: ins, myHeadOn: ins && !TRON, myActs: TRON ? MY.acts : [], myCount: ins ? MY.shown.length + ' insights' : '',
+      myOn: ins, myHeadOn: ins && !TRON, myActs: TRON ? MY.acts : [], myCount: ins ? MY.shown.length + (MY.shown.length === 1 ? ' insight' : ' insights') : '',
       // the empty list's second line (MyInsights.tsx:340-352)
       myEmptySubAlone: TRON && !MY.status ? MY.sub || '' : '',
       myEmptySub: TRON ? MY.sub : !ins || MY.shown.length || (!s.actQ.trim() && s.drafts.some(d => !d.auto)) || (this.props || {}).loading ? '' : MY.base.length ? 'Try adjusting your filters.' : 'You haven’t submitted any insights yet.',
