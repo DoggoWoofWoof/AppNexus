@@ -7786,7 +7786,7 @@ class Component extends DCLogic {
     if (tab === 'conferences') {
       if (conf && V.conferencesView) {
         const f = ['upcoming', 'past'].includes(ui.cfilter) ? ui.cfilter : 'all', cv = V.conferencesView(conf, f, localDay(0)), cnt = cv.counts;
-        const years = cv.groups.map(g => ({ year:g.year, count:sdCount(g.conferences.length, 'appearance', 'appearances'), confs:g.conferences.map(c => ({ name:c.name || 'Untitled conference', loc:c.location || '', hasLoc:!!c.location, dates:c.dates || '', hasDates:!!c.dates, count:sdCount(c.sessions.length, 'session', 'sessions'), hasCount:c.sessions.length > 1,
+        const years = cv.groups.map(g => ({ year:g.year, count:sdCount(g.conferences.length, 'appearance', 'appearances'), confs:g.conferences.map(c => ({ name:c.name || 'Untitled conference', loc:casePlace(c.location || ''), hasLoc:!!c.location, dates:c.dates || '', hasDates:!!c.dates, count:sdCount(c.sessions.length, 'session', 'sessions'), hasCount:c.sessions.length > 1,
           sessions:c.sessions.map(x => ({ title:x.title || 'Untitled session', type:x.type || '', hasType:!!x.type, when:[x.date, x.time].filter(Boolean).join(' · '), hasWhen:!!(x.date || x.time), details:x.details || '', hasDetails:!!x.details,
             speakers:x.speakers.slice(0, 6).map(n => ({ name:n })), hasSpeakers:x.speakers.length > 0, moreSp:'+' + (x.speakers.length - 6) + ' more', hasMoreSp:x.speakers.length > 6, hasView:!!x.link, view:() => this.openLink(x.link) })) })) }));
         blocks.push(K.block('conf', { eyebrow:'SPEAKING ENGAGEMENTS', title:'Conferences', right:sdCount(cv.appearances, 'appearance', 'appearances') + ' · ' + sdCount(cv.yearCount, 'year', 'years') }, [
@@ -7817,7 +7817,7 @@ class Component extends DCLogic {
       sdName:name || '…', sdIni:sdIni(fullName), sdPhoto:(idn && idn.photo) || hint.photo || '', sdNpi:npi, sdEyebrow:idn ? idn.eyebrow : (hint.specialty || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 3).join(' · ').toUpperCase(), sdTagline:tagline,
       sdTop:idn && idn.score != null && idn.scoreKind !== 'proxy' && pct <= 50 ? 'Top ' + pct + '% influence in ' + dName + (idn.state ? ' · ' + idn.state : '') : '',
       sdInst:(idn && idn.institution) || hint.institution || '', sdInstTap:false, sdInstStill:!!((idn && idn.institution) || hint.institution), sdInstGo:sdNope,
-      sdLoc:(idn && idn.location) || hint.location || '', sdNpiLabel:'NPI ' + npi, sdContact:contact, sdTags:tags,
+      sdLoc:casePlace((idn && idn.location) || hint.location || ''), sdNpiLabel:'NPI ' + npi, sdContact:contact, sdTags:tags,
       sdScoreOn:!idn || idn.score != null, sdScoreOut:!!idn && idn.score != null, sdScoreLabel:!idn ? 'Influence Score' : idn.score != null ? idn.scoreLabel : '', sdScore:!idn ? '…' : idn.score != null ? String(Math.round(idn.score)) : '',
       sdScoreInfoOn:!!info, sdScoreInfoOpen:!!info && !!ui.scoreInfo, sdScoreInfoGo:() => set(u => ({ scoreInfo:!u.scoreInfo })), sdScoreInfoTitle:info ? info.title : '', sdScoreInfoText:info ? info.body : '',
       sdScoreInfoRows:info ? info.rows.map(r => ({ pct:r.weight, label:r.factor })) : [],
