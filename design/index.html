@@ -1169,7 +1169,7 @@ input,textarea,button{font-family:inherit}
                   <sc-if value="{{ b.hasHead }}" hint-placeholder-val="{{ true }}">
                     <div style="display:flex;align-items:flex-start;gap:8px;">
                       <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
-                        <sc-if value="{{ b.eyebrow }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">{{ b.eyebrow }}</span></sc-if>
+                        <sc-if value="{{ b.eyebrow }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:8px;"><span style="flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">{{ b.eyebrow }}</span><sc-if value="{{ b.rightTop }}" hint-placeholder-val="{{ false }}"><span style="flex:0 0 auto;text-align:right;font-size:11.5px;line-height:1.4;color:#7A839A;">{{ b.right }}</span></sc-if></div></sc-if>
                         <span style="font-size:15px;font-weight:700;line-height:1.3;color:#0B1220;">{{ b.title }}</span>
                         <sc-if value="{{ b.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.45;color:#5B6478;">{{ b.sub }}</span></sc-if>
                       </span>
@@ -7552,8 +7552,12 @@ class Component extends DCLogic {
     };
     K.cards = arr => ({ isCards:true, cards:arr.map(c => ({ aria:c.title, openLabel:'', ...c, chips:(c.chips || []).map(h => ({ tip:'', ...h })), lines:(c.lines || []).map(t => ({ t })), hasOpen:!!c.go && !!c.openLabel, still:!c.go, go:c.go || sdNope })) });
     K.pager = (key, total, per = 20) => { const last = Math.max(0, Math.ceil(total / per) - 1), page = Math.min((ui.pages || {})[key] || 0, last), pg = this.pager(page, total, p => set(u => ({ pages:{ ...(u.pages || {}), [key]:p } })), per, true)[0]; return { from:page * per, to:(page + 1) * per, part:pg ? { isPager:true, pg } : null }; };
-    // a short right label (a count) keeps its whole width on one line and the title gives way; a long one (a sentence) wraps in its own column
-    K.block = (key, head, parts) => { const right = head.right || ''; return { key, hasHead:!!head.title, eyebrow:head.eyebrow || '', title:head.title || '', sub:head.sub || '', right, rightFit:!!right && right.length <= 26, rightWrap:right.length > 26, parts:parts.filter(Boolean) }; };
+    // a short right label (a count) stays on one line: on the eyebrow's line when there is one, so the title keeps the full width,
+    // else beside the title, which gives way; a long one (a sentence) wraps in its own column beside the title
+    K.block = (key, head, parts) => {
+      const right = head.right || '', short = !!right && right.length <= 26, eyebrow = head.eyebrow || '';
+      return { key, hasHead:!!head.title, eyebrow, title:head.title || '', sub:head.sub || '', right, rightTop:short && !!eyebrow, rightFit:short && !eyebrow, rightWrap:right.length > 26, parts:parts.filter(Boolean) };
+    };
     return K;
   }
   sdocView(top) {
