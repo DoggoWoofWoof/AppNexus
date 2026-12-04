@@ -1274,15 +1274,15 @@ input,textarea,button{font-family:inherit}
               <div style="display:flex;align-items:flex-end;gap:5px;height:{{ pt.hPx }};padding-top:14px;">
                 <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6">
                   <div title="{{ c.tip }}" aria-label="{{ c.tip }}" style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;">
-                    <span style="font-size:9.5px;color:#7A839A;">{{ c.top }}</span>
+                    <span style="position:relative;width:100%;height:12px;"><span style="position:absolute;left:50%;top:0;width:48px;margin-left:-24px;text-align:center;font-size:9.5px;line-height:12px;color:#7A839A;">{{ c.top }}</span></span>
                     <div style="width:100%;display:flex;flex-direction:column-reverse;">
                       <sc-for list="{{ c.segs }}" as="g" hint-placeholder-count="2"><div style="width:100%;height:{{ g.h }};background:{{ g.color }};"></div></sc-for>
                     </div>
                   </div>
                 </sc-for>
               </div>
-              <div style="display:flex;gap:5px;">
-                <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6"><span style="flex:1 1 0;min-width:0;text-align:center;font-size:10px;color:#5B6478;">{{ c.label }}</span></sc-for>
+              <div style="display:flex;gap:5px;height:13px;">
+                <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6"><span style="flex:1 1 0;min-width:0;position:relative;"><span style="position:absolute;left:50%;top:0;width:56px;margin-left:-28px;text-align:center;font-size:10px;line-height:13px;color:#5B6478;">{{ c.label }}</span></span></sc-for>
               </div>
               <sc-if value="{{ pt.hasLegend }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-wrap:wrap;gap:4px 12px;">
@@ -1582,7 +1582,7 @@ input,textarea,button{font-family:inherit}
                 <div style="font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.32;margin-top:6px;">{{ rc.open }}</div>
                 <div style="font-size:13px;line-height:1.5;color:#3C4557;margin-top:8px;">{{ rc.brief }}</div>
               </div></sc-if>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:{{ rcStatsLine }};">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid {{ rcStatsLine }};">
                 <sc-for list="{{ rcStats }}" as="m" hint-placeholder-count="3">
                   <div style="padding:10px 14px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ m.k }}</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-top:3px;color:{{ m.c }};">{{ m.v }}</div></div>
                 </sc-for>
@@ -2249,7 +2249,7 @@ input,textarea,button{font-family:inherit}
                            <div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;">
                             <span style="flex:0 1 auto;min-width:0;max-width:100%;font-size:14px;color:#0B1220;line-height:1.4;">{{ r.title }}</span>
                             <sc-if value="{{ r.hasPills }}" hint-placeholder-val="{{ false }}">
-                              <div style="flex:0 0 auto;display:flex;align-items:center;gap:6px;">
+                              <div style="flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;">
                                 <sc-if value="{{ r.hasFrom }}" hint-placeholder-val="{{ false }}">
                                   <span style="padding:1px 7px;border-radius:6px;background:#EEF1F7;color:#7A839A;font-size:12px;text-decoration:line-through;">{{ r.from }}</span>
                                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7A839A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg>
@@ -7540,8 +7540,10 @@ class Component extends DCLogic {
       hasRank:r.rank != null && r.rank !== '', hasDot:!!r.dot, hasAv:!!r.ini, hasSub:!!r.sub, hasSub2:!!r.sub2, hasSub3:!!r.sub3, hasBar:r.w != null, hasSpark:!!r.spark, spark:r.spark || '', hasVal:r.val != null && r.val !== '', still:!r.go, go:r.go || sdNope });
     K.rows = arr => ({ isRows:true, rows:arr.map(K.row) });
     K.stack = (cols, legend, hPx) => ({ isStack:true, hPx:(hPx || 150) + 'px', cols, legend:legend || [], hasLegend:!!legend && legend.length > 1 });
-    // columns from { label, tip, parts:[{ v, color }] }: each column as tall as its share of the tallest, in px
-    K.cols = (items, hPx = 130) => { const max = Math.max(1, ...items.map(i => i.parts.reduce((a, p) => a + p.v, 0))); return items.map(i => { const tot = i.parts.reduce((a, p) => a + p.v, 0); return { label:i.label, tip:i.tip || '', top:tot > 0 ? sdNum(tot) : '', segs:i.parts.filter(p => p.v > 0).map(p => ({ h:Math.max(2, Math.round(p.v / max * hPx)) + 'px', color:p.color })) }; }); };
+    // columns from { label, tip, parts:[{ v, color }] }: each column as tall as its share of the tallest, in px. Each
+    // column's total sits over it while there's room; past twelve columns the numbers run into each other, so only the
+    // tallest keeps its number and every column's tip still says its own
+    K.cols = (items, hPx = 130) => { const tots = items.map(i => i.parts.reduce((a, p) => a + p.v, 0)), max = Math.max(1, ...tots), peak = tots.indexOf(max), roomy = items.length <= 12; return items.map((i, k) => { const tot = tots[k]; return { label:i.label, tip:i.tip || '', top:tot > 0 && (roomy || k === peak) ? sdNum(tot) : '', segs:i.parts.filter(p => p.v > 0).map(p => ({ h:Math.max(2, Math.round(p.v / max * hPx)) + 'px', color:p.color })) }; }); };
     K.chart = (series, xl, legend, tip, o = {}) => {
       const W = 300, H = 120, pad = 8, max = o.max != null ? o.max : Math.max(1, ...series.flatMap(x => x.vals.filter(v => v != null))), min = o.min != null ? o.min : 0;
       const paths = [...(o.bands || []), ...series.flatMap(x => { const pts = sdPts(x.vals, W, H, pad, max, min); return x.area ? [{ d:sdAreaOf(pts, H, pad), fill:x.color + '22', stroke:'none', sw:'0' }, { d:sdPathOf(pts), fill:'none', stroke:x.color, sw:'2' }] : [{ d:sdPathOf(pts), fill:'none', stroke:x.color, sw:'2' }]; })];
@@ -12035,7 +12037,7 @@ class Component extends DCLogic {
         sub: ins ? C.spec + ' · ' + (cLast.n >= 999 ? 'not met yet' : 'last met ' + cLast.label) : [C.spec, SH.lightest !== false && has(C.day) ? 'lightest day ' + C.day : ''].filter(Boolean).join(' · '),
         ...(ins ? { open:C.iOpen, brief:C.iBrief } : {}) },
       // the objective is the hospital's and an Insights doctor's; a Field Pro doctor's stop has none, so it opens on the figures
-      rcObjectiveOn: C.isHco || (ins && !!(C.iOpen || C.iBrief)), rcStatsLine: C.isHco || (ins && !!(C.iOpen || C.iBrief)) ? '1px solid #EEF1F7' : '0',
+      rcObjectiveOn: C.isHco || (ins && !!(C.iOpen || C.iBrief)), rcStatsLine: C.isHco || (ins && !!(C.iOpen || C.iBrief)) ? '#EEF1F7' : 'transparent',
       rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:or(hFig.v), c:'#0B1220' }, { k:'YOY', v:or(hFig.yoy), c: hFig.down ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:or(leftShown(CH)), c:'#A94D1B' }]
         : ins
         ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' }]
