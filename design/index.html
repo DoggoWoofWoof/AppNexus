@@ -5096,10 +5096,15 @@ const NAME_TAILS = /^(md|do|phd|np|pa|rn|dds|dmd|mba|dpm|mph|ms|msc|mbbs|facc|fa
 // a stray comma at either end ("Maya Patel," on a Sentiment list) is the record's, not the name's
 const firstLast = s => { const t = String(s ?? '').trim().replace(/^[,;\s]+|[,;\s]+$/g, ''), m = /^([^,]+),\s*([^,]+)$/.exec(t);
   return m && /^[A-Za-z][A-Za-z .'\-]*$/.test(m[2]) && !m[2].split(/\s+/).some(w => NAME_TAILS.test(w)) ? m[2].trim() + ' ' + m[1].trim() : t; };
+// systems that write a capital inside their name, as the app's titleCase keeps them ("ADVENTHEALTH" reads AdventHealth)
+const CASE_BRANDS = Object.fromEntries(('AdventHealth HonorHealth WakeMed MedStar OhioHealth ChristianaCare ProMedica UCHealth MetroHealth PeaceHealth CentraCare TriHealth ' +
+  'UnityPoint BayCare MultiCare WellSpan WellStar MaineHealth HealthPartners NewYork CommonSpirit AtlantiCare ThedaCare MyMichigan MidMichigan UofL').split(' ').map(b => [b.toLowerCase(), b]));
+// a name sent in capitals, cased: a Mc name keeps its second capital ("MCLAREN" reads McLaren)
 const caseName = s => {
   const t = String(s ?? '').trim();
   if (!t || t !== t.toUpperCase() || t === t.toLowerCase()) return t;
-  return t.toLowerCase().replace(/(^|[ \-'.\/(])([a-z])/g, (m, a, c) => a + c.toUpperCase()).replace(/\b(ii|iii|iv|md|do|phd|np|pa|rn|dds|dmd|mba|dpm|npi)\b/gi, w => w.toUpperCase());
+  return t.toLowerCase().replace(/(^|[ \-'.\/(])([a-z])/g, (m, a, c) => a + c.toUpperCase()).replace(/\b(ii|iii|iv|md|do|phd|np|pa|rn|dds|dmd|mba|dpm|npi)\b/gi, w => w.toUpperCase())
+    .replace(/\b[A-Z][a-z]+\b/g, w => CASE_BRANDS[w.toLowerCase()] || w).replace(/\bMc([a-z])(?=[a-z])/g, (m, c) => 'Mc' + c.toUpperCase());
 };
 // a city line: the name cased, a two-letter state kept in capitals (NEW YORK, NY -> New York, NY)
 const casePlace = s => {
