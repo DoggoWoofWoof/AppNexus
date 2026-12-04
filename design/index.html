@@ -5678,7 +5678,7 @@ const sdMoney = v => !(v > 0) ? '—' : v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 
 const sdMY = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? SD_MON[+m[2] - 1] + ' ' + m[1] : ''; };
 const sdMM = (y, m) => String(m).padStart(2, '0') + '/' + String(y).slice(2);
 const sdDay = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? SD_MON[+m[2] - 1] + ' ' + (+m[3]) + " '" + m[1].slice(2) : ''; };
-const sdCount = (n, one, many) => n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many);
+const sdCount = (n, one, many) => n.toLocaleString('en-US') + '\u00a0' + (n === 1 ? one : many); // a no-break space: a count never leaves its unit on the next line
 const sdIni = name => { const w = firstLast(name).replace(/^dr\.?\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '')[0] || '').toUpperCase() + ((w.length > 1 ? w[w.length - 1] : '')[0] || '').toUpperCase(); };
 const sdXY = (vals, w, h, pad, max, min = 0) => vals.map((v, i) => [pad + (vals.length < 2 ? (w - 2 * pad) / 2 : i * (w - 2 * pad) / (vals.length - 1)), h - pad - ((v - min) / ((max - min) || 1)) * (h - 2 * pad)]);
 const sdPathOf = pts => pts.length === 1 ? 'M' + (pts[0][0] - 3).toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' L' + (pts[0][0] + 3).toFixed(1) + ' ' + pts[0][1].toFixed(1) : pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
@@ -7621,7 +7621,7 @@ class Component extends DCLogic {
         blocks.push(K.block('treat', { eyebrow:'PRESCRIBING', title:'Treatment Preferences' + (win ? ' (' + win + ')' : ''),
           right:sdCount(view.productCount, 'product', 'products') + (view.firstYear != null ? ' · ' + view.firstYear + '–' + view.lastYear : '') + ((ui.drugSel || []).length ? ' · ' + view.activeDrugs + ' of ' + view.totalDrugs + ' drugs' : '') }, [
           K.toggle('', [['nbrx', 'NBRx'], ['trx', 'TRx']], measure, k => set({ measure:k })),
-          K.pick('drugs', 'Drugs', tr.drugs.map(d => ({ id:d.key, label:d.label, sub:sdFmt(d.trx) + ' TRx' })), ui.drugSel || [], { multi:true, search:true, onChange:v => set({ drugSel:v }) }),
+          K.pick('drugs', 'Drugs', tr.drugs.map(d => ({ id:d.key, label:d.label, sub:sdFmt(d.trx) + '\u00a0TRx' })), ui.drugSel || [], { multi:true, search:true, onChange:v => set({ drugSel:v }) }),
           K.pick('years', 'Years', tr.years.map(y => ({ id:y, label:String(y) })), ui.yearSel || [], { multi:true, onChange:v => set({ yearSel:v }) }),
           filtered ? K.btn('Clear filters', () => set({ drugSel:[], yearSel:[], open:'' })) : null,
           K.label(M + ' by Drug by Year' + (win ? ' (' + win + ')' : '')),
@@ -7652,7 +7652,7 @@ class Component extends DCLogic {
         else if (lot.empty) parts.push(K.note('No treatment lines started in the selected years. Widen the range above to see the rest of this doctor\'s history.'));
         else parts.push(
           K.tiles([{ label:disease + ' patients treated', value:sdFmt(lot.tiles.patientsInvolved), sub:'Appeared on any line of theirs' }, { label:'Patients they started', value:sdFmt(lot.tiles.patientsStarted), sub:'Theirs was the first claim' }, { label:'Median time on therapy', value:lot.tiles.medianDays != null ? sdNum(lot.tiles.medianDays) + 'd' : '—', sub:'Across the lines they touched' }]),
-          K.rows([{ title:'They started ' + sp.pct + '% of the treatment lines they were involved in', val:sdNum(sp.started) + ' of ' + sdNum(sp.involved) + (sp.involved === 1 ? ' line' : ' lines'), ...split(sp.started, sp.involved) }]),
+          K.rows([{ title:'They started ' + sp.pct + '% of the treatment lines they were involved in', val:sdNum(sp.started) + ' of ' + sdNum(sp.involved) + (sp.involved === 1 ? '\u00a0line' : '\u00a0lines'), ...split(sp.started, sp.involved) }]),
           K.note('Dark: started by this doctor. Light: already on therapy. A high share means they initiate therapy; a low share means they mostly co-manage patients another prescriber started.'),
           K.label('LINES BY STAGE'),
           K.rows(stages.map(g => ({ title:g.short, val:sdCount(g.lines, 'line', 'lines'), aria:g.started + ' started by this doctor, ' + g.alreadyOn + ' already on therapy', ...split(g.started, g.alreadyOn) }))),
@@ -7695,7 +7695,7 @@ class Component extends DCLogic {
           cl.locations.length ? K.label('PRACTICE LOCATIONS') : null,
           cl.locations.length ? K.rows(cl.locations.slice(0, 5).map(l => ({ title:l.name, sub:[l.type, l.state, l.firstClaim || l.lastClaim ? 'Active ' + sdMY(l.firstClaim) + ' – ' + sdMY(l.lastClaim) : ''].filter(Boolean).join(' · '), val:sdFmt(l.patients), valSub:'Patients · ' + sdNum(l.claims) + (l.claims === 1 ? ' claim' : ' claims') }))) : null,
           cl.procedures.length ? K.label('TOP PROCEDURES', sdCount(cl.procedures.length, 'CPT code', 'CPT codes')) : null,
-          cl.procedures.length ? K.rows(cl.procedures.slice(0, 8).map(p => ({ title:p.code, sub:p.description || '—', val:sdNum(p.claims) + (p.claims === 1 ? ' claim' : ' claims'), w:Math.round(p.claims / pmaxM * 100) + '%', color:SD_NAVY }))) : null ]));
+          cl.procedures.length ? K.rows(cl.procedures.slice(0, 8).map(p => ({ title:p.code, sub:p.description || '—', val:sdNum(p.claims) + (p.claims === 1 ? '\u00a0claim' : '\u00a0claims'), w:Math.round(p.claims / pmaxM * 100) + '%', color:SD_NAVY }))) : null ]));
       } else if (st('claims') === 'loading' || st('claims') === 'idle') blocks.push(loadingBlock('claims', 'Claims Intelligence', 'Loading…'));
       else if (st('claims') === 'failed') blocks.push(K.block('claims', { title:'Claims Intelligence' }, [K.note('Could not load claims. ' + err('claims'), { go:() => this.setState(x => ({ sd:{ ...x.sd, [npi]:{ ...x.sd[npi], claims:{ state:'idle' } } } })), goLabel:'Try again' })]));
     }
@@ -7711,7 +7711,7 @@ class Component extends DCLogic {
         const k = rv.kpis, any = ui.fq || filters.specialties.length || filters.organisations.length || filters.minCount || filters.connection !== 'all' || filters.newlyDxOnly;
         const list = (key, title, sub, rows) => { const pg = K.pager(key, rows.length); return [K.label(title.toUpperCase() + ' (' + rows.length.toLocaleString('en-US') + ')', sub), rows.length ? K.rows(rows.slice(pg.from, pg.to).map(r => ({ title:caseName(firstLast(r.name)) + (r.mutual ? '  ·  MUTUAL' : ''), sub:caseSpec(r.specialty), sub2:r.organisations.join(' · '), val:sdNum(r.patientCount), valSub:'patient-code counts', ini:sdIni(r.name), npi:r.npi, ...person(r) }))) : K.note('No connections found for the selected specialty'), pg.part]; };
         blocks.push(K.block('net-note', { eyebrow:'REFERRAL BASIS' , title:'Diagnosis referrals' }, [K.note(SD_DX_NOTE)]));
-        blocks.push(K.block('net-kpi', {}, [K.tiles([{ label:'Total connections', value:sdFmt(k.totalConnections), sub:sdNum(k.outCount) + ' out · ' + sdNum(k.inCount) + ' in' }, { label:'Unique partners', value:sdFmt(k.uniquePartners), sub:k.uniquePartners === 1 ? 'distinct provider' : 'distinct providers' }, { label:'Referral volume', value:sdFmt(k.volume), sub:'patient-code counts' }, { label:'Mutual partners', value:sdFmt(k.mutualPartners), sub:k.mutualPartners === 1 ? 'bidirectional pair' : 'bidirectional pairs', bg:'#F3EEFC', bd:'#DACBF5', fg:'#5B3FA8' }])]));
+        blocks.push(K.block('net-kpi', {}, [K.tiles([{ label:'Total connections', value:sdFmt(k.totalConnections), sub:sdNum(k.outCount) + '\u00a0out · ' + sdNum(k.inCount) + '\u00a0in' }, { label:'Unique partners', value:sdFmt(k.uniquePartners), sub:k.uniquePartners === 1 ? 'distinct provider' : 'distinct providers' }, { label:'Referral volume', value:sdFmt(k.volume), sub:'patient-code counts' }, { label:'Mutual partners', value:sdFmt(k.mutualPartners), sub:k.mutualPartners === 1 ? 'bidirectional pair' : 'bidirectional pairs', bg:'#F3EEFC', bd:'#DACBF5', fg:'#5B3FA8' }])]));
         blocks.push(K.block('net-flow', { eyebrow:'REFERRAL FLOW', title:'Referral Network', sub:'Diagnosis-based connections between ' + (name || 'this doctor') + ' and connected providers.' }, [
           K.search('Search by doctor name…', ui.fq || '', v => set(u => ({ fq:v, pages:{} }))),
           K.pick('fSpec', 'Partner Specialty', rv.specialtyOptions.map(x => ({ id:x, label:x })), filters.specialties, { multi:true, search:true, onChange:v => set({ fSpec:v, pages:{} }) }),
@@ -7760,7 +7760,7 @@ class Component extends DCLogic {
         const NS = 'Not specified', ys = ui.pYears || [], yOf = r => r.year != null ? String(r.year) : NS;
         const yOpts = [...pubs.years.map(y => String(y)), ...(pubs.rows.some(r => r.year == null) ? [NS] : [])];
         const rows = pubs.rows.filter(r => !ys.length || ys.includes(yOf(r))), pg = K.pager('pub', rows.length);
-        blocks.push(K.block('pubs', { eyebrow:'RESEARCH OUTPUT', title:disease + ' Publications', right:sdNum(pubs.total) + ' total' + (pubs.hIndex ? ' · h-index ' + pubs.hIndex : ''), sub:(ys.length ? rows.length + ' of ' + pubs.rows.length : pubs.rows.length) + ' disease-relevant' }, [
+        blocks.push(K.block('pubs', { eyebrow:'RESEARCH OUTPUT', title:disease + ' Publications', right:sdNum(pubs.total) + '\u00a0total' + (pubs.hIndex ? ' · h-index\u00a0' + pubs.hIndex : ''), sub:(ys.length ? rows.length + ' of ' + pubs.rows.length : pubs.rows.length) + ' disease-relevant' }, [
           yOpts.length > 1 ? K.pick('pyear', 'Year', yOpts.map(y => ({ id:y, label:y })), ys, { multi:true, all:'All years', onChange:v => set({ pYears:v, pages:{} }) }) : null,
           rows.length ? K.cards(rows.slice(pg.from, pg.to).map(r => ({ title:r.title || 'Untitled', go:r.link ? () => this.openLink(r.link) : null, openLabel:r.link ? 'Open paper' : '', aria:(r.title || 'Untitled') + (r.link ? ', opens the paper' : ''),
             chips:[{ label:r.journal || 'Journal', bg:'#E7ECFA', fg:'#22409F' }, { label:r.year != null ? String(r.year) : '—', bg:'#EEF1F7', fg:'#3C4557' }, ...(r.citations > 0 ? [{ label:sdCount(r.citations, 'citation', 'citations'), bg:'#EEF1F7', fg:'#3C4557' }] : []), ...(r.impactFactor > 0 ? [{ label:'IF ' + r.impactFactor.toFixed(1), bg:'#FFF3D6', fg:'#8A5A00' }] : [])],
