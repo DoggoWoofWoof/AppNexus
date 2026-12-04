@@ -59,7 +59,7 @@ Where Live mode clearly wins: **driving between accounts**, and **prepping in th
 | Cost model | Per question | Per minute of open session | Per minute of open session |
 | Works offline | Speech to text partly; answers no | No | No |
 
-Choosing between Gemini Live and OpenAI Realtime is a **business decision for Teresha**. Two inputs matter:
+Choosing between Gemini Live and OpenAI Realtime is a **business decision**. Two inputs matter:
 
 - **Existing vendor agreements:** whether a data processing agreement or BAA is already in place.
 - **A side-by-side test:** a short run on noisy-corridor audio with medical names.

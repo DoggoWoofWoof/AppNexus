@@ -84,7 +84,7 @@ input,textarea,button{font-family:inherit}
               <span style="flex:1;font-family:'Source Serif 4',Georgia,serif;font-size:30px;line-height:1.1;letter-spacing:-.02em;">Targets</span>
               <sc-if value="{{ viewPickOn }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ openViews }}" aria-label="{{ viewPickAria }}" aria-expanded="{{ viewsOpen }}" style="display:flex;align-items:center;gap:6px;min-height:40px;padding:7px 9px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;color:#22409F;cursor:pointer;">
-                  <span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;min-width:0;font-size:12px;font-weight:650;">{{ viewPickLabel }}</span>
+                  <span style="min-width:0;font-size:12px;font-weight:650;">{{ viewPickLabel }}</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22409F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
                 </button>
               </sc-if>
@@ -143,7 +143,7 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ targetFiltersOn }}" hint-placeholder-val="{{ true }}">
             <div aria-label="Target list filters" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <sc-if value="{{ isFieldPro }}" hint-placeholder-val="{{ true }}">
-                <sc-for list="{{ xChips }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" aria-label="{{ x.aria }}" style="max-width:100%;padding:7px 9px;border-radius:999px;border:1px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ x.text }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-for>
+                <sc-for list="{{ xChips }}" as="x" hint-placeholder-count="2"><button onClick="{{ x.go }}" aria-label="{{ x.aria }}" style="max-width:100%;padding:7px 9px;border-radius:999px;border:1px solid {{ x.bd }};background:{{ x.bg }};color:{{ x.fg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ x.text }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-for>
                 <sc-if value="{{ xClearOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ xClear }}" style="flex:0 0 auto;padding:8px 10px;border:0;border-radius:999px;background:none;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap;">Clear filters</button></sc-if>
                 <sc-if value="{{ showSpecChip }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openFilter }}" style="flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid #D7DEEC;background:#fff;color:#0B1220;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;"><span style="color:#7A839A;">Specialty</span>{{ spec }}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
                 <sc-if value="{{ showGroupsChip }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openFilter }}" style="flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid #D7DEEC;background:#fff;color:#0B1220;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">{{ groupsChip }}</button></sc-if>
@@ -316,7 +316,7 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;align-items:center;gap:8px;">
                         <button onClick="{{ t.open }}" aria-label="{{ t.topicsAria }}" style="flex:1;display:flex;align-items:baseline;gap:6px;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;">
                           <span style="flex:0 0 auto;white-space:nowrap;font-size:11px;line-height:1.3;color:#7A839A;">Top topics</span>
-                          <span title="{{ t.wideV }}" style="flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font-size:12px;line-height:1.3;color:{{ t.wideC }};">{{ t.wideV }}</span>
+                          <span title="{{ t.wideV }}" style="flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;line-height:1.3;color:{{ t.wideC }};">{{ t.wideV }}</span>
                         </button>
                       </div>
                     </sc-if>
@@ -691,7 +691,7 @@ input,textarea,button{font-family:inherit}
                       <span data-kit="avatar" data-photo="{{ r.photo }}" data-npi="{{ r.npi }}" data-initials="{{ r.ini }}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:11.5px;font-weight:700;">{{ r.ini }}</span>
                       <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:650;">{{ r.name }}</span><span style="display:block;font-size:12px;color:#5B6478;margin-top:1px;">{{ r.meta }}</span></span>
                     </button>
-                    <button onClick="{{ r.toggle }}" aria-label="{{ r.addLabel }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
+                    <button onClick="{{ r.toggle }}" aria-label="{{ r.addAria }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
                   </div>
                 </sc-for>
                 <sc-if value="{{ hPeopleMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hPeopleMoreGo }}" style="width:100%;padding:11px 14px;border:0;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hPeopleMoreLabel }}</button></sc-if>
@@ -750,7 +750,7 @@ input,textarea,button{font-family:inherit}
                     <div style="display:flex;flex-direction:column;gap:5px;">
                       <div style="display:flex;align-items:baseline;gap:10px;">
                         <span style="width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span>
-                        <button onClick="{{ c.go }}" title="{{ c.tip }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:{{ c.fg }};cursor:pointer;text-align:left;"><span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;">{{ c.value }}</span></button>
+                        <button onClick="{{ c.go }}" title="{{ c.tip }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:{{ c.fg }};cursor:pointer;text-align:left;"><span style="overflow-wrap:anywhere;">{{ c.value }}</span></button>
                         <sc-if value="{{ c.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.toggle }}" style="flex:0 0 auto;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#2447C4;cursor:pointer;white-space:nowrap;">{{ c.moreLabel }}</button></sc-if>
                       </div>
                       <sc-for list="{{ c.rest }}" as="r" hint-placeholder-count="1">
@@ -801,7 +801,7 @@ input,textarea,button{font-family:inherit}
             <div style="padding:18px 18px 0;">
               <div style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                 <sc-for list="{{ pSegs }}" as="o" hint-placeholder-count="2">
-                  <button onClick="{{ o.go }}" style="flex:1 0 auto;min-width:{{ o.minW }};padding:8px 6px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
+                  <button onClick="{{ o.go }}" style="flex:1 0 auto;min-width:{{ o.minW }};padding:8px 6px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;"><span style="font-size:12.5px;font-weight:650;white-space:nowrap;">{{ o.label }}</span><sc-if value="{{ o.countOn }}" hint-placeholder-val="{{ false }}"><div style="min-width:20px;padding:1px 6px;border-radius:999px;background:{{ o.chipBg }};color:{{ o.chipFg }};font-size:11px;font-weight:700;line-height:1.4;text-align:center;">{{ o.count }}</div></sc-if></button>
                 </sc-for>
               </div>
             </div>
@@ -1530,9 +1530,6 @@ input,textarea,button{font-family:inherit}
                   </div>
                 </div>
               </sc-for>
-              <sc-if value="{{ noRoute }}" hint-placeholder-val="{{ false }}">
-                <div style="padding:24px 16px;text-align:center;background:#fff;border:1px dashed #C9D2E4;border-radius:16px;font-size:13.5px;color:#5B6478;">No visits yet. Add doctors from Targets.</div>
-              </sc-if>
               <button onClick="{{ toTargets }}" title="Add visits from Targets" style="margin-top:2px;width:100%;padding:13px;border:1px dashed #B9C3D8;border-radius:14px;background:#EDF1FB;color:#22409F;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"></path></svg>Add visits</button>
               <sc-if value="{{ canStart }}" hint-placeholder-val="{{ true }}">
                 <button onClick="{{ startRun }}" style="margin-top:12px;padding:15px;border:0;border-radius:14px;background:#2447C4;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px -10px rgba(36,71,196,.8);">{{ startRunLabel }}</button>
@@ -2126,7 +2123,7 @@ input,textarea,button{font-family:inherit}
                           <span style="flex:1;min-width:0;font-size:14px;font-weight:650;line-height:1.35;">{{ r.name }}</span>
                           <span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.35;">{{ r.value }}</span>
                         </button>
-                        <button onClick="{{ r.toggle }}" aria-label="{{ r.addLabel }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
+                        <button onClick="{{ r.toggle }}" aria-label="{{ r.addAria }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
                       </div>
                     </div>
                   </sc-for>
@@ -2666,7 +2663,7 @@ input,textarea,button{font-family:inherit}
                     <span style="width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:2px solid {{ r.boxBd }};background:{{ r.boxBg }};color:#fff;display:grid;place-items:center;font-size:12px;box-sizing:border-box;"><sc-if value="{{ r.check }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
                     <span style="flex:1;min-width:0;">
                       <span style="display:block;font-size:14px;line-height:1.3;font-weight:650;">{{ r.title }}</span>
-                      <span style="display:block;font-size:12px;color:#5B6478;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.meta }}</span>
+                      <span style="display:block;font-size:12px;color:#5B6478;margin-top:2px;">{{ r.meta }}</span>
                     </span>
                     <sc-if value="{{ r.sent }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;padding:3px 8px;border-radius:7px;background:{{ r.sentBg }};color:{{ r.sentFg }};font-size:11.5px;font-weight:700;">{{ r.sent }}</span></sc-if>
                   </button>
@@ -2861,7 +2858,7 @@ input,textarea,button{font-family:inherit}
         </sc-if>
         <sc-if value="{{ pillOn }}" hint-placeholder-val="{{ false }}">
           <div style="pointer-events:auto;align-self:stretch;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:18px;background:#0B1220;color:#fff;box-shadow:0 14px 30px -10px rgba(11,18,32,.6);">
-            <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:700;">{{ pillTitle }}</span><span style="display:block;font-size:11.5px;color:#A9B3C8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pillSub }}</span></span>
+            <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:700;">{{ pillTitle }}</span><span style="display:block;font-size:11.5px;color:#A9B3C8;">{{ pillSub }}</span></span>
             <button onClick="{{ pillClear }}" aria-label="Clear" style="width:36px;height:36px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;cursor:pointer;font-size:12px;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
             <button onClick="{{ pillGo }}" style="padding:11px 14px;border:0;border-radius:12px;background:#2447C4;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;">{{ pillGoLabel }}</button>
           </div>
@@ -3129,7 +3126,7 @@ input,textarea,button{font-family:inherit}
                 <div style="display:flex;flex-direction:column;gap:7px;max-height:288px;overflow-y:auto;">
                   <sc-for list="{{ smyPickedRows }}" as="r" hint-placeholder-count="2">
                     <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid #E1E6F0;border-radius:11px;background:#fff;">
-                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:13.5px;font-weight:650;line-height:1.3;color:#0B1220;">{{ r.hcp }}</span><span style="display:block;font-size:12px;color:#5B6478;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ r.snippet }}</span></span>
+                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:13.5px;font-weight:650;line-height:1.3;color:#0B1220;">{{ r.hcp }}</span><span style="display:block;font-size:12px;color:#5B6478;">{{ r.snippet }}</span></span>
                       <button onClick="{{ r.drop }}" aria-label="Remove" style="width:28px;height:28px;flex:0 0 28px;border:0;border-radius:8px;background:#F1F4F9;color:#5B6478;font-size:12px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
                     </div>
                   </sc-for>
@@ -3940,6 +3937,7 @@ input,textarea,button{font-family:inherit}
                         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"></path></svg>
                       </button>
                       <div style="font-size:14px;font-weight:650;">Tap to record the conversation</div>
+                      <sc-if value="{{ insRecErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #EBCB8B;background:#FDF8EE;border-radius:13px;font-size:12.5px;line-height:1.45;color:#3C4557;">{{ insRecErr }}</div></sc-if>
                     </sc-if>
                     <sc-if value="{{ insRec }}" hint-placeholder-val="{{ false }}">
                       <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:{{ insRecStateFg }};"><span style="width:9px;height:9px;border-radius:50%;background:{{ insRecStateFg }};animation:{{ insRecPulse }};"></span>{{ insRecState }}</div>
@@ -4010,8 +4008,8 @@ input,textarea,button{font-family:inherit}
                           <div style="display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid #E1E6F0;border-radius:14px;">
                             <span style="width:34px;height:34px;border-radius:10px;background:#E7ECFA;color:#2447C4;display:grid;place-items:center;font-size:14px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path></svg></span>
                             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
-                              <span style="font-size:13.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ f.name }}</span>
-                              <span style="font-size:11.5px;color:#7A839A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ f.meta }}</span>
+                              <span style="font-size:13.5px;font-weight:650;">{{ f.name }}</span>
+                              <span style="font-size:11.5px;color:#7A839A;">{{ f.meta }}</span>
                             </div>
                             <button onClick="{{ f.clear }}" aria-label="{{ f.label }}" style="width:28px;height:28px;border-radius:50%;border:0;background:#EEF1F7;color:#5B6478;cursor:pointer;font-size:11px;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
                           </div>
@@ -4019,7 +4017,7 @@ input,textarea,button{font-family:inherit}
                         <sc-for list="{{ insLinkRows }}" as="l" hint-placeholder-count="1">
                           <div style="display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid #E1E6F0;border-radius:14px;">
                             <span style="width:34px;height:34px;border-radius:10px;background:#E7ECFA;color:#2447C4;display:grid;place-items:center;font-size:14px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2 M15 7h2a5 5 0 1 1 0 10h-2 M8 12h8"></path></svg></span>
-                            <span style="flex:1;min-width:0;font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ l.name }}</span>
+                            <span style="flex:1;min-width:0;font-size:13px;font-weight:650;">{{ l.name }}</span>
                             <button onClick="{{ l.clear }}" aria-label="{{ l.label }}" style="width:28px;height:28px;border-radius:50%;border:0;background:#EEF1F7;color:#5B6478;cursor:pointer;font-size:11px;padding:0;display:flex;align-items:center;justify-content:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button>
                           </div>
                         </sc-for>
@@ -4232,7 +4230,7 @@ input,textarea,button{font-family:inherit}
                             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;"><span style="font-size:13.5px;font-weight:650;">{{ o.label }}</span><span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ o.sub }}</span></div>
                           </button>
                         </sc-for>
-                        <sc-for list="{{ insReviewList }}" as="x" hint-placeholder-count="2"><div style="font-size:12px;color:#3C4557;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ x.text }}</div></sc-for>
+                        <sc-for list="{{ insReviewList }}" as="x" hint-placeholder-count="2"><div style="font-size:12px;color:#3C4557;">{{ x.text }}</div></sc-for>
                         <div role="note" style="font-size:12px;line-height:1.5;color:#7A839A;">Imports are saved to your workspace and processed by AI.</div>
                         <div style="display:flex;gap:8px;">
                           <button onClick="{{ insReviewCancel }}" disabled="{{ insReviewCancelOff }}" style="flex:1;padding:12px;border:1px solid #D7DEEC;border-radius:12px;background:#fff;color:#0B1220;font-size:13.5px;font-weight:650;cursor:pointer;">Cancel</button>
@@ -5083,8 +5081,18 @@ const caseSpec = s => {
   if (!t || t !== t.toUpperCase()) return t;
   return t.toLowerCase().split(/([ \/(-])/).map(w => /^(and|of|the|for|in)$/.test(w) ? w : w.length <= 3 && /^[a-z]+$/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join('');
 };
+// a long file name or link breaks at its joints (after _ / ? & = and before a long part after a dot), never inside a word or before a short extension
+const softBreak = s => String(s ?? '').replace(/([_\/?&=])(?=[^\s\u200B])/g, '$1\u200B').replace(/\.(?=[A-Za-z0-9]{5,})/g, '.\u200B');
+// a preview in a card reads as one running paragraph: a transcript's line breaks and tab gaps fold to single spaces (the full text keeps them)
+const flatText = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+// a pill or line that lists names shows the first few whole and counts the rest, so no name is cut
+const someNames = (names, sep, max) => names.length > max ? names.slice(0, max).join(sep) + ' +' + (names.length - max) : names.join(sep);
 // every specialty a target has, cased, as the Insights drawer writes hcpSpecialty in full (DetailDrawer.tsx:756-758)
 const caseSpecs = s => String(s ?? '').split(',').map(x => caseSpec(x)).filter(Boolean).join(', ');
+// a person a list stores as "Last, First" reads as "First Last"; a credential or suffix after the comma ("Smith, MD") stays as it is
+const NAME_TAILS = /^(md|do|phd|np|pa|rn|dds|dmd|mba|dpm|mph|ms|msc|mbbs|facc|facp|facs|jr|sr|ii|iii|iv)\.?$/i;
+const firstLast = s => { const t = String(s ?? '').trim(), m = /^([^,]+),\s*([^,]+)$/.exec(t);
+  return m && /^[A-Za-z][A-Za-z .'\-]*$/.test(m[2]) && !m[2].split(/\s+/).some(w => NAME_TAILS.test(w)) ? m[2].trim() + ' ' + m[1].trim() : t; };
 const caseName = s => {
   const t = String(s ?? '').trim();
   if (!t || t !== t.toUpperCase() || t === t.toLowerCase()) return t;
@@ -5174,7 +5182,7 @@ const pageTop = () => { if (typeof document === 'undefined') return; const run =
 const panelTop = label => { if (typeof document === 'undefined') return; setTimeout(() => { const el = document.querySelector('[aria-label="' + label + '"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block:'start' }); }, 30); };
 // the coverage map's County results are read 100 at a time (countyResults.ts COUNTY_READ_SIZE, the website's FETCH_SIZE) and shown 20 a page
 const COUNTY_READ = 100;
-// the website's tags on Add insight (AddInsightSheet.tsx:69-74) without Follow Up: the phone has no follow-ups, so no tag for one (user, 2026-11-25)
+// the website's tags on Add insight (AddInsightSheet.tsx:69-74) without Follow Up: the phone has no follow-ups, so no tag for one
 const TAGS = ['Clinical Trial','KOL','Drug Interactions'];
 // the rep's own tags (Insights' /user-tags), offered after these, as the website's Add insight does; none in the sample
 const MY_TAGS = [];
@@ -5663,7 +5671,7 @@ const sdMY = iso => { const m = /^(\d{4})-(\d{2})/.exec(iso || ''); return m ? S
 const sdMM = (y, m) => String(m).padStart(2, '0') + '/' + String(y).slice(2);
 const sdDay = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? SD_MON[+m[2] - 1] + ' ' + (+m[3]) + " '" + m[1].slice(2) : ''; };
 const sdCount = (n, one, many) => n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many);
-const sdIni = name => { const w = String(name || '').replace(/^dr\.?\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '')[0] || '').toUpperCase() + ((w.length > 1 ? w[w.length - 1] : '')[0] || '').toUpperCase(); };
+const sdIni = name => { const w = firstLast(name).replace(/^dr\.?\s+/i, '').split(/\s+/).filter(Boolean); return ((w[0] || '')[0] || '').toUpperCase() + ((w.length > 1 ? w[w.length - 1] : '')[0] || '').toUpperCase(); };
 const sdXY = (vals, w, h, pad, max, min = 0) => vals.map((v, i) => [pad + (vals.length < 2 ? (w - 2 * pad) / 2 : i * (w - 2 * pad) / (vals.length - 1)), h - pad - ((v - min) / ((max - min) || 1)) * (h - 2 * pad)]);
 const sdPathOf = pts => pts.length === 1 ? 'M' + (pts[0][0] - 3).toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' L' + (pts[0][0] + 3).toFixed(1) + ' ' + pts[0][1].toFixed(1) : pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
 const sdAreaOf = (pts, h, pad) => pts.length < 2 ? '' : sdPathOf(pts) + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (h - pad) + ' L' + pts[0][0].toFixed(1) + ' ' + (h - pad) + ' Z';
@@ -6129,7 +6137,9 @@ class Component extends DCLogic {
       e => { if (!this.workCurrent(scope)) return; const m = (e && e.message) || 'The request could not be completed. Try again.'; this.setState(st => kind === 'retry' ? { impBusy:false, impErr:m } : { impBusy:false, ...(st.impDialog === dialog ? { impDialogErr:m } : {}) }); });
   }
   // an import's name on its card: the title the rep gave it, else the link or file when there is one source, else how many
-  impTitle(j) { return j.title || (j.sources.length === 1 ? (j.sources[0] && (j.sources[0].title || j.sources[0].displayUrl)) : j.sources.length + ' sources') || 'Import'; }
+  // an import's name; drawn with break points (impTitle) so a long link wraps, and said plain in a label (impName)
+  impName(j) { return j.title || (j.sources.length === 1 ? (j.sources[0] && (j.sources[0].title || j.sources[0].displayUrl)) : j.sources.length + ' sources') || 'Import'; }
+  impTitle(j) { return softBreak(this.impName(j)); }
   // Transcripts (Transcripts.tsx): every transcript the person may see, read each time the page opens; the search reads the matching
   // ones from the server once the typing settles (and the whole list when that fails), a failed read leaves what is on show
   loadTranscripts() {
@@ -6522,7 +6532,7 @@ class Component extends DCLogic {
       smyStatus: !wired ? 'Summaries aren’t connected yet' : s.smyLoading ? 'Loading conversations...' : s.smyReadErr ? 'Conversations couldn’t load.' : '',
       smyRetryOn:!!s.smyReadErr, smyRetry:() => { this._smyKey = null; this.loadSummaries(); },
       smyRows: !wired || s.smyLoading ? [] : shown.slice(page * TARGET_PAGE_SIZE, (page + 1) * TARGET_PAGE_SIZE).map(c => { const t = SMY_SENT[c.sentiment] || SMY_SENT.neutral;
-        return { title:String(c.title || '').replace(/([_./])(?=[A-Za-z0-9])/g, '$1\u200B'), meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
+        return { title:softBreak(c.title), meta:[c.hcp, c.date, c.meetingType].filter(Boolean).join(' · '), sent:c.sentiment ? c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1) : '',
           sentBg:t[0], sentFg:t[1], ...box(s.smySel.includes(c.id)), toggle: () => tick('smySel', c.id) }; }),
       smyEmpty: wired && !s.smyLoading && !s.smyReadErr && shown.length === 0 && (s.smyAll !== null || s.smyApplied),
       smyPageLine: !wired || s.smyLoading || !shown.length ? '' : pages > 1 ? 'Showing ' + (page * TARGET_PAGE_SIZE + 1) + ' to ' + Math.min((page + 1) * TARGET_PAGE_SIZE, shown.length) + ' of ' + shown.length + ' conversations'
@@ -6533,12 +6543,12 @@ class Component extends DCLogic {
       smyNext: () => this.setState({ smyPage:Math.min(pages - 1, page + 1) }), smyNextOff: page >= pages - 1, smyNextFg: page >= pages - 1 ? '#B9C3D8' : '#0B1220',
       // the picks' pill, as the route's: how many, who they're with, clear, Build summary
       ...(on && s.smySeg === 'new' && n > 0 && !s.sheet ? { pillOn:true, pillTitle: n === 1 ? '1 conversation' : n + ' conversations',
-        pillSub: [...new Set(s.smySel.map(id => (known.get(id) || {}).hcp).filter(Boolean))].join(' · '),
+        pillSub: someNames([...new Set(s.smySel.map(id => (known.get(id) || {}).hcp).filter(Boolean))], ' · ', 2),
         pillClear: () => this.setState({ smySel:[], smyManual:true }), pillGo: () => this.smyBuild(), pillGoLabel:'Build summary' } : {}),
       smyBuild: () => this.smyBuild(), clearSmy: () => this.setState({ smySel:[], smyManual:true }),
       // Build your summary
       smySelN: String(n), smyNoSel: n === 0,
-      smyPickedRows: picked.map(c => ({ hcp:c.hcp || 'Unknown HCP', snippet:c.title, drop: () => tick('smySel', c.id) })),
+      smyPickedRows: picked.map(c => ({ hcp:c.hcp || 'Unknown HCP', snippet:softBreak(c.title), drop: () => tick('smySel', c.id) })),
       smyNamed: !stem, smyName: s.smyName, onSmyName: e => this.setState({ smyName: e.target.value }),
       smyTemplateOn:!!A.smy?.length, smyTemplateOpts:(A.smy || []).map(label => ({ label, ...chip(s.smyArea === label), go:() => this.setState({ smyArea:label }) })),
       smyGoBtns: stem ? [{ label:'Generate Insights Template (' + (n || shown.length) + ')', off:shown.length === 0, bg:shown.length ? '#2447C4' : '#9DB0E8', go: () => this.smyGo('') }]
@@ -6796,7 +6806,7 @@ class Component extends DCLogic {
     };
   }
   insPerOf(s = this.state) { return this.acct().fieldPro || s.insNoHcp || s.insWho.length < 2 ? [] : s.insWho.map(id => [id, String((s.insPer || {})[id] || '').trim()]).filter(x => x[1]); }
-  insFresh(who, A = this.acct(), key = this.newInsKey()) { return { insNoHcp:false, insGen:[this.genNew()], insGenPrev:null, insGenBusy:'', insGenErr:'', insWho: who, insWhoQ:'', insWhoRows:[], insWhoWait:false, insWhoErr:false, insAdv:{}, insNote:'', insPer:{}, insTopics:[], insType: A.fieldPro ? A.meetTypes[0] : '', insLive:'', insConv:'', insArea: A.areas ? Object.keys(A.areas)[0] : null, insQtr:{}, insSubs:[], insStage:'Observation', insPrio:'Low', insTags:[], insFile:null, insSource:null, insTried:false, insConfName:'', insPickMore:false, insRec:false, insDiscardAsk:false, insPaused:false, insSecs:0, insMode:'notes',
+  insFresh(who, A = this.acct(), key = this.newInsKey()) { return { insNoHcp:false, insGen:[this.genNew()], insGenPrev:null, insGenBusy:'', insGenErr:'', insWho: who, insWhoQ:'', insWhoRows:[], insWhoWait:false, insWhoErr:false, insAdv:{}, insNote:'', insPer:{}, insTopics:[], insType: A.fieldPro ? A.meetTypes[0] : '', insLive:'', insConv:'', insArea: A.areas ? Object.keys(A.areas)[0] : null, insQtr:{}, insSubs:[], insStage:'Observation', insPrio:'Low', insTags:[], insFile:null, insSource:null, insTried:false, insConfName:'', insPickMore:false, insRec:false, insRecErr:'', insDiscardAsk:false, insPaused:false, insSecs:0, insMode:'notes',
     insDateN:0, insVendor:null, insVendorSub:null, insVendorName:'', insCount:'', insConf:null, insHco:null, insPage:null, insDraft:null,
     insKey: key, insRef:null, insMedia:null, insFiles:[], insUpBusy:false, insUpErr:'', insBusy:false, insClip:null,
     insLinkOpen:false, insLinkText:'', insLinks:[], insTitle:'', insImpMode:'separate', insReview:false, insCaps:null, insCapErr:false, insMuted:false }; }
@@ -7103,7 +7113,7 @@ class Component extends DCLogic {
       acDropSub: acPr ? (acPr.phase === 'near' ? 'Checking near-matches by city and state' : 'Matching names, cities and states') : '.xlsx or .csv · up to 5,000 rows · needs account name, city and state',
       acErrOn: !!ac.err, acErr: ac.err,
       acMissingOn: !!(acUp && acUp.missing.length), acMissing: acUp ? acUp.fileName + ' has no ' + acUp.missing.join(', ') + ' column. Add one and upload again.' : '',
-      acReadOn: !!(acUp && !acUp.missing.length), acFile: acUp ? acUp.fileName : '',
+      acReadOn: !!(acUp && !acUp.missing.length), acFile: acUp ? softBreak(acUp.fileName) : '',
       acRead: acUp ? acUp.rowsRead.toLocaleString() + ' rows read · ' + acNeed.length + ' need a look' : '',
       acStats: [{ n: acUp ? acUp.matched.length.toLocaleString() : '0', k:'matched', c:'#0B1220' }, { n: acNew.length.toLocaleString(), k:'new to your list', c:'#2447C4' },
         { n: acNeed.length.toLocaleString(), k:'need a look', c: acNeed.length ? '#A9713F' : '#0B1220' }],
@@ -7543,7 +7553,7 @@ class Component extends DCLogic {
     const win = strip && strip.window ? strip.window : '';
     const person = (p, extra = {}) => ({ ...(p.npi != null ? { go:this.sphDocTap(String(p.npi)) ? () => this.openSphDoc(String(p.npi), { name:p.name, specialty:p.specialty }) : null } : {}), ...extra });
     // ── the hero
-    const fullName = (idn && idn.name) || hint.name || '', name = fullName ? caseName(fullName) : (st('identity') === 'ready' ? 'Unknown Doctor' : '');
+    const fullName = (idn && idn.name) || hint.name || '', name = fullName ? caseName(firstLast(fullName)) : (st('identity') === 'ready' ? 'Unknown Doctor' : '');
         const nPub = pubs ? pubs.rows.length : 0, nTrial = trials ? trials.rows.length : 0, nConn = net && net.rawCounts ? net.rawCounts.outgoing + net.rawCounts.incoming : 0;
     const frag = [nPub > 0 && sdCount(nPub, disease + ' publication', disease + ' publications'), nTrial > 0 && sdCount(nTrial, 'clinical trial', 'clinical trials'), nConn > 0 && sdCount(nConn, 'diagnosis connection', 'diagnosis connections') + ' (before specialty filters)'].filter(Boolean);
     const state = idn ? idn.state : '';
@@ -7585,7 +7595,7 @@ class Component extends DCLogic {
       const rv = net && V.referralView ? V.referralView(net, { search:ui.fq || '', specialties:ui.fSpec || [], organisations:ui.fOrg || [], minCount:+ui.fMin || 0, connection:ui.fConn || 'all', newlyDxOnly:!!ui.fNew }) : null;
       if (rv && rv.mutual.length) blocks.push(K.block('mutual-hero', { eyebrow:'INFLUENCE NETWORK', title:'Mutual Referral Partners', right:'Ranked by combined patient-code counts' }, [
         K.tiles([{ label:'Mutual Partners', value:sdFmt(rv.mutual.length) }, { label:'Total Patient-code Counts', value:sdFmt(rv.mutual.reduce((a, m) => a + m.total, 0)) }]),
-        K.rows(rv.overviewMutual.map((m, i) => ({ rank:String(i + 1), ini:sdIni(m.name), npi:m.npi, title:caseName(m.name), sub:caseSpec(m.specialty), val:sdFmt(m.totalPatients), valSub:'Patient-code Counts', ...person(m) }))) ]));
+        K.rows(rv.overviewMutual.map((m, i) => ({ rank:String(i + 1), ini:sdIni(m.name), npi:m.npi, title:caseName(firstLast(m.name)), sub:caseSpec(m.specialty), val:sdFmt(m.totalPatients), valSub:'Patient-code Counts', ...person(m) }))) ]));
       if (!blocks.length || (!ov && !pubs && !trials && st('overview') === 'failed')) { if (!pubs || !pubs.rows.length) if (!trials || !trials.rows.length) if (st('overview') !== 'loading' && st('overview') !== 'idle') blocks.push(K.block('more', {}, [K.note('Additional data (publications, trials, education) will appear here once loaded from the API.')])); }
     }
     // ── Practice
@@ -7688,7 +7698,7 @@ class Component extends DCLogic {
       else if (rv && !net.scoped.incoming.length && !net.scoped.outgoing.length) blocks.push(K.block('net', { title:'Referral Network' }, [K.note('No matching referrals available for the selected diagnosis and specialty scope.'), K.note(SD_DX_NOTE)]));
       else if (rv) {
         const k = rv.kpis, any = ui.fq || filters.specialties.length || filters.organisations.length || filters.minCount || filters.connection !== 'all' || filters.newlyDxOnly;
-        const list = (key, title, sub, rows) => { const pg = K.pager(key, rows.length); return [K.label(title.toUpperCase() + ' (' + rows.length.toLocaleString('en-US') + ')', sub), rows.length ? K.rows(rows.slice(pg.from, pg.to).map(r => ({ title:caseName(r.name) + (r.mutual ? '  ·  MUTUAL' : ''), sub:caseSpec(r.specialty), sub2:r.organisations.join(' · '), val:sdNum(r.patientCount), valSub:'patient-code counts', ini:sdIni(r.name), npi:r.npi, ...person(r) }))) : K.note('No connections found for the selected specialty'), pg.part]; };
+        const list = (key, title, sub, rows) => { const pg = K.pager(key, rows.length); return [K.label(title.toUpperCase() + ' (' + rows.length.toLocaleString('en-US') + ')', sub), rows.length ? K.rows(rows.slice(pg.from, pg.to).map(r => ({ title:caseName(firstLast(r.name)) + (r.mutual ? '  ·  MUTUAL' : ''), sub:caseSpec(r.specialty), sub2:r.organisations.join(' · '), val:sdNum(r.patientCount), valSub:'patient-code counts', ini:sdIni(r.name), npi:r.npi, ...person(r) }))) : K.note('No connections found for the selected specialty'), pg.part]; };
         blocks.push(K.block('net-note', { eyebrow:'REFERRAL BASIS' , title:'Diagnosis referrals' }, [K.note(SD_DX_NOTE)]));
         blocks.push(K.block('net-kpi', {}, [K.tiles([{ label:'Total connections', value:sdFmt(k.totalConnections), sub:sdNum(k.outCount) + ' out · ' + sdNum(k.inCount) + ' in' }, { label:'Unique partners', value:sdFmt(k.uniquePartners), sub:k.uniquePartners === 1 ? 'distinct provider' : 'distinct providers' }, { label:'Referral volume', value:sdFmt(k.volume), sub:'patient-code counts' }, { label:'Mutual partners', value:sdFmt(k.mutualPartners), sub:k.mutualPartners === 1 ? 'bidirectional pair' : 'bidirectional pairs', bg:'#F3EEFC', bd:'#DACBF5', fg:'#5B3FA8' }])]));
         blocks.push(K.block('net-flow', { eyebrow:'REFERRAL FLOW', title:'Referral Network', sub:'Diagnosis-based connections between ' + (name || 'this doctor') + ' and connected providers.' }, [
@@ -7705,15 +7715,15 @@ class Component extends DCLogic {
         const mut = rv.mutual, mview = ui.mview === 'table' ? 'table' : 'cards', mpg = K.pager('mut', mut.length), me = name || 'This doctor';
         blocks.push(K.block('mutual', { eyebrow:'MUTUAL NETWORK', title:'Mutual Referral Partners', sub:'Provider pairs that refer patients to each other. Ranked by combined volume.' }, mut.length ? [
           K.toggle('', [['cards', 'Cards'], ['table', 'Table']], mview, v => set({ mview:v })),
-          mview === 'cards' ? K.rows(mut.slice(mpg.from, mpg.to).map((m, i) => ({ rank:String(mpg.from + i + 1), ini:sdIni(m.name), npi:m.npi, title:caseName(m.name), sub:caseSpec(m.specialty), sub2:me + ' → ' + caseName(m.name) + ' ' + sdNum(m.outgoing) + '  ·  ' + caseName(m.name) + ' → ' + me + ' ' + sdNum(m.incoming),
+          mview === 'cards' ? K.rows(mut.slice(mpg.from, mpg.to).map((m, i) => ({ rank:String(mpg.from + i + 1), ini:sdIni(m.name), npi:m.npi, title:caseName(firstLast(m.name)), sub:caseSpec(m.specialty), sub2:me + ' → ' + caseName(firstLast(m.name)) + ' ' + sdNum(m.outgoing) + '  ·  ' + caseName(firstLast(m.name)) + ' → ' + me + ' ' + sdNum(m.incoming),
             val:sdFmt(m.total), valSub:'patient-code counts · ' + Math.round(m.balance * 100) + '% balanced', w:Math.round(m.balance * 100) + '%', color:SD_TEAL, ...person(m) })))
             : { isTable:true, head:[['#', '34px'], ['Partner A', '130px'], ['Partner B', '150px'], ['A → B', '56px'], ['B → A', '56px'], ['Total', '56px'], ['Balance', '66px']].map(([t, w]) => ({ t, w })),
-              trs:mut.slice(mpg.from, mpg.to).map((m, i) => ({ cells:[[String(mpg.from + i + 1), '34px'], [me, '130px'], [caseName(m.name), '150px', 650, m], [sdNum(m.outgoing), '56px'], [sdNum(m.incoming), '56px'], [sdNum(m.total), '56px', 700], [Math.round(m.balance * 100) + '%', '66px']].map(([t, w, wt, p]) => ({ t, w, weight:wt || 500, fg:p ? '#22409F' : '#0B1220', still:!(p && this.sphDocTap(String(p.npi))), go:p && this.sphDocTap(String(p.npi)) ? () => this.openSphDoc(String(p.npi), { name:p.name, specialty:p.specialty }) : sdNope })) })) },
+              trs:mut.slice(mpg.from, mpg.to).map((m, i) => ({ cells:[[String(mpg.from + i + 1), '34px'], [me, '130px'], [caseName(firstLast(m.name)), '150px', 650, m], [sdNum(m.outgoing), '56px'], [sdNum(m.incoming), '56px'], [sdNum(m.total), '56px', 700], [Math.round(m.balance * 100) + '%', '66px']].map(([t, w, wt, p]) => ({ t, w, weight:wt || 500, fg:p ? '#22409F' : '#0B1220', still:!(p && this.sphDocTap(String(p.npi))), go:p && this.sphDocTap(String(p.npi)) ? () => this.openSphDoc(String(p.npi), { name:p.name, specialty:p.specialty }) : sdNope })) })) },
           mpg.part ] : [K.note('No mutual referral partners in this filter set.')]));
       }
       // Top Co-Authors
       const co = SDS.coauthors && pubs ? SDS.coauthors(npi, pubs) : null;
-      if (co && co.length) blocks.push(K.block('coauth', { eyebrow:'RESEARCH NETWORK', title:'Top Co-Authors', right:sdCount(co.length, 'co-author', 'co-authors') }, [K.rows(co.map(c => ({ title:caseName(c.name), val:sdCount(c.papers, 'paper', 'papers') })))]));
+      if (co && co.length) blocks.push(K.block('coauth', { eyebrow:'RESEARCH NETWORK', title:'Top Co-Authors', right:sdCount(co.length, 'co-author', 'co-authors') }, [K.rows(co.map(c => ({ title:caseName(firstLast(c.name)), val:sdCount(c.papers, 'paper', 'papers') })))]));
       // HCP Connections
       const cn = ok('connections');
       if (st('connections') === 'loading' || (st('connections') === 'idle' && SDS.connections)) blocks.push(loadingBlock('conn', 'HCP Connections', 'Loading HCP connections...'));
@@ -7725,10 +7735,10 @@ class Component extends DCLogic {
           blocks.push(K.block('conn', { title:'HCP Connections', sub:'Connections through publications, trials, products, and affiliations', right:[gi.pubCount > 0 && sdCount(gi.pubCount, 'publication', 'publications'), gi.trialCount > 0 && sdCount(gi.trialCount, 'trial', 'trials'), gi.paymentCount > 0 && sdCount(gi.paymentCount, 'payment', 'payments')].filter(Boolean).join(' · ') }, [
             K.toggle('', [['disease', disease + ' only'], ['all', 'All']], scope, v => set({ cscope:v, pages:{} })),
             K.toggle('', cv.tabs.map(t => [t.id, t.label, t.count]), ctab, v => set({ ctab:v, pages:{} })),
-            ctab === 'coauthors' ? K.rows(cv.coauthors.slice(cpg.from, cpg.to).map((c, i) => ({ rank:String(cpg.from + i + 1), ini:sdIni(c.name), npi:String(c.npi), title:caseName(c.name), sub:caseSpec(c.specialty), val:sdCount(c.coauthorships, 'paper', 'papers'), w:Math.max(8, Math.round(c.coauthorships / cmax * 100)) + '%', ...person(c) }))) : null,
+            ctab === 'coauthors' ? K.rows(cv.coauthors.slice(cpg.from, cpg.to).map((c, i) => ({ rank:String(cpg.from + i + 1), ini:sdIni(c.name), npi:String(c.npi), title:caseName(firstLast(c.name)), sub:caseSpec(c.specialty), val:sdCount(c.coauthorships, 'paper', 'papers'), w:Math.max(8, Math.round(c.coauthorships / cmax * 100)) + '%', ...person(c) }))) : null,
             ctab === 'coauthors' ? cpg.part : null,
             ctab !== 'coauthors' ? { isGroups:true, groups:grp.map(g => ({ chip:g.nctId || chipOf[0], bg:chipOf[1], fg:chipOf[2], count:g.connected + ' connected', title:g.name || '', hasTitle:!!g.name, hasMore:g.people.length > 6, more:'+' + (g.people.length - 6) + ' more',
-              people:g.people.slice(0, 6).map(p => ({ name:caseName(p.name), fg:'#22409F', still:!this.sphDocTap(String(p.npi)), go:this.sphDocTap(String(p.npi)) ? () => this.openSphDoc(String(p.npi), { name:p.name, specialty:p.specialty }) : sdNope })) })) } : null ]));
+              people:g.people.slice(0, 6).map(p => ({ name:caseName(firstLast(p.name)), fg:'#22409F', still:!this.sphDocTap(String(p.npi)), go:this.sphDocTap(String(p.npi)) ? () => this.openSphDoc(String(p.npi), { name:p.name, specialty:p.specialty }) : sdNope })) })) } : null ]));
         }
       }
     }
@@ -7956,7 +7966,7 @@ class Component extends DCLogic {
     const tog = t => set({ sphTypes:s.sphTypes.includes(t) ? s.sphTypes.filter(x => x !== t) : [...s.sphTypes, t], sphFeedPage:0, sphFeedUpPage:0 });
     const chips = fv && staff ? fv.chips.map(c => ({ label:c.label, count:c.count, tip:c.tip, dot:c.color, bg:c.on ? c.tint : '#fff', fg:c.on ? c.color : '#0B1220', bd:c.on ? c.color : '#D7DEEC', go:tog(c.type) })) : [];
     // a row's physicians as the website draws them: the first, then "+N" that opens the rest, a comma after each name but the last once opened; a name opens that doctor when the list has them
-    const person = (p, tail = '') => { const tap = !!(p.npi && (HCPS[p.npi] || this.sphDocTap(p.npi))); return { name:caseName(p.name) + tail, tap, still:!tap, open: () => this.openSphDoc(p.npi, { name:p.name, specialty:p.specialty }) }; };
+    const person = (p, tail = '') => { const tap = !!(p.npi && (HCPS[p.npi] || this.sphDocTap(p.npi))); return { name:caseName(firstLast(p.name)) + tail, tap, still:!tap, open: () => this.openSphDoc(p.npi, { name:p.name, specialty:p.specialty }) }; };
     // a page bar: the range with Prev and Next, and the page numbers under them; `key` is the page it turns (the past events' or the coming ones')
     const pagerBar = (pg, key) => {
       const off = !pg || pg.page === 0, end = !pg || pg.page >= pg.pages - 1, go = p => () => { this.setState({ [key]:p }); pageTop(); };
@@ -7991,7 +8001,7 @@ class Component extends DCLogic {
     // the name opens the doctor's Sentiment Tracker tab where the app has them; each statement's current score with ↑ or ↓ (SentimentTrackerRoster.tsx:183-203)
     const tRows = tr ? tr.rows.slice(tPage * TARGET_PAGE_SIZE, (tPage + 1) * TARGET_PAGE_SIZE).map(r => {
       const tap = !!(HCPS[r.npi] || this.sphDocTap(r.npi));
-      return { ...r, name:caseName(r.name), tap, still:!tap, open: () => this.openSphTracker(r.npi, { name:r.name, specialty:r.spec, institution:r.org }),
+      return { ...r, name:caseName(firstLast(r.name)), tap, still:!tap, open: () => this.openSphTracker(r.npi, { name:r.name, specialty:r.spec, institution:r.org }),
         scores: (r.scores || []).map(x => { const [bg, fg] = trkTone(x.band), ch = x.change ? CHANGE_META[x.change] : null;
           return { title:x.title, tip:x.tip, v:x.v, bg, fg, arrow: ch ? ch.glyph : '', arrowFg: ch ? ch.color : '#7A839A',
             aria: x.v === '—' ? 'Not scored' : x.v + ' of 5, ' + bandName(x.band) + (ch ? ', ' + ch.label : '') }; }) };
@@ -9612,7 +9622,7 @@ class Component extends DCLogic {
     if (!rec || !SERVICE.transcript) { this.setState({ insMode:'notes' }); return this.toast('Recording isn’t connected yet · type the ' + wordsOf(this.acct()).one.toLowerCase()); }
     const current = () => this.workCurrent(scope) && this.state.insKey === key && this.state.insRec;
     this._recordingService = rec;
-    this.setState({ insRec:true, insDiscardAsk:false, insPaused:false, insMuted:false, insSecs:0 });
+    this.setState({ insRec:true, insRecErr:'', insDiscardAsk:false, insPaused:false, insMuted:false, insSecs:0 });
     // timed by the clock, not by ticks: the phone holds timers while the screen is locked, and the recording goes on
     let last = Date.now(), ran = 0;
     this._i = setInterval(() => {
@@ -9622,8 +9632,8 @@ class Component extends DCLogic {
     },1000);
     rec('start').then(() => { if (current() && watch) this._recOff = watch(ev => this.recEvent(ev)); },error => {
       if (!current()) return;
-      clearInterval(this._i); this.setState({ insRec:false, insPaused:false, insMuted:false, insMode:'notes' });
-      this.toast((error && error.message) || 'The microphone didn’t start · type the ' + wordsOf(this.acct()).one.toLowerCase());
+      // the reason stays under the record button until the next try, as the website's alert waits to be dismissed (AddInsightSheet.tsx:1183)
+      clearInterval(this._i); this.setState({ insRec:false, insPaused:false, insMuted:false, insRecErr:(error && error.message) || 'The microphone didn’t start · type the ' + wordsOf(this.acct()).one.toLowerCase() });
     });
   }
   // The submitting recorder is captured before an account can replace SERVICE.
@@ -9788,7 +9798,7 @@ class Component extends DCLogic {
       const staged = !!v.stage && this.trOn(), prioTone = { High:LIST_TONES.rose, Medium:LIST_TONES.amber }[v.prio] || LIST_TONES.slate;
       const realTags = staged ? (v.tags || []).filter(t => t && !/^[a-f0-9]{24}$/i.test(t)) : [];
       return { cardType:(staged ? v.stage : ix.mtype || 'Meeting').toUpperCase(), cardC:mtColor(ix.mtype, third), cardWhen:(ix.mins ? ix.mins + 'm · ' : '') + (ix.day || '—'), heroOn:true,
-        cardHero:ix.preview || (ix.status === 'pending' || ix.status === 'processing' ? (this.trOn() ? 'Processing transcript...' : 'Processing transcript…') : ix.status === 'failed' ? 'Transcription failed' : 'No transcript available'),
+        cardHero:flatText(ix.preview) || (ix.status === 'pending' || ix.status === 'processing' ? (this.trOn() ? 'Processing transcript...' : 'Processing transcript…') : ix.status === 'failed' ? 'Transcription failed' : 'No transcript available'),
         cardHeroC:ix.preview ? '#0B1220' : '#7A839A', cardHeroFs:ix.preview ? 'normal' : 'italic', cardName:caseName(ix.hcp) || (ix.noHcp ? 'No HCP attributed' : 'Third-party'), cardBy:ix.by ? 'Added by ' + ix.by : '',
         cardIni:((w[0] || '')[0] || '') + (w.length > 1 ? w[w.length - 1][0] : ''),
         cardChips:[...(sent && sent !== 'neutral' ? [{ label:capWord(sent), bg:tone[0], fg:tone[1] }] : []),
@@ -10794,7 +10804,7 @@ class Component extends DCLogic {
       omRows: src.slice(omPage * TARGET_PAGE_SIZE, (omPage + 1) * TARGET_PAGE_SIZE).map((r, i) => { const [bg, fg] = omColor(vn(r.v)); const dayList = s.route, inR = dayList.includes(r.id) || (!!HCOS[r.id] && HCOS[r.id].hcps.some(x => dayList.includes(x))); const on = s.omSel === r.id;
         return { n:omPage * TARGET_PAGE_SIZE + i + 1, bg, fg, name:r.name, meta:[r.area,r.type && !typeOn ? r.type : '',r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + ' mi'].filter(Boolean).join(' · '), value:fmt(r.v), rowBg: on ? '#EEF3FD' : '#fff',
           select: () => on ? openRow(r) : this.setState({ omSel:r.id }),
-          toggle: () => { SERVICE.rememberEntity?.(r); this.addFromMap(r); }, ...addSt(inR) }; }),
+          toggle: () => { SERVICE.rememberEntity?.(r); this.addFromMap(r); }, ...addSt(inR), addAria:(inR ? 'In route, ' : 'Add to route ') + r.name }; }),
       omPager: s.omGroup === 'all' ? this.pager(omPage, src.length, p => this.setState({ omPage:p, omPageKey })) : [],
       omZips: groups.map((z, i) => { const on = selZip === z.key, cnt = z.items.length + ' ' + (z.items.length === 1 ? noun[0] : noun[1]);
         return { n:i + 1, zip:z.key, title:z.title, value:fmt(z.v), meta: hv ? cnt + ' · ' + (total > 0 ? sharePct(z.v / total * 100) : '—') + ' of range' : cnt + ' not in your book · ' + (total > 0 ? sharePct(z.v / total * 100) : '—') + ' of the value in range', pct:Math.max(4, Math.round(z.v / (groups[0].v || 1) * 100)) + '%', on, rowBg: on ? '#EEF3FD' : '#fff', see: z.see.replace('{n}', cnt),
@@ -10981,7 +10991,7 @@ class Component extends DCLogic {
       const yoyN = h.listYoyN == null ? h.yoyN : h.listYoyN;
       // a figure the card's own read (the page's prior year, opportunity and saved figures) has not brought yet reads "…": "—" means it was read and there is none
       const wait = v => h.figWait && !has(v) ? '…' : v;
-      const volume = { k:WORKSPACE.metric || 'PROCEDURES', v:h.listProc || h.proc, c:'#0B1220' }, yoy = { k:'YOY', v:wait(h.listYoy || h.yoy), c:yoyN < 0 ? '#A94D1B' : '#1C7A4E' };
+      const volume = { k:WORKSPACE.metric || 'PROCEDURES', v:wait(h.listProc || h.proc), c:'#0B1220' }, yoy = { k:'YOY', v:wait(h.listYoy || h.yoy), c:yoyN < 0 ? '#A94D1B' : '#1C7A4E' };
       const opportunity = !WORKSPACE.companyId || WORKSPACE.explore?.opportunity ? { k:'OPPORTUNITY', v:wait(h.opp), c:'#22409F' } : null;
       // an account its own page has measured since (the page's live leakage and market reads) shows those here until the store has them
       const pl = Number.isFinite(h.leftN) ? null : h.profileLeak;
@@ -11046,7 +11056,7 @@ class Component extends DCLogic {
           sub:caseSpec(p.spec), sub2Wide:[place, notes ? notes + (notes === 1 ? ' note' : ' notes') : ''].filter(has).join(' · '), ...flagBase(status),
           flagTap: !!pr?.status, flagGo: () => this.openStatus(p.id),
           // Remove from list straight on the card, as Field Pro's ✕ is: a confirm sheet first (the person's page has its own ✕ at the end of its action row).
-          // It sits in the card's header, beside the status chip and last (far right), where Field Pro's ✕ is: the user asked for it there, not at the foot
+          // It sits in the card's header, beside the status chip and last (far right), where Field Pro's ✕ is, not at the foot
           insRmOn: !!pr && !!SERVICE.targetRemove && !!showOf(this.acct()).removeRow, rmGo: () => this.openRemoveTarget(p.id, 'list'),
           metrics: extra
             ? [extra, lastCell, meetings]
@@ -11533,7 +11543,7 @@ class Component extends DCLogic {
     const hPeople = H.profilePeople || (WORKSPACE.companyId ? [] : H.hcps.map(id => ({ id,count:HCPS[id]?.claimsN || 0 })).sort((a,b) => b.count - a.count));
     const hPeoplePage = Math.min(s.hPeoplePage || 0, Math.max(0, Math.ceil(hPeople.length / TARGET_PAGE_SIZE) - 1));
     // the people here as rows (one page of 20), and each long card's "Show more" (CARD_LIMITS)
-    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
+    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:(viewList.includes(id) ? 'In route, ' : 'Add to route ') + caseName(p.name),open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
     const hPeopleMore = this.moreOf('hco:' + H.id + '|people|more', cardHidden(hPeopleRows, CARD_LIMITS.people));
     const hBriefAll = H.visitBrief?.sections || [], hBriefMore = this.moreOf('hco:' + H.id + '|brief|more', cardHidden(hBriefAll, CARD_LIMITS.brief));
     const hCapAll = H.profileCapacity || [], hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
@@ -11681,7 +11691,7 @@ class Component extends DCLogic {
         const label = (isMine ? mine : explore) + (count ? ' ' + count : '');
         return { label, short, aria:label + (s.kind === k ? ', selected' : ''), ...chip(s.kind === k), go:() => this.setState({ kind:k }) };
       }),
-      // the user's words, 2026-11-20: "fix the wording to Search accounts or Search HCPs in both my targets and explore" (Insights' list is HCPs only)
+      // My targets and Explore say what they search: Search HCPs or Search accounts (Insights' list is HCPs only)
       qHint: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
       qLabel: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
       isFieldPro: !ins, showTargetSort:!ins && !exploreMode, sortAria:'Sort targets, currently ' + sortNow,
@@ -11759,7 +11769,7 @@ class Component extends DCLogic {
       // the one bottom pill: here the visits being gathered; Summaries puts its picks in the same pill (smyView)
       pillOn: !!SH.route && viewList.length > 0 && ['targets','hco','hcp'].includes(scr) && !s.sheet,
       pillTitle: viewList.length + (viewList.length === 1 ? ' visit' : ' visits'),
-      pillSub: viewGroups.map(g => caseName(g.place?.name || (HCOS[g.hco] || NO_HCO).name)).join(' → '),
+      pillSub: someNames(viewGroups.map(g => caseName(g.place?.name || (HCOS[g.hco] || NO_HCO).name)), ' → ', 2),
       pillClear: () => { this.setState({ route: [], runDone: [], runSkip: [] }); this.toast('Route cleared'); },
       // Review route opens the route; from a page that was opened off the route it goes back to it rather than stacking a second one
       pillGo: () => { const at = s.stack.map(x => x.s).lastIndexOf('route'); if (at >= 0) this.setState({ stack: s.stack.slice(0, at + 1) }); else this.go('route'); }, pillGoLabel: 'Review route',
@@ -11891,7 +11901,7 @@ class Component extends DCLogic {
       pSegs: pSegKeys.map(k => { const n = !pTarget ? 0 : k === 'insight' ? (A.conv ? (pTarget.insights || []).length : 0) : k === 'meeting' ? pHistory.filter(v => String(v.id).includes(':meeting:')).length
           : k === 'note' ? (pTarget.notes || []).length : 0;
         const counted = !pTarget ? !!n : k === 'note' || (k === 'meeting' && !!historyState) || (k === 'insight' && !!A.conv && !!pTarget.activityState?.insight);
-        return { label:{ overview:'Overview', activity:'Activity', insight:'Insights', meeting:'Meetings', note:'Notes', tracker:'Sentiment Tracker' }[k] + (counted ? ' · ' + n : ''),...seg(pSegNow === k),minW:pSegKeys.length > 3 ? '30%' : '0%',go:() => this.setState({ pSeg:k }) }; }),
+        return { label:{ overview:'Overview', activity:'Activity', insight:'Insights', meeting:'Meetings', note:'Notes', tracker:'Sentiment Tracker' }[k], count:String(n), countOn:counted, chipBg:pSegNow === k ? '#E7ECFA' : '#F4F6FB', chipFg:pSegNow === k ? '#22409F' : '#5B6478',...seg(pSegNow === k),minW:pSegKeys.length > 3 ? '30%' : '0%',go:() => this.setState({ pSeg:k }) }; }),
       pOverview:pSegNow === 'overview' || pSegNow === 'insight',pActivity:['activity','meeting','note'].includes(pSegNow),
       ...this.trackerView(pId, pTarget && pSegNow === 'tracker' ? pTarget : null),
       ...this.sdocView(top),
@@ -11939,7 +11949,7 @@ class Component extends DCLogic {
         const tone = m.sentiment === 'Positive' ? ['#E3F5EC', '#1C7A4E'] : m.sentiment === 'Neutral' ? ['#E7ECFA', '#22409F'] : ['#FFF3D6', '#8A5A00'];
         const stage = m.manual ? ['#EEF1F7', '#5B6478'] : m.stage === 'Impact' ? ['#E3F5EC', '#1C7A4E'] : m.stage === 'Actionable Insight' ? ['#FFF3D6', '#8A5A00'] : m.stage === 'Insight' ? ['#E7ECFA', '#22409F'] : ['#EEF1F7', '#5B6478'];
         return { textOn:true, topicOn:false, tagsOn:false, date:m.day || v.date, chip:m.manual ? 'Logged manually' : m.stage, chipBg:stage[0], chipFg:stage[1], type:m.type ?? v.type, sent:m.sentiment, sentBg:tone[0], sentFg:tone[1],
-          text:m.preview || (m.manual ? 'No note recorded for this meeting.' : 'No transcript text available for this meeting yet.'), textC:m.preview ? '#1B2333' : '#7A839A', fs:m.preview ? 'normal' : 'italic',
+          text:flatText(m.preview) || (m.manual ? 'No note recorded for this meeting.' : 'No transcript text available for this meeting yet.'), textC:m.preview ? '#1B2333' : '#7A839A', fs:m.preview ? 'normal' : 'italic',
           by:m.by ? 'Logged by ' + m.by : '', open:() => this.openVisit(v), link:m.manual ? '' : m.preview ? 'Open the full transcript →' : 'Open the meeting →',
           manual:!!m.manual, edit:() => this.editMeet(pId, v), del:() => this.deleteMeet(tlist.id, pId, v), delLabel:'Delete' }; }) : [],
       // the website's notes: pinned first, "who · date", the note
@@ -11952,7 +11962,6 @@ class Component extends DCLogic {
         : !historyState ? 'Loading meetings…' : 'No meetings logged.',
 
       // route
-      noRoute: viewList.length === 0,
       routeCardK: 'TODAY’S ROUTE',
       routeHeadline: headline(viewList), viewHeadline: headline(viewList),
       routeDoneLabel: routeN ? routeDone + ' of ' + routeN + ' done' : 'Add doctors to start',
@@ -12098,7 +12107,7 @@ class Component extends DCLogic {
       // Sphere accounts keep all three screens in Activity. Without Sphere, Activity is Overview and Insights holds the two lists.
       actDash: ins && scr === 'activity' && (!A.sphere || s.actSeg === 'dash') && !!SERVICE.dashboard, actNoneOn: ins && scr === 'activity' && (!A.sphere || s.actSeg === 'dash') && !SERVICE.dashboard, actNoneText: 'Overview isn’t connected for this account yet.', ...dash,
       actQ: s.actQ, onActQ: e => this.setState({ actQ:e.target.value, myPage:0 }), hasActQ: !!s.actQ, clearActQ: () => this.setState({ actQ:'', myPage:0 }),
-      actHint: ins ? (TRON ? 'Search HCP, quote text, file…' : 'Search by HCP name, file name, or content...') : 'Search notes or HCPs',
+      actHint: ins ? (TRON ? 'Search HCP, quote text, file…' : 'Search HCP, file or content') : 'Search notes or HCPs',
       // while the first read is on its way, the website shows its loader, not the empty list
       actStatus: TRON ? MY.status : ins ? (MY.shown.length || (!s.actQ.trim() && s.drafts.some(d => !d.auto)) ? '' : (this.props || {}).loading ? 'Loading…' : 'No insights found')
         : !s.actQ.trim() ? (actShown.length || s.drafts.some(d => !d.auto) ? '' : 'No ' + W.many.toLowerCase() + ' yet.') : !actShown.length ? 'Nothing matches “' + s.actQ.trim() + '”.' : '',
@@ -12336,7 +12345,7 @@ class Component extends DCLogic {
       },
       // Add sources (AddInsightSheet.tsx:1814-1831): files and, where the server takes links, links; on the phone the two go in separate imports
       insNoFile: !s.insFiles.length, insHasFile: s.insFiles.length > 0, insFilesHead: linksOn ? 'Selected sources' : 'Files (' + s.insFiles.length + ')',
-      insFileRows: s.insFiles.map((f, i) => ({ name:f.name, meta:[typeof f.size === 'number' ? fileSize(f.size) : '', f.type].filter(Boolean).join(' • '), label:'Remove file ' + (i + 1), clear: () => { if (!s.insUpBusy) this.insSetFiles(s.insFiles.filter((_, j) => j !== i)); } })),
+      insFileRows: s.insFiles.map((f, i) => ({ name:softBreak(f.name), meta:[typeof f.size === 'number' ? fileSize(f.size) : '', f.type].filter(Boolean).join(' • '), label:'Remove file ' + (i + 1), clear: () => { if (!s.insUpBusy) this.insSetFiles(s.insFiles.filter((_, j) => j !== i)); } })),
       ...(() => { const nF = s.insFiles.length, nL = s.insLinks.length, typed = !!s.insLinkText.trim(), withLinks = nL > 0 || typed, off = !!s.insUpBusy, rev = !!s.insReview && nL > 1;
         return {
           insSources: s.insMode === 'upload', insSrcSub: linksOn ? 'Upload files or import links.' : 'Add audio, video, or documents for analysis.',
@@ -12347,7 +12356,7 @@ class Component extends DCLogic {
           insLinkEntryOn: linksOn && !!s.insLinkOpen, insLinkText: s.insLinkText, onInsLinkText: e => this.setState({ insLinkText:e.target.value }),
           insLinkFile: () => this.insLinkFile(), insLinkFileOff: off,
           insLinkAdd: () => this.insAddLinks(this.parseLinks(s.insLinkText), false), insLinkAddOff: !typed || off, insLinkAddOp: !typed || off ? 0.5 : 1,
-          insLinkRows: s.insLinks.map((l, i) => ({ name:this.linkShown(l), label:'Remove link ' + (i + 1), clear: () => { if (!s.insUpBusy) this.setState(st => ({ insLinks:st.insLinks.filter((_, j) => j !== i) })); } })),
+          insLinkRows: s.insLinks.map((l, i) => ({ name:softBreak(this.linkShown(l)), label:'Remove link ' + (i + 1), clear: () => { if (!s.insUpBusy) this.setState(st => ({ insLinks:st.insLinks.filter((_, j) => j !== i) })); } })),
           // the title and the buttons that send what was chosen (LinkImportPanel.tsx:205-213); Add insight is for links, files keep Transcribe and Upload
           insFootOn: s.insMode === 'upload', insTitleOn: nF > 0 || nL > 0 || typed, insTitle: s.insTitle, onInsTitle: e => this.setState({ insTitle:e.target.value.slice(0, 200) }),
           insCapRetryOn: !!s.insCapErr, insCapRetry: () => { this._linkCapOpen = false; this.setState({ insCaps:null, insCapErr:false, insUpErr:'' }); },
@@ -12357,7 +12366,7 @@ class Component extends DCLogic {
           insReviewOn: rev,
           insReviewOpts: [['separate', 'Separate insights', 'Create one record for each file or link.'], ['combined', 'Combine into one insight', 'Analyze all selected files and links together.']]
             .map(([k, label, sub]) => ({ label, sub, bd:s.insImpMode === k ? '#2447C4' : '#D7DEEC', bg:s.insImpMode === k ? '#EEF3FF' : '#fff', dot:s.insImpMode === k ? '#2447C4' : '#fff', dotBd:s.insImpMode === k ? '#2447C4' : '#B9C3D8', go: () => { if (!s.insUpBusy) this.setState({ insImpMode:k }); } })),
-          insReviewList: s.insLinks.map(l => ({ text:this.linkShown(l) })),
+          insReviewList: s.insLinks.map(l => ({ text:softBreak(this.linkShown(l)) })),
           insReviewCancel: () => { if (!s.insUpBusy) this.setState({ insReview:false, insUpErr:'' }); }, insReviewCancelOff: off,
           insReviewGo: () => this.insLinkSend(s.insLinks, s.insImpMode), insReviewLabel: off ? 'Submitting…' : 'Add insight' }; })(),
       insMutedOn: !!s.insRec && !!s.insMuted,
@@ -12366,7 +12375,7 @@ class Component extends DCLogic {
       insUploadOn: !!SERVICE.insightUpload && s.insFiles.length > 0, insUploadGo: () => this.insUploadGo(),
       insUpLabel: s.insUpBusy ? 'Uploading ' + s.insFiles.length + ' of ' + s.insFiles.length + '...' : 'Upload ' + s.insFiles.length + ' File' + (s.insFiles.length > 1 ? 's' : ''),
       insUpBg: s.insFiles.length > 1 || s.insUpBusy ? '#2447C4' : '#fff', insUpFg: s.insFiles.length > 1 || s.insUpBusy ? '#fff' : '#22409F', insUpBd: s.insFiles.length > 1 || s.insUpBusy ? '#2447C4' : '#9DB3EE',
-      insRec: s.insRec, insRecIdle: !s.insRec && !s.insClip,
+      insRec: s.insRec, insRecIdle: !s.insRec && !s.insClip, insRecErr: !s.insRec && !s.insClip ? s.insRecErr || '' : '',
       insDiscardOn: !!s.insDiscardAsk && (!!s.insRec || !!s.insClip),
       insKeepRec: () => this.setState({ insDiscardAsk:false }),
       insDiscardGo: () => { this.toast('Recording discarded'); this.dropRec(); this.setState({ sheet:null, insRec:false, insDiscardAsk:false, insPaused:false, insKey:null, insClip:null }); },
@@ -12396,7 +12405,7 @@ class Component extends DCLogic {
               removedOn:j.sources.every(x => x.status === 'deleted'), actsOn:opens.length > 0 || retryOn || finishOn || removeOn, opens,
               retryOn, retryOff:!accept, retry: () => this.impAct('retry', j),
               finishOn, finishOff:!accept, finish: () => this.setState({ impDialog:{ kind:'exclude', id:j.id }, impDialogErr:'' }),
-              removeOn, removeOff:!!s.impBusy, removeTip:'Remove failed import ' + title, remove: () => this.setState({ impDialog:{ kind:'remove', id:j.id }, impDialogErr:'' }) };
+              removeOn, removeOff:!!s.impBusy, removeTip:'Remove failed import ' + this.impName(j), remove: () => this.setState({ impDialog:{ kind:'remove', id:j.id }, impDialogErr:'' }) };
           }),
           // the website's two confirmations, here inside the card
           impDialogOn: !!dj, impDialogTitle: rm ? 'Remove failed import?' : 'Exclude failed sources?',
