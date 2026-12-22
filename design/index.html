@@ -5800,9 +5800,12 @@ class Component extends DCLogic {
     const initial = seed(A), candidate = this.constructor.openingNavigation;
     const navigation = !pr.loading && Number.isInteger(pr.workspaceVersion) && candidate && candidate.version + 1 === pr.workspaceVersion && candidate.owner === pr.workspaceOwner && candidate.account === account && candidate.pick === (ME.pick || '') ? candidate : null;
     if (!pr.loading) this.constructor.openingNavigation = null;
+    // the page a Specialty or Cardiac pick was made on stays open through the read the pick starts (applyCodePick)
+    const held = this.constructor.keptPage, kept = held && held.owner === (pr.workspaceOwner || '') && held.account === account && held.pick === (ME.pick || '') && Date.now() - held.at < 120000 ? held.stack : null;
+    if (!pr.loading) this.constructor.keptPage = null;
     return {
     account,
-    stack: [], sheet: navigation?.sheet || null, sheetData: null,
+    stack: kept || [], sheet: navigation?.sheet || null, sheetData: null,
     repTab: 'mine', scope: 'mine', kind: ACCOUNTS[account].fieldPro ? 'hco' : 'hcp', q: '', spec: 'All codes', cgs: CODE_GROUPS.map(g => g.name), sort: WORKSPACE.lens === 'hcp' || WORKSPACE.drugAccount ? 'Volume' : 'Opportunity', iSort: 'Last met', ...I_FILTERS, briefing: null, briefErr: {}, peopleAdding: [], peopleAdded: [], listTab: 'all', listSort: 'recent', listConfirm: null, listBusy: null, pkQ: '', pkPage:0, pkMenu: null, fm: null, shr: null, changes: {}, chBusy: {}, chHidden: {}, actQ: '', myF:MY_F0, myPage:0, trF:TR_F0, trPage:0, trRows:null, trLoad:false, trErr:'', trBusy:null, myMenu:false, myDelBusy:false, myDelErr:'', ixFull:{}, ixTab:'transcript', ixView:'normal', ixSub:'document', ixTopics:[], ixHcpAll:false, ixBusy:null, ixRegen:false, ...IX0, meetEditId:null, dash: null, impJobs:[], impErr:'', impAccepting:false, impBusy:false, impDialog:null, impDialogErr:'', trk: {}, tlist: TLISTS[0] ? TLISTS[0].id || TLISTS[0].name : '',
     route: [], routeOpen: {}, runIdx: 0, runDone: [], runSkip: [], logged: [],
     ...initial,
@@ -5822,6 +5825,7 @@ class Component extends DCLogic {
   componentDidUpdate() {
     const s = this.state;
     this.keepLoadingNavigation();
+    this.applyCodePick();
     const key = s.tab + '|' + s.scope + '|' + s.kind + '|' + s.stack.map(x => x.s + (x.id || '')).join('/') + '|' + s.targetPage;
     if (this._k !== undefined && this._k !== key && this.scrollRef.current) this.scrollRef.current.scrollTop = 0;
     this._k = key;
@@ -5921,9 +5925,21 @@ class Component extends DCLogic {
     // One filter at a time (AccountWorkspace.tsx:533-537, 1371-1374): a specialty clears Abiomed's Cardiac chips, and so does All codes
     // picked on a hospital or doctor page, where the chips narrow
     const clears = !!WORKSPACE.cardiac && (keys.length > 0 || this.state.sheetData === 'codeSpecPage');
+    // every count follows the chips, as on the website: the workspace is read again on their codes (leakage and share stay on all codes),
+    // once the sheet closes (applyCodePick), so several chips can be picked
+    this._codePick = { keys, cardiac:clears ? [] : undefined, err:'That specialty didn’t load' };
     this.setState({ codeSpec:{ group:o.group, keys }, ...(clears ? { cardiacPick:{ keys:[] } } : {}), ...(key == null ? { sheet:null } : {}) });
-    // every count follows the chips, as on the website: the workspace is read again on their codes (leakage and share stay on all codes)
-    if (AUTH.pickSpecialty) AUTH.pickSpecialty(keys, clears ? [] : undefined).catch(e => { this.setState({ codeSpec:null, cardiacPick:null }); this.toast(e.message || 'That specialty didn’t load'); });
+  }
+
+  // A Specialty or Cardiac pick is read once its sheet closes (Done, ✕ or a tap outside), not on each chip: every read draws the app
+  // anew, which closed the sheet after one chip. The page it was picked on stays open through that read (the state's keptPage)
+  applyCodePick() {
+    const p = this._codePick, s = this.state;
+    if (!p || (s.sheet === 'xf' && ['codeSpec', 'codeSpecPage', 'cardiac'].includes(s.sheetData))) return;
+    this._codePick = null;
+    if (!AUTH.pickSpecialty) return;
+    this.constructor.keptPage = s.stack.length ? { owner:(this.props || {}).workspaceOwner || '', account:s.account, pick:ME.pick || '', stack:s.stack, at:Date.now() } : null;
+    AUTH.pickSpecialty(p.keys, p.cardiac).catch(e => { this.constructor.keptPage = null; this.setState({ codeSpec:null, cardiacPick:null }); this.toast(e.message || p.err); });
   }
 
   // Abiomed's Cardiac chips on (the Cardiac view): a pick just made, else the workspace's; only ids the list as read still has
@@ -5935,7 +5951,7 @@ class Component extends DCLogic {
   }
 
   // the website's toggleCardiacChip: a chip combines with others in its row, one from the other row starts anew, past the service's cap
-  // nothing changes; All cardiac turns them off. A chip, or All cardiac, clears the specialty. They narrow the hospital and doctor pages only
+  // nothing changes; All cardiac turns them off. A chip, or All cardiac, clears the specialty. A main filter: they narrow every list, page and count
   cardiacPickKey(key) {
     const o = WORKSPACE.cardiac;
     if (!o) return this.setState({ cardiacPick:null, sheet:null });
@@ -5948,8 +5964,8 @@ class Component extends DCLogic {
       else keys = [...was, key].sort();
     }
     const spec = WORKSPACE.specialty;
+    this._codePick = { keys:[], cardiac:keys, err:'That didn’t load' };
     this.setState({ cardiacPick:{ keys }, ...(spec ? { codeSpec:{ group:spec.group, keys:[] } } : {}), ...(key == null ? { sheet:null } : {}) });
-    if (AUTH.pickSpecialty) AUTH.pickSpecialty([], keys).catch(e => { this.setState({ cardiacPick:null, codeSpec:null }); this.toast(e.message || 'That didn’t load'); });
   }
 
   // starts the read the view asks for: the list, or (once the typing settles) the name search beyond it
@@ -9974,7 +9990,8 @@ class Component extends DCLogic {
     if (!report) return this.toast('Leakage reports aren’t connected yet');
     if (!name) return this.toast('That account is not loaded. Open it again.');
     if (this.state.reports.some(r => r.busy) || this._reportRequest?.scope === scope) return this.toast('A report is already being built');
-    if (spec === undefined && (WORKSPACE.specialty?.options || []).length && !WORKSPACE.drugAccount) {
+    // every report opens its builder first (user, 2026-12-23): it says what the report counts, and only Generate builds one
+    if (spec === undefined && !WORKSPACE.drugAccount) {
       this.setState({ repPick:this.codeSpecOn() }); return this.sheet('xf', 'report:' + hid);
     }
     if (spec !== undefined) this.setState({ sheet:null });
@@ -11432,15 +11449,19 @@ class Component extends DCLogic {
     // Explore's Specialty chips (the website's SpecialtySwitch, in its words): All codes, then each procedure type, several on at once.
     // The chip says what is on, so it never reads as the HCPs' own Specialty filter beside it
     // Specialty is a main filter: on both target lists beside State and City, and as one chip under every hospital and doctor page's bar
-    const SPEC = !ins ? WORKSPACE.specialty || null : null, SPC = SPEC && (exploreMode ? !!xv : mineGeo) ? SPEC : null, spcOn = SPEC ? this.codeSpecOn() : [];
-    // Abiomed's Cardiac chips: on the hospital and doctor pages only (the lists, territories and maps stay on the unit's codes)
+    const SPEC = !ins ? WORKSPACE.specialty || null : null, SPC = SPEC && (exploreMode || mineGeo) ? SPEC : null, spcOn = SPEC ? this.codeSpecOn() : [];
+    // Abiomed's Cardiac chips: a main filter on both target lists and under every hospital and doctor page's bar; they narrow every count
     const CARD = !ins ? WORKSPACE.cardiac || null : null, cardOn = CARD ? this.cardiacOnNow() : [];
     const cardNow = CARD && cardOn.length ? CARD.options.filter(o => cardOn.includes(o.key)).map(o => o.label).join(' + ') : '';
     const codeCount = n => n.toLocaleString('en-US') + ' code' + (n === 1 ? '' : 's');
     const spcNow = SPEC && spcOn.length ? SPEC.options.filter(o => spcOn.includes(o.key)).map(o => o.label).join(' + ') : 'All codes';
     // Explore's pickers: State (only with more than one), City, Type or Specialty, Status; a set filter is tinted
-    const xChips = [...(SPC ? [{ label:'Specialty', value:spcNow, text:spcOn.length ? 'Specialty: ' + spcNow : 'Specialty', aria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : ''), ...chip(spcOn.length > 0), go:() => this.sheet('xf', 'codeSpec') }] : []),
-      ...(xv?.selects || mineSelects).map(x => {
+    // the code chips come first and stay on even before Explore's list or the rep's book has loaded, and on an empty book (user, 2026-12-23:
+    // every specialty a company has is a Targets filter, set before anything is counted)
+    const CC = CARD && (exploreMode || mineGeo) ? CARD : null;
+    const xChips = [...(CC ? [{ label:'Cardiac', value:cardNow || 'All cardiac', text:cardOn.length ? 'Cardiac: ' + cardNow : 'Cardiac', aria:'Cardiac: ' + (cardNow || 'All cardiac') + (cardOn.length ? ', filter active' : ''), ...chip(cardOn.length > 0), go:() => this.sheet('xf', 'cardiac') }] : []),
+      ...(SPC ? [{ label:'Specialty', value:spcNow, text:spcOn.length ? 'Specialty: ' + spcNow : 'Specialty', aria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : ''), ...chip(spcOn.length > 0), go:() => this.sheet('xf', 'codeSpec') }] : []),
+      ...(bookEmpty && !exploreMode ? [] : xv?.selects || mineSelects).map(x => {
         const set = x.value != null, now = set ? (x.options.find(o => o.value === x.value) || {}).label || x.allLabel : x.allLabel;
         // the doctors' own specialty reads "HCP specialty" beside the Specialty chips (code types), so the two never share a name
         const xl = SPC && x.label === 'Specialty' ? 'HCP specialty' : x.label;
@@ -11449,16 +11470,16 @@ class Component extends DCLogic {
     const xClearOn = mineGeo ? mineFiltered : !!xv && xv.status === 'ready' && xv.clearable;
     const TRON = ins && this.trOn(), ACTPG = TRON ? s.trPage : s.myPage, ACTPK = TRON ? 'trPage' : 'myPage';
     const MY = ins ? ((scr === 'insights' || scr === 'activity' && A.sphere && s.actSeg !== 'dash') || /^(my|tr):/.test(String(s.sheetData)) ? this.myView() : { shown:[],base:[],types:[],selects:[],acts:[],status:'',sub:'' }) : null;
-    const xfRep = s.sheet === 'xf' && /^report:/.test(String(s.sheetData)) && !ins ? WORKSPACE.specialty || null : null, repOn = xfRep ? s.repPick || [] : [];
+    const xfRep = s.sheet === 'xf' && /^report:/.test(String(s.sheetData)) && !ins ? WORKSPACE.specialty || { options:[], total:0 } : null, repOn = xfRep ? s.repPick || [] : [];
     const xfSpec = s.sheet === 'xf' && (s.sheetData === 'codeSpec' || s.sheetData === 'codeSpecPage') ? SPEC : null, xfCard = s.sheet === 'xf' && s.sheetData === 'cardiac' ? CARD : null;
     // on a page, the filter that is on says the other replaces it (the switches' narrowedBy notes)
     const xfSpecBy = xfSpec && s.sheetData === 'codeSpecPage' && cardNow ? cardNow : '', xfCardBy = xfCard && spcOn.length ? spcNow : '';
     const xfSel = s.sheet !== 'xf' ? null : xfRep ? { key:'report', label:'Leakage report' } : xfCard ? { key:'cardiac', label:'Cardiac' } : xfSpec ? { key:'codeSpec', label:'Specialty' } : (MY && /^(my|tr):/.test(String(s.sheetData)) ? MY.selects : xv?.selects || mineSelects).find(x => x.key === s.sheetData) || null;
     // each row's title is the website's chip title ("Laparoscopy: 12 codes of your 40"); with no hover on a phone its code count shows too
-    const xfOpts = xfRep ? [{ key:null, label:'All codes', n:xfRep.total, tip:'All ' + codeCount(xfRep.total) },
+    const xfOpts = xfRep ? [{ key:null, label:'All codes', n:xfRep.total, tip:xfRep.total ? 'All ' + codeCount(xfRep.total) : cgWord(groupName) || 'All of your codes' },
       ...xfRep.options.map(o => ({ key:o.key, label:o.label, n:o.count, tip:o.name + ': ' + codeCount(o.count) + ' of your ' + xfRep.total }))].map(o => {
       const on = o.key == null ? !repOn.length : repOn.includes(o.key);
-      return { label:o.label, count:codeCount(o.n), tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.repPickKey(o.key) };
+      return { label:o.label, count:o.n ? codeCount(o.n) : '', tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.repPickKey(o.key) };
     }) : xfCard ? [{ key:null, label:'All cardiac', tip:'Every patient with a cardiac diagnosis' }, ...xfCard.options.map(o => ({ key:o.key, label:o.label, tip:o.name }))].map(o => {
       const on = o.key == null ? !cardOn.length && !xfCardBy : cardOn.includes(o.key);
       return { label:o.label, count:'', tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.cardiacPickKey(o.key) };
@@ -11832,11 +11853,11 @@ class Component extends DCLogic {
       // My targets and Explore say what they search: Search HCPs or Search accounts (Insights' list is HCPs only)
       qHint: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
       qLabel: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
-      isFieldPro: !ins, showTargetSort:!ins && !exploreMode, sortAria:'Sort targets, currently ' + sortNow,
-      targetFiltersOn: !ins && !bookEmpty && (!exploreMode || xChips.length > 0 || xClearOn),
+      isFieldPro: !ins, showTargetSort:!ins && !exploreMode && !bookEmpty, sortAria:'Sort targets, currently ' + sortNow,
+      targetFiltersOn: !ins && (!bookEmpty || !!(CC || SPC)) && (!exploreMode || xChips.length > 0 || xClearOn),
       showSpecChip:!exploreMode && specMany, showGroupsChip:!exploreMode && CODE_GROUPS.length > 1,
       xChips, xClearOn, xClear,
-      xfNote:xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : 'all ' + codeCount(xfRep.total)) + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
+      xfNote:xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : xfRep.total ? 'all ' + codeCount(xfRep.total) : cgWord(groupName) || 'all of your codes') + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
       specLineOn:!!SPEC || !!CARD, specLineHco:(!!SPEC && !WORKSPACE.drugAccount) || !!CARD, specChipOn:!!SPEC, specText:'Specialty: ' + spcNow,
       cardLineOn:!!CARD, cardText:cardNow ? 'Cardiac: ' + cardNow : 'All cardiac', cardAria:'Cardiac: ' + (cardNow || 'All cardiac') + (cardNow ? ', filter active' : '') + '. Change it',
       cardBd:chip(cardOn.length > 0).bd, cardBg:chip(cardOn.length > 0).bg, cardFg:chip(cardOn.length > 0).fg, openCard:() => this.sheet('xf', 'cardiac'), specAria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : '') + '. Change it',
