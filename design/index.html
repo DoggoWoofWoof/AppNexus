@@ -10323,6 +10323,27 @@ class Component extends DCLogic {
     this._emailSave = () => { service.keep(who, changed ? { purpose,custom,original,draft,fills } : null).catch(() => {}); };
     this._emailTimer = setTimeout(() => { this._emailSave?.(); this._emailSave = null; }, 400);
   }
+  // the website's HCP source and Target account selects, counted over who each one lists:
+  // book doctors (at the target accounts) and area doctors (across the territory)
+  hcpSourceSelects(mf, mfKey, src, acct) {
+    const n = { targets:0, territory:0 }, at = new Map();
+    for (const r of Object.values(HCPS)) {
+      if (r.area) n.territory++;
+      if (r.book) { n.targets++; at.set(r.hco, (at.get(r.hco) || 0) + 1); }
+    }
+    const terr = TERRS.find(t => (t.id || t.name) === this.pickedList());
+    const set = next => { const f = { ...mf, key:mfKey, ...next }; this.setState(st => ({ mineF:f, mineFs:{ ...st.mineFs, [mfKey]:f }, sheet:null })); };
+    const source = { key:'mine:src', label:'HCP source', allLabel:'My target HCPs', value:src || null, values:src ? [src] : [],
+      pick:v => set({ src:v === 'targets' || v === 'territory' ? v : '', acct:'' }),
+      options:[{ label:'At target accounts', value:'targets', count:n.targets },
+        ...(n.territory && terr && terr.id !== ':company' ? [{ label:'Across ' + terr.name, value:'territory', count:n.territory }] : [])] };
+    if (src !== 'targets') return [source];
+    const accounts = [...at].filter(([id]) => HCOS[id]?.mine).map(([id, c]) => ({ label:caseName(HCOS[id].name), value:id, count:c }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+    return [source, { key:'mine:acct', label:'Target account', allLabel:'All target accounts', value:acct || null, values:acct ? [acct] : [],
+      pick:v => set({ src:'targets', acct:v && HCOS[v] ? v : '' }), options:accounts }];
+  }
+
   writeEmail() {
     const e = this.state.email, service = SERVICE.email, ticket = this._emailTicket;
     if (!e || !service || !ticket || e.busy || e.restoring || this._writingEmail === ticket ||
@@ -11043,7 +11064,12 @@ class Component extends DCLogic {
     const hcoTown = h => String(h?.boro || '').trim();
     const hcoSt = h => String(h?.state || /(?:^|,\s*)([A-Za-z]{2})$/.exec(String(h?.city || '').trim())?.[1] || '').toUpperCase();
     const mineHcp = s.kind !== 'hco';
-    const pool = mineGeo ? Object.values(mineHcp ? HCPS : HCOS).filter(r => r.mine).map(r => {
+    // the website's HCP source: My target HCPs (its default), the doctors at your target accounts (all, or one picked
+    // under Target account) or every doctor across the open territory; kept with the list's other filters
+    const hSrc = mineGeo && mineHcp && ['targets','territory'].includes(mf.src) ? mf.src : '';
+    const hAcct = hSrc === 'targets' && mf.acct && HCOS[mf.acct]?.mine ? mf.acct : '';
+    const hcpInSrc = r => hSrc === 'targets' ? !!r.book && (!hAcct || r.hco === hAcct) : hSrc === 'territory' ? !!r.area : !!r.mine;
+    const pool = mineGeo ? Object.values(mineHcp ? HCPS : HCOS).filter(r => mineHcp ? hcpInSrc(r) : r.mine).map(r => {
       const h = mineHcp ? HCOS[r.hco] : r;
       const made = [mineHcp, r.id, r.practiceCity, r.siteCity, r.practiceState, r.siteState, mineHcp ? r.spec : r.type, h?.boro, h?.state, h?.city].join('\u0001');
       const kept = MINE_ROWS.get(r);
@@ -11074,10 +11100,10 @@ class Component extends DCLogic {
         options:[...labels].map(([value, l]) => ({ label:l, value, count:counts.get(value) || 0 })).sort((a,b) => a.label.localeCompare(b.label)) };
     };
     const mineCity = mineOpts('city','City','All cities',mineLive.state ? pool.filter(x => x.state === mineLive.state) : pool);
-    const mineSelects = mineGeo && pool.length ? [
+    const mineSelects = mineGeo ? [...(mineHcp ? this.hcpSourceSelects(mf, mfKey, hSrc, hAcct) : []), ...(pool.length ? [
       ...(mineHcp ? [] : [mineOpts('state','State','All states',pool)]),
       ...(mineCity.options.length > 1 || mineCity.value ? [mineCity] : []),
-      mineOpts('type',mineHcp ? 'Specialty' : 'Type',mineHcp ? 'All specialties' : 'All types',pool)] : [];
+      mineOpts('type',mineHcp ? 'Specialty' : 'Type',mineHcp ? 'All specialties' : 'All types',pool)] : [])] : [];
     const exploreQuery = exploreMode ? this.exploreRequest() : null;
     const xv = exploreQuery ? SERVICE.exploreView(exploreQuery.request) : null;
     // Explore's selection (the website's tick boxes and selection bar): who is ticked and still addable, across pages, at most the website's 100
@@ -11265,7 +11291,7 @@ class Component extends DCLogic {
           toggle: () => this.sheet('choose', h.id), rmOn:!!SERVICE.removedPut && !!h.mine && !!showOf(this.acct()).removeRow, rmGo: () => this.openRemoveTarget(h.id, 'account'), hcoCard, metrics:[] };
       };
     } else {
-      items = hcpRows().filter(p => s.scope === 'explore' || p.mine).filter(mineOk).filter(p => fieldMatches(p,true)).filter(specOk);
+      items = hcpRows().filter(p => s.scope === 'explore' || (mineGeo ? hcpInSrc(p) : p.mine)).filter(mineOk).filter(p => fieldMatches(p,true)).filter(specOk);
       // as the website orders doctors: the count, then the name; the change puts new first (no count a year
       // earlier), then the biggest rise down to the biggest fall, then none
       const byCount = (a, b) => desc(a.claimsN, b.claimsN) || a.name.localeCompare(b.name);
@@ -11338,7 +11364,7 @@ class Component extends DCLogic {
     const openingTargets = !workspaceFailed && (!!this.props?.loading || !!tlist.loading || savedState === 'loading' || xv?.status === 'loading');
     // a book with no one in it (J&J MedTech's staff book): the empty card's one action, no count, sort, filters or metrics over nothing
     const bookSettled = !ins && !workspaceFailed && !this.props?.loading && !['loading','failed'].includes(WORKSPACE.hcpTargetsState) && !['loading','failed'].includes(WORKSPACE.hcoTargetsState);
-    const bookEmpty = mineGeo && bookSettled && bookN === 0, bookNone = bookSettled && syncAccounts + bookDoctorCount === 0;
+    const bookEmpty = mineGeo && bookSettled && bookN === 0 && !hSrc, bookNone = bookSettled && syncAccounts + bookDoctorCount === 0;
     const addInsightHcpOn = ins && !!tlist.id && !tlist.smart && !tlist.archived;
     // These are the saved book's metrics in either mode; an Explore read must not hide them.
     // a failed read that kept the last confirmed lists keeps their tiles too (the website's kept targets)
@@ -11405,7 +11431,7 @@ class Component extends DCLogic {
     // Explore's words, as the website's: where the list is, its count word and the search beyond it
     const xHcp = s.kind === 'hcp', xTop = xv ? xv.listSize.toLocaleString('en-US') : '';
     const xIn = xv ? (xHcp ? 'practicing in ' : 'in ') + xv.where : '';
-    const mineFiltered = !!(mineLive.state || mineLive.city || mineLive.type);
+    const mineFiltered = !!(mineLive.state || mineLive.city || mineLive.type || hSrc);
     const xClear = () => this.setState(st => mineGeo ? { mineF:null, mineFs:{ ...st.mineFs,[mfKey]:null }, q:'' } : { exploreF:null, q:'' });
     const xRetry = what => () => exploreQuery && this.exploreRead(exploreQuery.request, what);
     const xEmpty = !xv || xv.status === 'loading' ? null
@@ -11470,7 +11496,7 @@ class Component extends DCLogic {
     const CC = CARD && (exploreMode || mineGeo) ? CARD : null;
     const xChips = [...(CC ? [{ label:'Cardiac', value:cardNow || 'All cardiac', text:cardOn.length ? 'Cardiac: ' + cardNow : 'Cardiac', aria:'Cardiac: ' + (cardNow || 'All cardiac') + (cardOn.length ? ', filter active' : ''), ...chip(cardOn.length > 0), go:() => this.sheet('xf', 'cardiac') }] : []),
       ...(SPC ? [{ label:'Specialty', value:spcNow, text:spcOn.length ? 'Specialty: ' + spcNow : 'Specialty', aria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : ''), ...chip(spcOn.length > 0), go:() => this.sheet('xf', 'codeSpec') }] : []),
-      ...(bookEmpty && !exploreMode ? [] : xv?.selects || mineSelects).map(x => {
+      ...(bookEmpty && !exploreMode ? mineSelects.filter(x => x.key === 'mine:src') : xv?.selects || mineSelects).map(x => {
         const set = x.value != null, now = set ? (x.options.find(o => o.value === x.value) || {}).label || x.allLabel : x.allLabel;
         // the doctors' own specialty reads "HCP specialty" beside the Specialty chips (code types), so the two never share a name
         const xl = SPC && x.label === 'Specialty' ? 'HCP specialty' : x.label;
