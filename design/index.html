@@ -409,7 +409,7 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ specLineHco }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcoActions }}" as="a" hint-placeholder-count="5">
-                <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
+                <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="opacity:{{ a.op }};flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
                   <span style="width:50px;height:50px;border-radius:16px;background:{{ a.bg }};display:grid;place-items:center;">
                     <sc-if value="{{ a.glyphOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:17px;font-weight:700;color:{{ a.fg }};">{{ a.icon }}</span></sc-if>
                     <sc-if value="{{ a.drawnOn }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ a.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.iconD }}"></path></svg></sc-if>
@@ -770,7 +770,7 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ specLineOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcpActions }}" as="a" hint-placeholder-count="5">
-                <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
+                <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="opacity:{{ a.op }};flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
                   <span style="width:50px;height:50px;border-radius:16px;background:{{ a.bg }};display:grid;place-items:center;">
                     <sc-if value="{{ a.glyphOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:17px;font-weight:700;color:{{ a.fg }};">{{ a.icon }}</span></sc-if>
                     <sc-if value="{{ a.drawnOn }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ a.fg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.iconD }}"></path></svg></sc-if>
@@ -11580,16 +11580,20 @@ class Component extends DCLogic {
       SH.email && pContactRow('Email', P.profileEmails?.length ? P.profileEmails : has(P.email) ? [P.email] : [], a => emOn && !emBlocked ? this.openEmail(pId, { purpose:emCard.purpose, custom:emCard.custom }) : SERVICE.email ? SERVICE.email.open('mailto:' + encodeURIComponent(a).replace('%40', '@')).then(null, () => this.toast('That didn’t open · try again')) : this.toast('Opening email isn’t connected yet'), 'Email'),
       SH.phone && pContactRow('Phone', P.profilePhones?.length ? P.profilePhones : has(P.phone) ? [P.phone] : [], n => this.call(n), 'Call'),
     ].filter(Boolean);
-    const act = (icon, label, go, on, tip) => ({ icon, label, go, tip: tip || label, bg: on ? '#2447C4' : '#E7ECFA', fg: on ? '#fff' : '#22409F', glyphOn:!glyphD(icon), drawnOn:!!glyphD(icon), iconD:glyphD(icon) });
+    const act = (icon, label, go, on, tip) => ({ icon, label, go, tip: tip || label, bg: on ? '#2447C4' : '#E7ECFA', fg: on ? '#fff' : '#22409F', glyphOn:!glyphD(icon), drawnOn:!!glyphD(icon), iconD:glyphD(icon), op:1 });
+    // every profile shows the same row in the same order (user, 2026-12-23): a button that does not apply here is dimmed, never dropped
+    const dimAct = (a, why) => ({ ...a, op:.4, tip:why, go:() => this.toast(why) });
     // Remove, the same warm tile with a drawn X on every profile (an Insights or Field Pro person, a Field Pro account), always the last in
     // its row: it takes them off the rep's own list only (the confirm says so, and Removed on Home puts a Field Pro one back)
-    const rmAct = (go, tip) => ({ icon:'', label:'Remove', go, tip, bg:'#FDEDE4', fg:'#A94D1B', glyphOn:false, drawnOn:true, iconD:RM_ICON });
+    const rmAct = (go, tip) => ({ icon:'', label:'Remove', go, tip, bg:'#FDEDE4', fg:'#A94D1B', glyphOn:false, drawnOn:true, iconD:RM_ICON, op:1 });
     // Insights' takes the person off the open list (the confirm the card's remove button opens); Field Pro's is its website's Remove target
     const pRemove = ins ? !!pTarget && !!SERVICE.targetRemove && !!SH.removeRow : !!P.mine && !!SERVICE.removedPut && !!SH.removeRow;
     // Call and Email are one Contact tile when a person has both (a small sheet offers each); with only one of them the tile stays that one
     const pCall = SH.phone && has(P.phone), pMail = SH.draftEmail && !pTarget;
-    const contactTiles = pCall && pMail ? [act('☎', 'Contact', () => this.sheet('contact', pId), false, 'Call or email ' + caseName(P.name))]
-      : pCall ? [act('☎', 'Call', () => this.call(P.phone))] : pMail ? [act('✉', 'Email', () => this.openEmail(pId))] : [];
+    // one Contact on every doctor page: calling and the email draft are in its sheet
+    // the slot is the account's (a phone or the email draft), so it never comes and goes from one doctor to the next
+    const contactTiles = !(SH.phone || SH.draftEmail) ? [] : [pCall || pMail ? act('☎', 'Contact', () => this.sheet('contact', pId), false, 'Call or email ' + caseName(P.name))
+      : dimAct(act('☎', 'Contact'), 'No phone or email for ' + caseName(P.name))];
     const ctOn = s.sheet === 'contact', CT = (ctOn && HCPS[s.sheetData]) || NO_HCP;
     // The website's Email card under the brief: pick what the email is for here; Write email opens the draft and writes it (the sheet keeps its own state)
     const emService = SERVICE.email, emOn = !!emService && pMail && scr === 'hcp';
@@ -12034,11 +12038,11 @@ class Component extends DCLogic {
       hAddTip:s.hcoAddFailed === H.id ? 'Couldn’t add · Try again' : hChecking ? 'Checking target…' : WORKSPACE.hcoTargetsState === 'failed' ? 'Your target accounts could not be loaded' : 'Add to target accounts',
       hcoActions: [
         // the website's report button: Generate leakage report, then Generating…, then the report once it is written
-        ...(hCanReport ? [hRep ? act('▤', hRep.busy ? 'Generating…' : 'Report', () => this.sheet('report', hRep.busy ? 'job' : String(hRep.id)), false, hRep.busy ? 'Open the report being generated' : 'Open the leakage report') : act('▤', 'Report', () => this.leakReport(H.id), false, (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report')] : []),
+        hCanReport ? hRep ? act('▤', hRep.busy ? 'Generating…' : 'Report', () => this.sheet('report', hRep.busy ? 'job' : String(hRep.id)), false, hRep.busy ? 'Open the report being generated' : 'Open the leakage report') : act('▤', 'Report', () => this.leakReport(H.id), false, (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report') : dimAct(act('▤', 'Report'), 'Leakage reports aren’t available for this account'),
         act('✎', 'Log visit', () => this.openInsight([], 'notes', H.id), false, 'Log a visit'),
         act(hIn ? '✓' : '+', hIn ? 'In route' : 'To route', () => this.sheet('choose', H.id), hIn, hIn ? 'In today’s route' : 'Add to today’s route'),
-        act('✳', 'Ask', () => this.ask('Brief me on ' + H.name)),
-        ...(H.mine && !!SERVICE.removedPut && !!SH.removeRow ? [rmAct(() => this.openRemoveTarget(H.id, 'account'), 'Remove from your list')] : [])
+        act('✳', 'Ask', () => this.ask('Brief me on ' + H.name, false, s.stack[s.stack.length - 1]?.id)),
+        H.mine && !!SERVICE.removedPut && !!SH.removeRow ? rmAct(() => this.openRemoveTarget(H.id, 'account'), 'Remove from your list') : dimAct(rmAct(), 'Not one of your target accounts · Add to targets first')
       ],
       hcoStats,hcoSections:hcoSectionsShown,
       // the hospital's AI brief (Hco.visitBrief) and its cards: the code mix, market share, industry payments and referrals in and out
@@ -12079,10 +12083,10 @@ class Component extends DCLogic {
       hcpActions: [
         ...contactTiles,
         ...(pTarget ? [act('✎', W.one, () => this.openLog(pId), false, 'Add an insight for this HCP')] : !ins ? [act('✎', 'Log visit', () => this.openLog(pId, true), false, 'Log a visit')] : []),
-        ...(pTarget ? [act('↓', s.exporting ? 'Exporting…' : 'Export', () => this.exportTarget(tlist.id, pId), false, 'Export this profile as Excel (.xlsx)')] : []),
+        ...(ins ? [pTarget ? act('↓', s.exporting ? 'Exporting…' : 'Export', () => this.exportTarget(tlist.id, pId), false, 'Export this profile as Excel (.xlsx)') : dimAct(act('↓', 'Export'), 'Only an HCP on this list can be exported')] : []),
         ...(SH.route ? [act(pIn ? '✓' : '+', pIn ? 'In route' : 'To route', () => this.toggleRoute(pId), pIn, pIn ? 'In today’s route' : 'Add to today’s route')] : []),
-        ...(!ins ? [act('✳', 'Ask', () => this.ask('Brief me on ' + P.name))] : []),
-        ...(pRemove ? [rmAct(() => this.openRemoveTarget(pId, ins ? 'list' : undefined), ins ? 'Remove this HCP from the list' : 'Remove target')] : [])
+        ...(!ins ? [act('✳', 'Ask', () => this.ask('Brief me on ' + P.name, false, s.stack[s.stack.length - 1]?.id))] : []),
+        pRemove ? rmAct(() => this.openRemoveTarget(pId, ins ? 'list' : undefined), ins ? 'Remove this HCP from the list' : 'Remove target') : dimAct(rmAct(), ins ? 'Not on this list' : 'Not one of your targets · Add to targets first')
       ],
       pSegs: pSegKeys.map(k => { const n = !pTarget ? 0 : k === 'insight' ? (A.conv ? (pTarget.insights || []).length : 0) : k === 'meeting' ? pHistory.filter(v => String(v.id).includes(':meeting:')).length
           : k === 'note' ? (pTarget.notes || []).length : 0;
@@ -12362,8 +12366,8 @@ class Component extends DCLogic {
         this.dropRec(); this.setState({ sheet:null, insRec:false, insPaused:false, insKey:null });
       },
       shInsight: s.sheet === 'insight', shFilter: s.sheet === 'filter', shTerritory: s.sheet === 'territory', shChoose: s.sheet === 'choose', shContact: ctOn, ctWho: caseName(CT.name),
-        ctOpts: [{ icon:'☎', iconD:ICON_D.phone, label:'Call', sub:CT.phone, tip:CT.phone ? 'Call ' + CT.phone : 'Call', go: () => { this.setState({ sheet:null }); this.call(CT.phone); } },
-          { icon:'✉', iconD:ICON_D.mail, label:'Email', sub:'Write a draft email', tip:'Write an email to ' + caseName(CT.name), go: () => { this.setState({ sheet:null }); this.openEmail(CT.id); } }],
+        ctOpts: [...(SH.phone && has(CT.phone) ? [{ icon:'☎', iconD:ICON_D.phone, label:'Call', sub:CT.phone, tip:'Call ' + CT.phone, go: () => { this.setState({ sheet:null }); this.call(CT.phone); } }] : []),
+          ...(SH.draftEmail && !(ins && tlist.profiles?.[CT.id]) ? [{ icon:'✉', iconD:ICON_D.mail, label:'Email', sub:'Write a draft email', tip:'Write an email to ' + caseName(CT.name), go: () => { this.setState({ sheet:null }); this.openEmail(CT.id); } }] : [])],
         shEmail: s.sheet === 'email', shMeet: s.sheet === 'meet', shStatus: s.sheet === 'status', shPurpose: s.sheet === 'purpose', shRmTarget: s.sheet === 'rmTarget', ...this.rmView(), shRemoved: s.sheet === 'removed', ...this.removedView(), shOutbox: s.sheet === 'outbox', ...this.obxView(), shSphKol: s.sheet === 'sphkol', ...(!activeOnly || scr === 'sphere' || s.sheet === 'sphkol' ? this.sphView(scr) : {}), shXf: s.sheet === 'xf', xfOpts, xfGenOn: /^report:/.test(String(s.sheetData)) && s.sheet === 'xf', xfDone: () => this.leakReport(String(s.sheetData).slice(7), s.repPick || [], s.repCard || []), ...this.statusView(), ...this.trackerFormView(), ...this.bookView(), ...this.runLeakageView(), shTracker: s.sheet === 'tracker', shNote: s.sheet === 'note', ...this.fullView(), shPeople: s.sheet === 'people', shSummary: s.sheet === 'summary', shMe: s.sheet === 'me', ...RS.view, shAccount: !!ME.staff && (s.sheet === 'account' || s.sheet === 'views'), shVisit: s.sheet === 'visit', vd: visitDetail,
       ...(!activeOnly || s.sheet === 'people' ? this.peopleView(ins,tlist) : {}),
       ...this.changesView(ins, tlist),
