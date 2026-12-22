@@ -7399,7 +7399,7 @@ class Component extends DCLogic {
     const stat = (k, v) => has(v) ? [{ k, v:String(v) }] : [];
     const contact = [
       ...(f.phones || []).map(v => ({ k:'Phone', v, go: () => this.call(v) })),
-      ...(f.emails || []).map(v => ({ k:'Email', v, go: () => this.openLink('mailto:' + v) })),
+      ...(f.emails || []).map(v => ({ k:'Email', v, go: () => this.draftOrMail(s.sheetData) || this.openLink('mailto:' + v) })),
       ...(has(f.linkedin) ? [{ k:'LinkedIn', v:'Open profile', go: () => this.openLink(f.linkedin) }] : []),
       ...(has(f.twitter) ? [{ k:'X', v:'Open profile', go: () => this.openLink(f.twitter) }] : []),
     ];
@@ -10173,8 +10173,17 @@ class Component extends DCLogic {
     return this.deviceAction(() => SERVICE.open(url),null,'That didn’t open · try again');
   }
   // A card's phone/email line opens only its own protocol and retains the account that made the request.
-  openHref(href, text) {
+  // an address tapped for a doctor brings up the Draft email sheet where the account writes emails (its purpose, else the first); false where it can't
+  draftOrMail(who) {
+    const svc = SERVICE.email, c = this.state.emailCard && this.state.emailCard.who === who ? this.state.emailCard : null;
+    const purpose = c?.purpose || svc?.purposes?.[0]?.id || '';
+    if (!who || !HCPS[who] || !svc || !Array.isArray(svc.purposes) || !svc.purposes.length || (purpose === 'custom' && !String(c?.custom || '').trim())) return false;
+    this.openEmail(who, { purpose, custom:c?.custom || '' });
+    return true;
+  }
+  openHref(href, text, who) {
     if (!href) return this.toast('The link isn’t ready yet');
+    if (/^mailto:/i.test(href) && this.draftOrMail(who)) return;
     if (/^tel:/i.test(href)) return this.call(href.slice(4));
     if (!SERVICE.email || typeof SERVICE.email.open !== 'function') return this.toast('Opening email isn’t connected yet');
     return this.deviceAction(() => SERVICE.email.open(href),null,'That didn’t open · try again');
@@ -10207,7 +10216,7 @@ class Component extends DCLogic {
       const bar = row.bar == null ? null : Math.max(3, Math.min(100, Math.round(row.bar)));
       // a value with a link for each of its lines (Primary information's addresses and numbers, `hrefs`): each line its own tap, one with no link plain
       const hrefs = row.hrefs || [];
-      const links = hrefs.length ? String(row.value).split('\n').map((t, i) => ({ t, linkOn:!!hrefs[i], plainOn:!hrefs[i], go:() => this.openHref(hrefs[i], t) })) : [];
+      const links = hrefs.length ? String(row.value).split('\n').map((t, i) => ({ t, linkOn:!!hrefs[i], plainOn:!hrefs[i], go:() => this.openHref(hrefs[i], t, who) })) : [];
       return { ...row, detail:row.detail || '', linked:!!(org || person), plain:!(org || person), stacked:!!row.stack, flat:!row.stack,
         links, linksOn:links.length > 0, valueOn:!links.length,
         barOn:bar !== null, barW:(bar ?? 0) + '%', barBg:row.barColor || '#2447C4',
