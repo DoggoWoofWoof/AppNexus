@@ -405,6 +405,8 @@ input,textarea,button{font-family:inherit}
               </div>
             </div>
             <sc-if value="{{ hStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ hStale }}</div></sc-if>
+            <!-- the Specialty chips on, under the bar as on the website's pages: they narrow every count on this page -->
+            <sc-if value="{{ specLineHco }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcoActions }}" as="a" hint-placeholder-count="5">
                 <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
@@ -450,6 +452,30 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ hBriefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hBriefMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hBriefMoreLabel }}</button></sc-if>
                   </div>
+            </div></sc-if>
+            <!-- the hospital's providers come right after its brief, ahead of the figures -->
+            <sc-if value="{{ hShowPeople }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 2px;"><span style="font-size:17px;font-weight:700;">{{ hPeopleTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hPeopleMeta }}</span></div>
+              <div style="margin-top:9px;background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                <sc-if value="{{ hPeopleEmpty }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:14px;font-size:13px;color:#5B6478;">{{ hPeopleEmpty }}</div></sc-if>
+                <sc-for list="{{ hHcps }}" as="r" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;gap:11px;padding:8px 12px 8px 14px;border-bottom:1px solid #F0F3F8;">
+                    <button onClick="{{ r.open }}" style="flex:1;min-width:0;display:flex;gap:11px;align-items:center;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:#0B1220;">
+                      <span data-kit="avatar" data-photo="{{ r.photo }}" data-npi="{{ r.npi }}" data-initials="{{ r.ini }}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:11.5px;font-weight:700;">{{ r.ini }}</span>
+                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:650;">{{ r.name }}</span><span style="display:block;font-size:12px;color:#5B6478;margin-top:1px;">{{ r.meta }}</span></span>
+                    </button>
+                    <button onClick="{{ r.toggle }}" aria-label="{{ r.addAria }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ hPeopleMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hPeopleMoreGo }}" style="width:100%;padding:11px 14px;border:0;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hPeopleMoreLabel }}</button></sc-if>
+              </div>
+              <sc-for list="{{ hPeoplePager }}" as="pgr" hint-placeholder-count="1">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+                  <button onClick="{{ pgr.prev }}" aria-label="Previous page" disabled="{{ pgr.prevOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.prevOp }};">Previous</button>
+                  <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
+                  <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
+                </div>
+              </sc-for>
             </div></sc-if>
             <sc-if value="{{ hQtrOn }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
               <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px;">
@@ -681,29 +707,6 @@ input,textarea,button{font-family:inherit}
                 </sc-for>
               </div>
             </div></sc-if>
-            <sc-if value="{{ hShowPeople }}" hint-placeholder-val="{{ true }}"><div style="padding:20px 18px 0;">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 2px;"><span style="font-size:17px;font-weight:700;">{{ hPeopleTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hPeopleMeta }}</span></div>
-              <div style="margin-top:9px;background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
-                <sc-if value="{{ hPeopleEmpty }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:14px;font-size:13px;color:#5B6478;">{{ hPeopleEmpty }}</div></sc-if>
-                <sc-for list="{{ hHcps }}" as="r" hint-placeholder-count="2">
-                  <div style="display:flex;align-items:center;gap:11px;padding:8px 12px 8px 14px;border-bottom:1px solid #F0F3F8;">
-                    <button onClick="{{ r.open }}" style="flex:1;min-width:0;display:flex;gap:11px;align-items:center;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:#0B1220;">
-                      <span data-kit="avatar" data-photo="{{ r.photo }}" data-npi="{{ r.npi }}" data-initials="{{ r.ini }}" style="width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#E7ECFA;color:#22409F;display:grid;place-items:center;font-size:11.5px;font-weight:700;">{{ r.ini }}</span>
-                      <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:650;">{{ r.name }}</span><span style="display:block;font-size:12px;color:#5B6478;margin-top:1px;">{{ r.meta }}</span></span>
-                    </button>
-                    <button onClick="{{ r.toggle }}" aria-label="{{ r.addAria }}" style="width:38px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid {{ r.addBd }};background:{{ r.addBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{ r.addFg }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.addD }}"></path></svg></button>
-                  </div>
-                </sc-for>
-                <sc-if value="{{ hPeopleMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hPeopleMoreGo }}" style="width:100%;padding:11px 14px;border:0;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hPeopleMoreLabel }}</button></sc-if>
-              </div>
-              <sc-for list="{{ hPeoplePager }}" as="pgr" hint-placeholder-count="1">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
-                  <button onClick="{{ pgr.prev }}" aria-label="Previous page" disabled="{{ pgr.prevOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.prevOp }};">Previous</button>
-                  <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
-                  <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
-                </div>
-              </sc-for>
-            </div></sc-if>
             <div style="height:170px;"></div>
           </div>
         </sc-if>
@@ -763,6 +766,8 @@ input,textarea,button{font-family:inherit}
             </div>
             <sc-if value="{{ pVisitSaved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:13px;font-weight:600;color:#1F7A4D;display:flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Visit saved on the profile</div></sc-if>
             <sc-if value="{{ pStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ pStale }}</div></sc-if>
+            <!-- the Specialty chips on, under the bar as on the website's pages: they narrow every count on this page -->
+            <sc-if value="{{ specLineOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcpActions }}" as="a" hint-placeholder-count="5">
                 <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
@@ -826,6 +831,35 @@ input,textarea,button{font-family:inherit}
                       </div>
                     </sc-for>
                     <sc-if value="{{ pBriefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pBriefMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pBriefMoreLabel }}</button></sc-if>
+                  </div>
+                </sc-if>
+                <!-- the doctor's visits on each weekday, as the run sheet's Visit volume by day -->
+                <sc-if value="{{ pDaysOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Visit volume by day</span></div>
+                    <div style="display:flex;align-items:flex-end;gap:6px;height:110px;">
+                      <sc-for list="{{ pDays }}" as="pd" hint-placeholder-count="5">
+                        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:110px;">
+                          <span style="width:100%;text-align:center;font-size:10.5px;color:#5B6478;">{{ pd.n }}</span>
+                          <div style="width:100%;height:{{ pd.h }};border-radius:6px 6px 2px 2px;background:{{ pd.bg }};"></div>
+                          <span style="width:100%;text-align:center;font-size:11px;font-weight:600;color:#5B6478;">{{ pd.day }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ pDaysPeak }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ pDaysPeak }}</span></sc-if>
+                  </div>
+                </sc-if>
+                <!-- the doctor's top diagnoses by patients, as the run sheet's Clinical tab -->
+                <sc-if value="{{ pDxOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Diagnoses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">PATIENTS</span></div>
+                    <sc-if value="{{ pDxNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#7A839A;">{{ pDxNote }}</span></sc-if>
+                    <sc-for list="{{ pDx }}" as="dx" hint-placeholder-count="5">
+                      <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #EEF1F7;">
+                        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13px;color:#0B1220;">{{ dx.label }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7A839A;">{{ dx.code }}</span></div>
+                        <span style="width:64px;text-align:right;font-size:13px;font-weight:700;color:#0B1220;">{{ dx.n }}</span>
+                      </div>
+                    </sc-for>
                   </div>
                 </sc-if>
                 <sc-if value="{{ pEmailOn }}" hint-placeholder-val="{{ false }}">
@@ -3734,6 +3768,7 @@ input,textarea,button{font-family:inherit}
 
             <sc-if value="{{ shXf }}" hint-placeholder-val="{{ false }}">
               <div style="padding:14px 18px 0;display:flex;flex-direction:column;gap:8px;">
+                <sc-if value="{{ xfNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.4;color:#5B6478;">{{ xfNote }}</div></sc-if>
                 <sc-for list="{{ xfOpts }}" as="o" hint-placeholder-count="4">
                   <button onClick="{{ o.go }}" title="{{ o.tip }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid {{ o.bd }};border-radius:14px;background:{{ o.bg }};cursor:pointer;text-align:left;opacity:{{ o.op }};">
                     <span style="flex:1;min-width:0;font-size:14.5px;font-weight:650;color:#0B1220;">{{ o.label }}</span>
@@ -3741,6 +3776,7 @@ input,textarea,button{font-family:inherit}
                     <span style="width:14px;flex:0 0 14px;display:flex;align-items:center;"><sc-if value="{{ o.check }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
                   </button>
                 </sc-for>
+                <sc-if value="{{ xfGenOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ xfDone }}" style="margin-top:4px;padding:13px 14px;border:0;border-radius:14px;background:#2447C4;color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;">Generate</button></sc-if>
               </div>
             </sc-if>
 
@@ -5863,19 +5899,57 @@ class Component extends DCLogic {
 
   // Explore's Specialty chips on (the website's SpecialtySwitch): the keys its group still offers; none is All codes. A pick made on
   // another group, or kept from before the chips were read, stays off (AccountWorkspace.tsx:506-512)
+  // The chips are the workspace's (WORKSPACE.specOn, every list, page, map and report reads their codes); a pick just made shows at once
   codeSpecOn() {
     const c = this.state.codeSpec, o = WORKSPACE.specialty;
-    return c && o && c.group === o.group ? o.options.filter(x => c.keys.includes(x.key)).map(x => x.key) : [];
+    if (!o) return [];
+    const keys = c && c.group === o.group ? c.keys : WORKSPACE.specOn || [];
+    return o.options.filter(x => keys.includes(x.key)).map(x => x.key);
   }
 
   // a chip turns on or off and the sheet stays open for another; All codes turns them all off. Chips covering every code are All codes
   codeSpecPick(key) {
     const o = WORKSPACE.specialty;
-    if (!o || key == null) return this.setState({ codeSpec:null, sheet:null });
-    const on = new Set(this.codeSpecOn());
-    if (on.has(key)) on.delete(key); else on.add(key);
-    const picked = o.options.filter(x => on.has(x.key)), codes = new Set(picked.flatMap(x => x.codes));
-    this.setState({ codeSpec:picked.length && codes.size < o.total ? { group:o.group, keys:picked.map(x => x.key) } : null });
+    if (!o) return this.setState({ codeSpec:null, sheet:null });
+    let keys = [];
+    if (key != null) {
+      const on = new Set(this.codeSpecOn());
+      if (on.has(key)) on.delete(key); else on.add(key);
+      const picked = o.options.filter(x => on.has(x.key)), codes = new Set(picked.flatMap(x => x.codes));
+      keys = picked.length && codes.size < o.total ? picked.map(x => x.key) : [];
+    }
+    // One filter at a time (AccountWorkspace.tsx:533-537, 1371-1374): a specialty clears Abiomed's Cardiac chips, and so does All codes
+    // picked on a hospital or doctor page, where the chips narrow
+    const clears = !!WORKSPACE.cardiac && (keys.length > 0 || this.state.sheetData === 'codeSpecPage');
+    this.setState({ codeSpec:{ group:o.group, keys }, ...(clears ? { cardiacPick:{ keys:[] } } : {}), ...(key == null ? { sheet:null } : {}) });
+    // every count follows the chips, as on the website: the workspace is read again on their codes (leakage and share stay on all codes)
+    if (AUTH.pickSpecialty) AUTH.pickSpecialty(keys, clears ? [] : undefined).catch(e => { this.setState({ codeSpec:null, cardiacPick:null }); this.toast(e.message || 'That specialty didn’t load'); });
+  }
+
+  // Abiomed's Cardiac chips on (the Cardiac view): a pick just made, else the workspace's; only ids the list as read still has
+  cardiacOnNow() {
+    const o = WORKSPACE.cardiac;
+    if (!o) return [];
+    const keys = this.state.cardiacPick ? this.state.cardiacPick.keys : WORKSPACE.cardiacOn || [];
+    return o.options.filter(x => keys.includes(x.key)).map(x => x.key);
+  }
+
+  // the website's toggleCardiacChip: a chip combines with others in its row, one from the other row starts anew, past the service's cap
+  // nothing changes; All cardiac turns them off. A chip, or All cardiac, clears the specialty. They narrow the hospital and doctor pages only
+  cardiacPickKey(key) {
+    const o = WORKSPACE.cardiac;
+    if (!o) return this.setState({ cardiacPick:null, sheet:null });
+    const was = this.cardiacOnNow(), rowOf = k => (o.options.find(x => x.key === k) || {}).row;
+    let keys = [];
+    if (key != null) {
+      if (was.includes(key)) keys = was.filter(k => k !== key);
+      else if (!was.length || rowOf(was[0]) !== rowOf(key)) keys = [key];
+      else if (was.length >= o.cardiac.max) return;
+      else keys = [...was, key].sort();
+    }
+    const spec = WORKSPACE.specialty;
+    this.setState({ cardiacPick:{ keys }, ...(spec ? { codeSpec:{ group:spec.group, keys:[] } } : {}), ...(key == null ? { sheet:null } : {}) });
+    if (AUTH.pickSpecialty) AUTH.pickSpecialty([], keys).catch(e => { this.setState({ cardiacPick:null, codeSpec:null }); this.toast(e.message || 'That didn’t load'); });
   }
 
   // starts the read the view asks for: the list, or (once the typing settles) the name search beyond it
@@ -9894,15 +9968,20 @@ class Component extends DCLogic {
     } };
   }
   // Field Pro's leakage report: a PDF built on the server for the page's code group, one at a time, in 3–5 minutes
-  leakReport(hid) {
+  // With the unit's Specialty chips, Report is a builder first: pick the specialties, see what they cover, then Generate on exactly those codes
+  leakReport(hid, spec) {
     const report = SERVICE.report, name = HCOS[hid]?.name, scope = this.workScope();
     if (!report) return this.toast('Leakage reports aren’t connected yet');
     if (!name) return this.toast('That account is not loaded. Open it again.');
     if (this.state.reports.some(r => r.busy) || this._reportRequest?.scope === scope) return this.toast('A report is already being built');
+    if (spec === undefined && (WORKSPACE.specialty?.options || []).length && !WORKSPACE.drugAccount) {
+      this.setState({ repPick:this.codeSpecOn() }); return this.sheet('xf', 'report:' + hid);
+    }
+    if (spec !== undefined) this.setState({ sheet:null });
     const id = Date.now(), request = { scope }; this._reportRequest = request;
     this.setState(st => ({ reports:[{ id,hco:hid,group:'',name,date:dateOf(0),when:whenOf(0),size:'—',busy:true },...st.reports] }));
     this.toast('Building the leakage report · usually 3–5 minutes');
-    report(hid).then(r => {
+    report(hid, '', spec).then(r => {
       if (!this.workCurrent(scope)) return;
       this.setState(st => ({ reports:st.reports.map(x => x.id === id ? { ...x,...r,busy:false,seconds:(Date.now()-id)/1000 } : x) }));
       this.toast('Leakage report ready · ' + name);
@@ -10022,6 +10101,7 @@ class Component extends DCLogic {
   go(s, id, more) { if (s === 'hco' && !this.acct().fieldPro) return; if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => { const top = st.stack[st.stack.length - 1], keep = top && top.s === 'sdoc' ? [...st.stack.slice(0, -1), { ...top, ui:st.sdUi }] : st.stack; return { stack: [...keep, { s, id, ...more }], sheet:null,pSeg:'overview',hPeoplePage:0,hDestPage:0,hcoAddFailed:null, ...(s === 'sdoc' ? { sdUi:{} } : {}) }; }); }
   replaceTop(s, id) { if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
   setTab(t, extra) { if (t !== 'ask') this.stopListening(); if (t === 'insights' && this.acct().sphere) t = 'activity'; if (t === 'map' && AREA.geo && SERVICE.heat && SERVICE.heat.warm) SERVICE.heat.warm(); this.setState({ tab: t, stack: [], sheet: null, ...(extra || {}) }); }
+  repPickKey(key) { this.setState(st => { const on = st.repPick || []; return { repPick: key == null ? [] : on.includes(key) ? on.filter(k => k !== key) : [...on, key].sort() }; }); }
   sheet(sheet, data) { this._sheetVersion=(this._sheetVersion || 0)+1; this.setState({ sheet, sheetData: data == null ? null : data, signOutAsk:false }); }
   toggleTargetMetrics() {
     const open = !this.state.targetMetricsOpen;
@@ -11340,23 +11420,40 @@ class Component extends DCLogic {
     const pickerRows = PICKS.filter(p => s.sheet === 'views' ? p.action === 'view' : p.action !== 'view');
     // Explore's Specialty chips (the website's SpecialtySwitch, in its words): All codes, then each procedure type, several on at once.
     // The chip says what is on, so it never reads as the HCPs' own Specialty filter beside it
-    const SPC = exploreMode && xv ? WORKSPACE.specialty || null : null, spcOn = SPC ? this.codeSpecOn() : [];
+    // Specialty is a main filter: on both target lists beside State and City, and as one chip under every hospital and doctor page's bar
+    const SPEC = !ins ? WORKSPACE.specialty || null : null, SPC = SPEC && (exploreMode ? !!xv : mineGeo) ? SPEC : null, spcOn = SPEC ? this.codeSpecOn() : [];
+    // Abiomed's Cardiac chips: on the hospital and doctor pages only (the lists, territories and maps stay on the unit's codes)
+    const CARD = !ins ? WORKSPACE.cardiac || null : null, cardOn = CARD ? this.cardiacOnNow() : [];
+    const cardNow = CARD && cardOn.length ? CARD.options.filter(o => cardOn.includes(o.key)).map(o => o.label).join(' + ') : '';
     const codeCount = n => n.toLocaleString('en-US') + ' code' + (n === 1 ? '' : 's');
-    const spcNow = SPC && spcOn.length ? SPC.options.filter(o => spcOn.includes(o.key)).map(o => o.label).join(' + ') : 'All codes';
+    const spcNow = SPEC && spcOn.length ? SPEC.options.filter(o => spcOn.includes(o.key)).map(o => o.label).join(' + ') : 'All codes';
     // Explore's pickers: State (only with more than one), City, Type or Specialty, Status; a set filter is tinted
-    const xChips = [...(SPC ? [{ label:'Specialty', value:spcNow, text:spcNow, aria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : ''), ...chip(spcOn.length > 0), go:() => this.sheet('xf', 'codeSpec') }] : []),
+    const xChips = [...(SPC ? [{ label:'Specialty', value:spcNow, text:spcOn.length ? 'Specialty: ' + spcNow : 'Specialty', aria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : ''), ...chip(spcOn.length > 0), go:() => this.sheet('xf', 'codeSpec') }] : []),
       ...(xv?.selects || mineSelects).map(x => {
         const set = x.value != null, now = set ? (x.options.find(o => o.value === x.value) || {}).label || x.allLabel : x.allLabel;
-        return { label:x.label, value:now, text:set ? x.label + ': ' + now : x.label, aria:x.label + ': ' + now + (set ? ', filter active' : ''), ...chip(set), go:() => this.sheet('xf', x.key) };
+        // the doctors' own specialty reads "HCP specialty" beside the Specialty chips (code types), so the two never share a name
+        const xl = SPC && x.label === 'Specialty' ? 'HCP specialty' : x.label;
+        return { label:xl, value:now, text:set ? xl + ': ' + now : xl, aria:x.label + ': ' + now + (set ? ', filter active' : ''), ...chip(set), go:() => this.sheet('xf', x.key) };
       })];
     const xClearOn = mineGeo ? mineFiltered : !!xv && xv.status === 'ready' && xv.clearable;
     const TRON = ins && this.trOn(), ACTPG = TRON ? s.trPage : s.myPage, ACTPK = TRON ? 'trPage' : 'myPage';
     const MY = ins ? ((scr === 'insights' || scr === 'activity' && A.sphere && s.actSeg !== 'dash') || /^(my|tr):/.test(String(s.sheetData)) ? this.myView() : { shown:[],base:[],types:[],selects:[],acts:[],status:'',sub:'' }) : null;
-    const xfSpec = s.sheet === 'xf' && s.sheetData === 'codeSpec' ? SPC : null;
-    const xfSel = s.sheet !== 'xf' ? null : xfSpec ? { key:'codeSpec', label:'Specialty' } : (MY && /^(my|tr):/.test(String(s.sheetData)) ? MY.selects : xv?.selects || mineSelects).find(x => x.key === s.sheetData) || null;
+    const xfRep = s.sheet === 'xf' && /^report:/.test(String(s.sheetData)) && !ins ? WORKSPACE.specialty || null : null, repOn = xfRep ? s.repPick || [] : [];
+    const xfSpec = s.sheet === 'xf' && (s.sheetData === 'codeSpec' || s.sheetData === 'codeSpecPage') ? SPEC : null, xfCard = s.sheet === 'xf' && s.sheetData === 'cardiac' ? CARD : null;
+    // on a page, the filter that is on says the other replaces it (the switches' narrowedBy notes)
+    const xfSpecBy = xfSpec && s.sheetData === 'codeSpecPage' && cardNow ? cardNow : '', xfCardBy = xfCard && spcOn.length ? spcNow : '';
+    const xfSel = s.sheet !== 'xf' ? null : xfRep ? { key:'report', label:'Leakage report' } : xfCard ? { key:'cardiac', label:'Cardiac' } : xfSpec ? { key:'codeSpec', label:'Specialty' } : (MY && /^(my|tr):/.test(String(s.sheetData)) ? MY.selects : xv?.selects || mineSelects).find(x => x.key === s.sheetData) || null;
     // each row's title is the website's chip title ("Laparoscopy: 12 codes of your 40"); with no hover on a phone its code count shows too
-    const xfOpts = xfSpec ? [{ key:null, label:'All codes', n:xfSpec.total, tip:'All ' + codeCount(xfSpec.total) }, ...xfSpec.options.map(o => ({ key:o.key, label:o.label, n:o.count, tip:o.name + ': ' + codeCount(o.count) + ' of your ' + xfSpec.total }))].map(o => {
-      const on = o.key == null ? !spcOn.length : spcOn.includes(o.key);
+    const xfOpts = xfRep ? [{ key:null, label:'All codes', n:xfRep.total, tip:'All ' + codeCount(xfRep.total) },
+      ...xfRep.options.map(o => ({ key:o.key, label:o.label, n:o.count, tip:o.name + ': ' + codeCount(o.count) + ' of your ' + xfRep.total }))].map(o => {
+      const on = o.key == null ? !repOn.length : repOn.includes(o.key);
+      return { label:o.label, count:codeCount(o.n), tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.repPickKey(o.key) };
+    }) : xfCard ? [{ key:null, label:'All cardiac', tip:'Every patient with a cardiac diagnosis' }, ...xfCard.options.map(o => ({ key:o.key, label:o.label, tip:o.name }))].map(o => {
+      const on = o.key == null ? !cardOn.length && !xfCardBy : cardOn.includes(o.key);
+      return { label:o.label, count:'', tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.cardiacPickKey(o.key) };
+    }) : xfSpec ? [{ key:null, label:'All codes', n:xfSpec.total, tip:'All ' + codeCount(xfSpec.total) },
+      ...xfSpec.options.map(o => ({ key:o.key, label:o.label, n:o.count, tip:o.name + ': ' + codeCount(o.count) + ' of your ' + xfSpec.total }))].map(o => {
+      const on = o.key == null ? !spcOn.length && !xfSpecBy : spcOn.includes(o.key);
       return { label:o.label, count:codeCount(o.n), tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.codeSpecPick(o.key) };
     }) : xfSel ? [{ value:null, label:xfSel.allLabel, count:null }, ...xfSel.options].map(o => {
       const on = o.value === xfSel.value;
@@ -11427,7 +11524,8 @@ class Component extends DCLogic {
     };
     // an account's Email and Phone switches (BLOCKS) leave a row out; the website's strip has both
     const pContact = [
-      SH.email && pContactRow('Email', P.profileEmails?.length ? P.profileEmails : has(P.email) ? [P.email] : [], a => SERVICE.email ? SERVICE.email.open('mailto:' + encodeURIComponent(a).replace('%40', '@')).then(null, () => this.toast('That didn’t open · try again')) : this.toast('Opening email isn’t connected yet'), 'Email'),
+      // tapping the address brings up the Draft email sheet where the page has one; else the mail app, as the website's link
+      SH.email && pContactRow('Email', P.profileEmails?.length ? P.profileEmails : has(P.email) ? [P.email] : [], a => emOn && !emBlocked ? this.openEmail(pId, { purpose:emCard.purpose, custom:emCard.custom }) : SERVICE.email ? SERVICE.email.open('mailto:' + encodeURIComponent(a).replace('%40', '@')).then(null, () => this.toast('That didn’t open · try again')) : this.toast('Opening email isn’t connected yet'), 'Email'),
       SH.phone && pContactRow('Phone', P.profilePhones?.length ? P.profilePhones : has(P.phone) ? [P.phone] : [], n => this.call(n), 'Call'),
     ].filter(Boolean);
     const act = (icon, label, go, on, tip) => ({ icon, label, go, tip: tip || label, bg: on ? '#2447C4' : '#E7ECFA', fg: on ? '#fff' : '#22409F', glyphOn:!glyphD(icon), drawnOn:!!glyphD(icon), iconD:glyphD(icon) });
@@ -11727,6 +11825,11 @@ class Component extends DCLogic {
       targetFiltersOn: !ins && !bookEmpty && (!exploreMode || xChips.length > 0 || xClearOn),
       showSpecChip:!exploreMode && specMany, showGroupsChip:!exploreMode && CODE_GROUPS.length > 1,
       xChips, xClearOn, xClear,
+      xfNote:xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : 'all ' + codeCount(xfRep.total)) + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
+      specLineOn:!!SPEC || !!CARD, specLineHco:(!!SPEC && !WORKSPACE.drugAccount) || !!CARD, specChipOn:!!SPEC, specText:'Specialty: ' + spcNow,
+      cardLineOn:!!CARD, cardText:cardNow ? 'Cardiac: ' + cardNow : 'All cardiac', cardAria:'Cardiac: ' + (cardNow || 'All cardiac') + (cardNow ? ', filter active' : '') + '. Change it',
+      cardBd:chip(cardOn.length > 0).bd, cardBg:chip(cardOn.length > 0).bg, cardFg:chip(cardOn.length > 0).fg, openCard:() => this.sheet('xf', 'cardiac'), specAria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : '') + '. Change it',
+      specBd:chip(spcOn.length > 0).bd, specBg:chip(spcOn.length > 0).bg, specFg:chip(spcOn.length > 0).fg, openSpec:() => this.sheet('xf', 'codeSpecPage'),
       spec: s.spec, sortNow, openFilter: () => this.sheet('filter'),
       groupsChip: cgOn.length + (cgOn.length === 1 ? ' group · ' : ' groups · ') + cgOn.reduce((n, g) => n + g.codes, 0) + (cgOn.reduce((n, g) => n + g.codes, 0) === 1 ? ' code' : ' codes'),
       targetWeekdayPages:this._targetWeekdayPages,
@@ -11950,6 +12053,12 @@ class Component extends DCLogic {
       pTopics:pTarget ? (pTarget.topics || []).map((t, i) => ({ label:t, n:(pTarget.topicN || [])[i] != null ? '×' + pTarget.topicN[i] : '' })) : [],
       pDrugsOn:pSegNow === 'insight' && !!pTarget, pNoDrugs:!!pTarget && !(pTarget.drugs || []).length,
       pDrugs:(pTarget?.drugs || []).map(d => ({ label:d.name, n:'×' + d.count })),
+      // Visit volume by day: one bar a weekday, the busiest darkest, the count over each bar (the run sheet's chart)
+      ...(() => { const days = Array.isArray(P.profileDays) ? P.profileDays : [], top = Math.max(0, ...days.map(d => d.visits)), peak = days.find(d => d.visits === top);
+        return { pDaysOn:scr === 'hcp' && top > 0, pDaysPeak:peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' : '',
+          pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:d.visits === top ? '#2447C4' : '#B9C8F2' })) }; })(),
+      pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
+      pDx:(P.profileDx?.rows || []).map(r => ({ label:r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US') })),
       pEmailOn:emOn,pEmailScope:emService?.context || '', pEmailPurpose:emService?.purposes.find(o => o.id === emCard.purpose)?.label || '', pEmailPicking:emCard.picking,
       pEmailPick:() => this.setState({ emailCard:{ ...emCard, picking:!emCard.picking } }),
       pEmailPurposes:(emService?.purposes || []).map(o => ({ label:o.label, ...chip(o.id === emCard.purpose),
@@ -12203,7 +12312,7 @@ class Component extends DCLogic {
       shInsight: s.sheet === 'insight', shFilter: s.sheet === 'filter', shTerritory: s.sheet === 'territory', shChoose: s.sheet === 'choose', shContact: ctOn, ctWho: caseName(CT.name),
         ctOpts: [{ icon:'☎', iconD:ICON_D.phone, label:'Call', sub:CT.phone, tip:CT.phone ? 'Call ' + CT.phone : 'Call', go: () => { this.setState({ sheet:null }); this.call(CT.phone); } },
           { icon:'✉', iconD:ICON_D.mail, label:'Email', sub:'Write a draft email', tip:'Write an email to ' + caseName(CT.name), go: () => { this.setState({ sheet:null }); this.openEmail(CT.id); } }],
-        shEmail: s.sheet === 'email', shMeet: s.sheet === 'meet', shStatus: s.sheet === 'status', shPurpose: s.sheet === 'purpose', shRmTarget: s.sheet === 'rmTarget', ...this.rmView(), shRemoved: s.sheet === 'removed', ...this.removedView(), shOutbox: s.sheet === 'outbox', ...this.obxView(), shSphKol: s.sheet === 'sphkol', ...(!activeOnly || scr === 'sphere' || s.sheet === 'sphkol' ? this.sphView(scr) : {}), shXf: s.sheet === 'xf', xfOpts, ...this.statusView(), ...this.trackerFormView(), ...this.bookView(), ...this.runLeakageView(), shTracker: s.sheet === 'tracker', shNote: s.sheet === 'note', ...this.fullView(), shPeople: s.sheet === 'people', shSummary: s.sheet === 'summary', shMe: s.sheet === 'me', ...RS.view, shAccount: !!ME.staff && (s.sheet === 'account' || s.sheet === 'views'), shVisit: s.sheet === 'visit', vd: visitDetail,
+        shEmail: s.sheet === 'email', shMeet: s.sheet === 'meet', shStatus: s.sheet === 'status', shPurpose: s.sheet === 'purpose', shRmTarget: s.sheet === 'rmTarget', ...this.rmView(), shRemoved: s.sheet === 'removed', ...this.removedView(), shOutbox: s.sheet === 'outbox', ...this.obxView(), shSphKol: s.sheet === 'sphkol', ...(!activeOnly || scr === 'sphere' || s.sheet === 'sphkol' ? this.sphView(scr) : {}), shXf: s.sheet === 'xf', xfOpts, xfGenOn: /^report:/.test(String(s.sheetData)) && s.sheet === 'xf', xfDone: () => this.leakReport(String(s.sheetData).slice(7), s.repPick || []), ...this.statusView(), ...this.trackerFormView(), ...this.bookView(), ...this.runLeakageView(), shTracker: s.sheet === 'tracker', shNote: s.sheet === 'note', ...this.fullView(), shPeople: s.sheet === 'people', shSummary: s.sheet === 'summary', shMe: s.sheet === 'me', ...RS.view, shAccount: !!ME.staff && (s.sheet === 'account' || s.sheet === 'views'), shVisit: s.sheet === 'visit', vd: visitDetail,
       ...(!activeOnly || s.sheet === 'people' ? this.peopleView(ins,tlist) : {}),
       ...this.changesView(ins, tlist),
       ...this.pickerView(ins, pickedTerritory), ...this.formView(), ...this.covView(), ...this.shareView(),
