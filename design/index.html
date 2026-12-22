@@ -4695,6 +4695,16 @@ input,textarea,button{font-family:inherit}
                     </button>
                   </sc-for>
                 </div>
+                <sc-if value="{{ signOutAskOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:10px;padding:12px 13px;border:1px solid #F3C7C2;border-radius:14px;background:#FFF6F5;">
+                    <span style="font-size:14px;font-weight:650;color:#0B1220;line-height:1.35;">Sign out of DocNexus?</span>
+                    <span style="font-size:13px;color:#5B6478;line-height:1.4;">{{ signOutAskText }}</span>
+                    <div style="display:flex;flex-direction:row;justify-content:flex-end;gap:8px;">
+                      <button onClick="{{ signOutCancel }}" style="padding:8px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;">Cancel</button>
+                      <button onClick="{{ signOutYes }}" style="padding:8px 12px;border:0;border-radius:11px;background:#B42318;color:#fff;font-size:13px;font-weight:650;cursor:pointer;">Sign out</button>
+                    </div>
+                  </div>
+                </sc-if>
               </div>
             </sc-if>
 
@@ -10652,9 +10662,9 @@ class Component extends DCLogic {
   signOutTo(step) { this.setState({ ...this.authFresh(step), signedIn:false, sheet:null }); }
   // what has not reached the server: the outbox's changes and the drafts. Signing out clears the drafts (kept.ts) and keeps the outbox
   unsentCount() { return this.obxRows().length + (this.state.drafts || []).length; }
+  // Sign out always asks first (a box with Cancel and Sign out), so one stray tap never signs a rep out
+  signOutAskOpen() { this.setState({ signOutAsk:true }); }
   signOut() {
-    // the first tap says what is still unsent, the second signs out
-    if (this.unsentCount() && !this.state.signOutAsk) { this.setState({ signOutAsk:true }); return; }
     AUTH.signOut().then(() => this.setState({ ...this.authFresh(), signedIn:false, sheet:null, authEmail:'', signOutAsk:false }));
   }
   authVals() {
@@ -12235,8 +12245,11 @@ class Component extends DCLogic {
         ...(ME.staff ? [{ icon:'⇄', label:'Account', meta:(PICKS.find(p => ME.pick ? p.id === ME.pick : p.account === s.account) || A).name, go: () => this.sheet('account') }] : []),
         ...(canChangeView ? [{ icon:'▤', label:'Workspace view', meta:viewPickLabel, go:openViews }] : []),
         { icon:'▤',label:'Privacy policy',meta:'docnexus.ai',go:() => this.openPrivacy() },
-        { icon:'↪', ...(() => { const n = this.unsentCount(); return s.signOutAsk && n ? { label:'Sign out anyway', meta:n + (n === 1 ? ' change has not been sent yet' : ' changes have not been sent yet') } : { label:'Sign out', meta:'' }; })(), go: () => this.signOut() }
+        { icon:'↪', label:'Sign out', meta:'', go: () => this.signOutAskOpen() }
       ].map(r => ({ ...r, iconD:glyphD(r.icon) })),
+      signOutAskOn: !!s.signOutAsk,
+      signOutAskText: (() => { const n = this.unsentCount(); return 'Saved copies, drafts and Ask conversations on this phone are deleted.' + (n ? ' ' + n + (n === 1 ? '\u00a0change has not been sent yet.' : '\u00a0changes have not been sent yet.') : ''); })(),
+      signOutCancel: () => this.setState({ signOutAsk:false }), signOutYes: () => this.signOut(),
 
       // add insight sheet
       insShowModes: !s.insRec && !s.insClip && !!(SH.upload || A.record),
