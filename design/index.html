@@ -401,7 +401,6 @@ input,textarea,button{font-family:inherit}
               </div>
               <div style="display:flex;align-items:center;gap:6px;margin-top:12px;min-width:0;">
                 <sc-if value="{{ hTagOn }}" hint-placeholder-val="{{ true }}"><span style="flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:#E7ECFA;color:#22409F;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="min-width:0;white-space:nowrap;">{{ hTag }}</span></span></sc-if>
-                <sc-if value="{{ hAddOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hAddGo }}" title="{{ hAddTip }}" style="flex:0 0 auto;white-space:nowrap;font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;opacity:{{ hAddOp }};display:flex;align-items:center;gap:4px;"><sc-if value="{{ hAddPlus }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"></path></svg></sc-if>{{ hAddLabel }}</button></sc-if>
               </div>
             </div>
             <sc-if value="{{ hStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ hStale }}</div></sc-if>
@@ -743,7 +742,6 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ pShowContactDate }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;background:#EEF1F7;color:#3C4557;">Last contact · {{ p.last }}</span></sc-if>
                 <sc-if value="{{ pTargetLine }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:#E7ECFA;color:#22409F;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Target HCP</span></sc-if>
                 <sc-if value="{{ pTargetLine }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;background:#EEF1F7;color:{{ pTerrFg }};">Territory · {{ pTerr }}</span></sc-if>
-                <sc-if value="{{ pAddTargetOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pAddTargetGo }}" title="{{ pAddTargetTip }}" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;opacity:{{ pAddTargetOp }};display:flex;align-items:center;gap:4px;"><sc-if value="{{ pAddTargetPlus }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M5 12h14"></path></svg></sc-if>{{ pAddTargetLabel }}</button></sc-if>
                 <sc-if value="{{ pInviteOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pInvite }}" aria-label="Create calendar invite" title="Create calendar invite" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8 M3 10h18 M16 19h6 M19 16v6"></path></svg>Invite</button></sc-if>
                 <sc-if value="{{ pApptOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pAppt }}" aria-label="Book appointment" title="Book appointment" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v2.2l1.6 1 M16 2v4 M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5 M3 10h5 M8 2v4"></path><circle cx="16" cy="16" r="6"></circle></svg>Book</button></sc-if>
               </div>
@@ -11586,6 +11584,8 @@ class Component extends DCLogic {
     // Remove, the same warm tile with a drawn X on every profile (an Insights or Field Pro person, a Field Pro account), always the last in
     // its row: it takes them off the rep's own list only (the confirm says so, and Removed on Home puts a Field Pro one back)
     const rmAct = (go, tip) => ({ icon:'', label:'Remove', go, tip, bg:'#FDEDE4', fg:'#A94D1B', glyphOn:false, drawnOn:true, iconD:RM_ICON, op:1 });
+    // the last slot's other face: someone not on the rep's list is added there, a drawn target so it never repeats To route's +
+    const addAct = (go, tip, label) => ({ icon:'', label:label || 'Add', go, tip, bg:'#E7ECFA', fg:'#22409F', glyphOn:false, drawnOn:true, iconD:ICON_D.target, op:1 });
     // Insights' takes the person off the open list (the confirm the card's remove button opens); Field Pro's is its website's Remove target
     const pRemove = ins ? !!pTarget && !!SERVICE.targetRemove && !!SH.removeRow : !!P.mine && !!SERVICE.removedPut && !!SH.removeRow;
     // Call and Email are one Contact tile when a person has both (a small sheet offers each); with only one of them the tile stays that one
@@ -12033,16 +12033,18 @@ class Component extends DCLogic {
       hMapOn:true, hMapOp:onEarth(H) ? 1 : .45, hMapTip:onEarth(H) ? 'View on a map' : 'This account has no saved location',
       hMapGo:() => { if (onEarth(H)) this.setTab('map', { omMode:'near', omStart:H.name, omAnchor:{ name:H.name,lat:H.lat,lng:H.lng }, omSel:H.id }); },
       // as the doctor page's: "Checking…" until the book says whether it is one, and no second chip saying it is not
-      hAddOn:!H.mine, hAddLabel:s.hcoAdding === H.id ? 'Adding…' : s.hcoAddFailed === H.id ? 'Try again' : hChecking ? 'Checking…' : 'Add to targets', hAddPlus:s.hcoAdding !== H.id && s.hcoAddFailed !== H.id && !hChecking,
-      hAddGo:s.hcoAdding === H.id || hChecking ? () => {} : () => this.addAccount(H.id), hAddOp:hChecking && s.hcoAdding !== H.id ? .6 : 1,
-      hAddTip:s.hcoAddFailed === H.id ? 'Couldn’t add · Try again' : hChecking ? 'Checking target…' : WORKSPACE.hcoTargetsState === 'failed' ? 'Your target accounts could not be loaded' : 'Add to target accounts',
       hcoActions: [
         // the website's report button: Generate leakage report, then Generating…, then the report once it is written
         hCanReport ? hRep ? act('▤', hRep.busy ? 'Generating…' : 'Report', () => this.sheet('report', hRep.busy ? 'job' : String(hRep.id)), false, hRep.busy ? 'Open the report being generated' : 'Open the leakage report') : act('▤', 'Report', () => this.leakReport(H.id), false, (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report') : dimAct(act('▤', 'Report'), 'Leakage reports aren’t available for this account'),
         act('✎', 'Log visit', () => this.openInsight([], 'notes', H.id), false, 'Log a visit'),
         act(hIn ? '✓' : '+', hIn ? 'In route' : 'To route', () => this.sheet('choose', H.id), hIn, hIn ? 'In today’s route' : 'Add to today’s route'),
         act('✳', 'Ask', () => this.ask('Brief me on ' + H.name, false, s.stack[s.stack.length - 1]?.id)),
-        H.mine && !!SERVICE.removedPut && !!SH.removeRow ? rmAct(() => this.openRemoveTarget(H.id, 'account'), 'Remove from your list') : dimAct(rmAct(), 'Not one of your target accounts · Add to targets first')
+        H.mine && !!SERVICE.removedPut && !!SH.removeRow ? rmAct(() => this.openRemoveTarget(H.id, 'account'), 'Remove from your list')
+          // not a target account yet: the same slot adds it
+          : !H.mine ? { ...addAct(s.hcoAdding === H.id || hChecking ? () => {} : () => this.addAccount(H.id),
+            s.hcoAddFailed === H.id ? 'Couldn’t add · Try again' : hChecking ? 'Checking target…' : WORKSPACE.hcoTargetsState === 'failed' ? 'Your target accounts could not be loaded' : 'Add to target accounts',
+            s.hcoAdding === H.id ? 'Adding…' : s.hcoAddFailed === H.id ? 'Retry' : hChecking ? 'Checking…' : 'Add'), op:hChecking && s.hcoAdding !== H.id ? .6 : 1 }
+          : dimAct(rmAct(), 'Removing isn’t available here')
       ],
       hcoStats,hcoSections:hcoSectionsShown,
       // the hospital's AI brief (Hco.visitBrief) and its cards: the code mix, market share, industry payments and referrals in and out
@@ -12068,11 +12070,6 @@ class Component extends DCLogic {
       pTagTap:!!pTarget?.status, pTagStill:!pTarget?.status && ins, pTagGo:() => this.openStatus(pId),
       pTargetLine:!ins && !!P.mine, pTerr:WORKSPACE.hcpTargetsState === 'loading' ? 'Checking…' : WORKSPACE.hcpTargetsState === 'failed' ? 'Unavailable' : P.targetTerritory || 'Not assigned',
       pTerrFg:WORKSPACE.hcpTargetsState === 'ready' && !P.targetTerritory ? '#7A839A' : '#3C4557',
-      // the website's ＋ Add to target HCPs, which waits on "Checking target…" while it reads who is one. It sits with the
-      // target chips, not in the row of actions beside the route's own Add (a target's Remove is the last tile of that row)
-      pAddTargetOn:!ins && !P.mine, pAddTargetLabel:WORKSPACE.hcpTargetsState === 'loading' ? 'Checking…' : 'Add to targets', pAddTargetPlus:WORKSPACE.hcpTargetsState !== 'loading',
-      pAddTargetGo:WORKSPACE.hcpTargetsState === 'loading' ? () => {} : () => this.addDoctor(pId), pAddTargetOp:WORKSPACE.hcpTargetsState === 'loading' ? .6 : 1,
-      pAddTargetTip:WORKSPACE.hcpTargetsState === 'loading' ? 'Checking target…' : WORKSPACE.hcpTargetsState === 'failed' ? 'Your target HCPs could not be loaded' : 'Add to target HCPs',
       // the website's More menu on a provider's header (GeneralInfoCard.tsx): Create calendar invite, and Event Cadence's Book appointment for the people the website shows it to
       pInviteOn:!!SERVICE.invite && /^\d{10}$/.test(pId), pInvite:() => SERVICE.invite ? this.openLink(SERVICE.invite(pId)) : this.toast('Invites are not connected'),
       pApptOn:!!SERVICE.appointment && /^\d{10}$/.test(pId), pAppt:() => SERVICE.appointment ? this.openLink(SERVICE.appointment(pId)) : this.toast('Booking is not connected'),
@@ -12086,7 +12083,12 @@ class Component extends DCLogic {
         ...(ins ? [pTarget ? act('↓', s.exporting ? 'Exporting…' : 'Export', () => this.exportTarget(tlist.id, pId), false, 'Export this profile as Excel (.xlsx)') : dimAct(act('↓', 'Export'), 'Only an HCP on this list can be exported')] : []),
         ...(SH.route ? [act(pIn ? '✓' : '+', pIn ? 'In route' : 'To route', () => this.toggleRoute(pId), pIn, pIn ? 'In today’s route' : 'Add to today’s route')] : []),
         ...(!ins ? [act('✳', 'Ask', () => this.ask('Brief me on ' + P.name, false, s.stack[s.stack.length - 1]?.id))] : []),
-        pRemove ? rmAct(() => this.openRemoveTarget(pId, ins ? 'list' : undefined), ins ? 'Remove this HCP from the list' : 'Remove target') : dimAct(rmAct(), ins ? 'Not on this list' : 'Not one of your targets · Add to targets first')
+        pRemove ? rmAct(() => this.openRemoveTarget(pId, ins ? 'list' : undefined), ins ? 'Remove this HCP from the list' : 'Remove target')
+          // not a target yet: the same slot adds them (the website's ＋ Add to target HCPs, which waits on Checking target…)
+          : !ins && !P.mine ? { ...addAct(WORKSPACE.hcpTargetsState === 'loading' ? () => {} : () => this.addDoctor(pId),
+            WORKSPACE.hcpTargetsState === 'loading' ? 'Checking target…' : WORKSPACE.hcpTargetsState === 'failed' ? 'Your target HCPs could not be loaded' : 'Add to target HCPs',
+            WORKSPACE.hcpTargetsState === 'loading' ? 'Checking…' : 'Add'), op:WORKSPACE.hcpTargetsState === 'loading' ? .6 : 1 }
+          : dimAct(rmAct(), ins ? 'Not on this list' : 'Removing isn’t available here')
       ],
       pSegs: pSegKeys.map(k => { const n = !pTarget ? 0 : k === 'insight' ? (A.conv ? (pTarget.insights || []).length : 0) : k === 'meeting' ? pHistory.filter(v => String(v.id).includes(':meeting:')).length
           : k === 'note' ? (pTarget.notes || []).length : 0;
