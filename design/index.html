@@ -9985,20 +9985,20 @@ class Component extends DCLogic {
   }
   // Field Pro's leakage report: a PDF built on the server for the page's code group, one at a time, in 3–5 minutes
   // With the unit's Specialty chips, Report is a builder first: pick the specialties, see what they cover, then Generate on exactly those codes
-  leakReport(hid, spec) {
+  leakReport(hid, spec, card) {
     const report = SERVICE.report, name = HCOS[hid]?.name, scope = this.workScope();
     if (!report) return this.toast('Leakage reports aren’t connected yet');
     if (!name) return this.toast('That account is not loaded. Open it again.');
     if (this.state.reports.some(r => r.busy) || this._reportRequest?.scope === scope) return this.toast('A report is already being built');
     // every report opens its builder first (user, 2026-12-23): it says what the report counts, and only Generate builds one
     if (spec === undefined && !WORKSPACE.drugAccount) {
-      this.setState({ repPick:this.codeSpecOn() }); return this.sheet('xf', 'report:' + hid);
+      this.setState({ repPick:this.codeSpecOn(), repCard:WORKSPACE.cardiac ? this.cardiacOnNow() : [] }); return this.sheet('xf', 'report:' + hid);
     }
     if (spec !== undefined) this.setState({ sheet:null });
     const id = Date.now(), request = { scope }; this._reportRequest = request;
     this.setState(st => ({ reports:[{ id,hco:hid,group:'',name,date:dateOf(0),when:whenOf(0),size:'—',busy:true },...st.reports] }));
     this.toast('Building the leakage report · usually 3–5 minutes');
-    report(hid, '', spec).then(r => {
+    report(hid, '', spec, card).then(r => {
       if (!this.workCurrent(scope)) return;
       this.setState(st => ({ reports:st.reports.map(x => x.id === id ? { ...x,...r,busy:false,seconds:(Date.now()-id)/1000 } : x) }));
       this.toast('Leakage report ready · ' + name);
@@ -10119,6 +10119,17 @@ class Component extends DCLogic {
   replaceTop(s, id) { if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
   setTab(t, extra) { if (t !== 'ask') this.stopListening(); if (t === 'insights' && this.acct().sphere) t = 'activity'; if (t === 'map' && AREA.geo && SERVICE.heat && SERVICE.heat.warm) SERVICE.heat.warm(); this.setState({ tab: t, stack: [], sheet: null, ...(extra || {}) }); }
   repPickKey(key) { this.setState(st => { const on = st.repPick || []; return { repPick: key == null ? [] : on.includes(key) ? on.filter(k => k !== key) : [...on, key].sort() }; }); }
+  // the builder's Cardiac chips, by the Cardiac switch's rule: one row at a time, at most its max, a chip of the other row starts over
+  repCardKey(key) {
+    const o = WORKSPACE.cardiac; if (!o) return;
+    this.setState(st => {
+      const was = st.repCard || [], rowOf = k => (o.options.find(x => x.key === k) || {}).row;
+      if (key == null) return { repCard:[] };
+      if (was.includes(key)) return { repCard:was.filter(k => k !== key) };
+      if (!was.length || rowOf(was[0]) !== rowOf(key)) return { repCard:[key] };
+      return was.length >= o.cardiac.max ? null : { repCard:[...was, key].sort() };
+    });
+  }
   sheet(sheet, data) { this._sheetVersion=(this._sheetVersion || 0)+1; this.setState({ sheet, sheetData: data == null ? null : data, signOutAsk:false }); }
   toggleTargetMetrics() {
     const open = !this.state.targetMetricsOpen;
@@ -11471,12 +11482,21 @@ class Component extends DCLogic {
     const TRON = ins && this.trOn(), ACTPG = TRON ? s.trPage : s.myPage, ACTPK = TRON ? 'trPage' : 'myPage';
     const MY = ins ? ((scr === 'insights' || scr === 'activity' && A.sphere && s.actSeg !== 'dash') || /^(my|tr):/.test(String(s.sheetData)) ? this.myView() : { shown:[],base:[],types:[],selects:[],acts:[],status:'',sub:'' }) : null;
     const xfRep = s.sheet === 'xf' && /^report:/.test(String(s.sheetData)) && !ins ? WORKSPACE.specialty || { options:[], total:0 } : null, repOn = xfRep ? s.repPick || [] : [];
+    // a report asked for by name (Abiomed's) always counts the whole group, whatever chips the page has on (the website's leakageReportScope)
+    const repNamed = xfRep && WORKSPACE.reportGroup ? String(WORKSPACE.reportGroup).replace(/_/g, ' ') : '';
+    // Abiomed's builder: its standard report, or a leakage report on the Cardiac chips picked (the page's filter to start)
+    const repCardOf = xfRep && CARD ? CARD : null, repCardOn = repCardOf ? s.repCard || [] : [];
+    const repCardNow = repCardOn.length ? repCardOf.options.filter(o => repCardOn.includes(o.key)).map(o => o.label).join(' + ') : '';
     const xfSpec = s.sheet === 'xf' && (s.sheetData === 'codeSpec' || s.sheetData === 'codeSpecPage') ? SPEC : null, xfCard = s.sheet === 'xf' && s.sheetData === 'cardiac' ? CARD : null;
     // on a page, the filter that is on says the other replaces it (the switches' narrowedBy notes)
     const xfSpecBy = xfSpec && s.sheetData === 'codeSpecPage' && cardNow ? cardNow : '', xfCardBy = xfCard && spcOn.length ? spcNow : '';
     const xfSel = s.sheet !== 'xf' ? null : xfRep ? { key:'report', label:'Leakage report' } : xfCard ? { key:'cardiac', label:'Cardiac' } : xfSpec ? { key:'codeSpec', label:'Specialty' } : (MY && /^(my|tr):/.test(String(s.sheetData)) ? MY.selects : xv?.selects || mineSelects).find(x => x.key === s.sheetData) || null;
     // each row's title is the website's chip title ("Laparoscopy: 12 codes of your 40"); with no hover on a phone its code count shows too
-    const xfOpts = xfRep ? [{ key:null, label:'All codes', n:xfRep.total, tip:xfRep.total ? 'All ' + codeCount(xfRep.total) : cgWord(groupName) || 'All of your codes' },
+    const xfOpts = repCardOf ? [{ key:null, label:repNamed || 'All cardiac', tip:repNamed ? 'The standard ' + repNamed + ' report, on all of your codes' : 'Every cardiac code' },
+      ...repCardOf.options.map(o => ({ key:o.key, label:o.label, tip:o.name }))].map(o => {
+      const on = o.key == null ? !repCardOn.length : repCardOn.includes(o.key);
+      return { label:o.label, count:'', tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.repCardKey(o.key) };
+    }) : xfRep ? [{ key:null, label:'All codes', n:xfRep.total, tip:xfRep.total ? 'All ' + codeCount(xfRep.total) : repNamed ? 'All of your codes' : cgWord(groupName) || 'All of your codes' },
       ...xfRep.options.map(o => ({ key:o.key, label:o.label, n:o.count, tip:o.name + ': ' + codeCount(o.count) + ' of your ' + xfRep.total }))].map(o => {
       const on = o.key == null ? !repOn.length : repOn.includes(o.key);
       return { label:o.label, count:o.n ? codeCount(o.n) : '', tip:o.tip, check:on ? '✓' : '', bd:on ? '#2447C4' : '#E1E6F0', bg:on ? '#F4F7FE' : '#fff', op:1, go:() => this.repPickKey(o.key) };
@@ -11857,7 +11877,7 @@ class Component extends DCLogic {
       targetFiltersOn: !ins && (!bookEmpty || !!(CC || SPC)) && (!exploreMode || xChips.length > 0 || xClearOn),
       showSpecChip:!exploreMode && specMany, showGroupsChip:!exploreMode && CODE_GROUPS.length > 1,
       xChips, xClearOn, xClear,
-      xfNote:xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : xfRep.total ? 'all ' + codeCount(xfRep.total) : cgWord(groupName) || 'all of your codes') + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
+      xfNote:repCardNow ? 'The leakage report counts ' + repCardNow + '.' : repNamed ? 'The ' + repNamed + ' report counts all of your codes.' : xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : xfRep.total ? 'all ' + codeCount(xfRep.total) : cgWord(groupName) || 'all of your codes') + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
       specLineOn:!!SPEC || !!CARD, specLineHco:(!!SPEC && !WORKSPACE.drugAccount) || !!CARD, specChipOn:!!SPEC, specText:'Specialty: ' + spcNow,
       cardLineOn:!!CARD, cardText:cardNow ? 'Cardiac: ' + cardNow : 'All cardiac', cardAria:'Cardiac: ' + (cardNow || 'All cardiac') + (cardNow ? ', filter active' : '') + '. Change it',
       cardBd:chip(cardOn.length > 0).bd, cardBg:chip(cardOn.length > 0).bg, cardFg:chip(cardOn.length > 0).fg, openCard:() => this.sheet('xf', 'cardiac'), specAria:'Specialty: ' + spcNow + (spcOn.length ? ', filter active' : '') + '. Change it',
@@ -12344,7 +12364,7 @@ class Component extends DCLogic {
       shInsight: s.sheet === 'insight', shFilter: s.sheet === 'filter', shTerritory: s.sheet === 'territory', shChoose: s.sheet === 'choose', shContact: ctOn, ctWho: caseName(CT.name),
         ctOpts: [{ icon:'☎', iconD:ICON_D.phone, label:'Call', sub:CT.phone, tip:CT.phone ? 'Call ' + CT.phone : 'Call', go: () => { this.setState({ sheet:null }); this.call(CT.phone); } },
           { icon:'✉', iconD:ICON_D.mail, label:'Email', sub:'Write a draft email', tip:'Write an email to ' + caseName(CT.name), go: () => { this.setState({ sheet:null }); this.openEmail(CT.id); } }],
-        shEmail: s.sheet === 'email', shMeet: s.sheet === 'meet', shStatus: s.sheet === 'status', shPurpose: s.sheet === 'purpose', shRmTarget: s.sheet === 'rmTarget', ...this.rmView(), shRemoved: s.sheet === 'removed', ...this.removedView(), shOutbox: s.sheet === 'outbox', ...this.obxView(), shSphKol: s.sheet === 'sphkol', ...(!activeOnly || scr === 'sphere' || s.sheet === 'sphkol' ? this.sphView(scr) : {}), shXf: s.sheet === 'xf', xfOpts, xfGenOn: /^report:/.test(String(s.sheetData)) && s.sheet === 'xf', xfDone: () => this.leakReport(String(s.sheetData).slice(7), s.repPick || []), ...this.statusView(), ...this.trackerFormView(), ...this.bookView(), ...this.runLeakageView(), shTracker: s.sheet === 'tracker', shNote: s.sheet === 'note', ...this.fullView(), shPeople: s.sheet === 'people', shSummary: s.sheet === 'summary', shMe: s.sheet === 'me', ...RS.view, shAccount: !!ME.staff && (s.sheet === 'account' || s.sheet === 'views'), shVisit: s.sheet === 'visit', vd: visitDetail,
+        shEmail: s.sheet === 'email', shMeet: s.sheet === 'meet', shStatus: s.sheet === 'status', shPurpose: s.sheet === 'purpose', shRmTarget: s.sheet === 'rmTarget', ...this.rmView(), shRemoved: s.sheet === 'removed', ...this.removedView(), shOutbox: s.sheet === 'outbox', ...this.obxView(), shSphKol: s.sheet === 'sphkol', ...(!activeOnly || scr === 'sphere' || s.sheet === 'sphkol' ? this.sphView(scr) : {}), shXf: s.sheet === 'xf', xfOpts, xfGenOn: /^report:/.test(String(s.sheetData)) && s.sheet === 'xf', xfDone: () => this.leakReport(String(s.sheetData).slice(7), s.repPick || [], s.repCard || []), ...this.statusView(), ...this.trackerFormView(), ...this.bookView(), ...this.runLeakageView(), shTracker: s.sheet === 'tracker', shNote: s.sheet === 'note', ...this.fullView(), shPeople: s.sheet === 'people', shSummary: s.sheet === 'summary', shMe: s.sheet === 'me', ...RS.view, shAccount: !!ME.staff && (s.sheet === 'account' || s.sheet === 'views'), shVisit: s.sheet === 'visit', vd: visitDetail,
       ...(!activeOnly || s.sheet === 'people' ? this.peopleView(ins,tlist) : {}),
       ...this.changesView(ins, tlist),
       ...this.pickerView(ins, pickedTerritory), ...this.formView(), ...this.covView(), ...this.shareView(),
