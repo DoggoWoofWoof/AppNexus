@@ -10175,6 +10175,8 @@ class Component extends DCLogic {
   // A card's phone/email line opens only its own protocol and retains the account that made the request.
   // an address tapped for a doctor brings up the Draft email sheet where the account writes emails (its purpose, else the first); false where it can't
   draftOrMail(who) {
+    // a panel names its doctor 'hcp:<id>'; a hospital's panel ('hco:<id>') has no doctor to write to
+    who = /^hco:/.test(String(who || '')) ? '' : String(who || '').replace(/^hcp:/, '');
     const svc = SERVICE.email, c = this.state.emailCard && this.state.emailCard.who === who ? this.state.emailCard : null;
     const purpose = c?.purpose || svc?.purposes?.[0]?.id || '';
     if (!who || !HCPS[who] || !svc || !Array.isArray(svc.purposes) || !svc.purposes.length || (purpose === 'custom' && !String(c?.custom || '').trim())) return false;
