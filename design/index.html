@@ -11645,6 +11645,16 @@ class Component extends DCLogic {
     const bandFmt = n => unit === '$' || unit === '$K' ? fmt(n) : Math.round(n).toLocaleString('en-US');
     const unplacedNote = hv && hv.unplaced > 0 ? hv.unplaced.toLocaleString('en-US') + ' ' + (hv.unplaced === 1 ? noun[0] : noun[1]) + " couldn't be placed in a " + detail + ', so ' + (hv.unplaced === 1 ? "it isn't" : "they aren't") + ' shaded.' : '';
     const heatNote = [!mapIssue && hState === 'loading' ? 'Shading by ' + detail + '…' : hState === 'error' ? 'The ' + detail + " shapes couldn't load." : hState === 'empty' ? 'No ' + noun[1] + ' to shade here in ' + bookYr() + '.' : '', unplacedNote].filter(Boolean).join(' ');
+    // an empty list says why: nothing read there, everything read is in the book already, or the city picked holds none
+    const areaWords = near ? 'within ' + s.omRadius + '\u00a0mi of ' + startLabel : city !== 'All cities' ? city + ', ' + stateLabel : stateLabel;
+    const readN = data ? data.rows.length : 0;
+    const emptyWhy = !live || mapIssue || omQ || src.length || !data || hState === 'ready' || hState === 'empty' ? ''
+      : !readN ? 'No ' + noun[1] + ' in ' + areaWords + ' for these codes in ' + bookYr() + '.'
+      : !outside.length ? (data.capped ? 'The top ' + readN + ' ' + noun[1] + ' in ' + areaWords + ' are all in your book. Narrow the area to look further.'
+        : (readN === 1 ? 'The only ' + noun[0] + ' in ' + areaWords + ' is' : 'All ' + readN + ' ' + noun[1] + ' in ' + areaWords + ' are') + ' in your book already.')
+      : 'No ' + noun[1] + ' outside your book in ' + areaWords + ' for these codes in ' + bookYr() + '.';
+    // with no pin to frame, the camera frames the state searched (the heat view frames its own counties)
+    const stateFit = !near && !(hv && hv.box) && !src.some(onEarth) ? service?.stateBox?.(s.omState || AREA.mapState) : null;
     const omMap = geo ? {
       pins: src.map((r, i) => ({ r, i })).filter(({ r }) => onEarth(r) && (!detail || inSel(r) || s.omSel === r.id)).map(({ r, i }) => { const [bg, fg] = omColor(vn(r.v)); const size = Math.round(22 + Math.sqrt(vn(r.v)) * 2);
         return { id:r.id, lat:r.lat, lng:r.lng, n:i + 1, size, bg, fg, sel: s.omSel === r.id || inSel(r), label: s.omSel === r.id ? r.name : '', go: () => this.setState({ omSel:r.id, omGroup:'all', omExpanded:false }) }; }),
@@ -11654,7 +11664,7 @@ class Component extends DCLogic {
         const c = { lat: at.reduce((t, p) => t + p.lat, 0) / at.length, lng: at.reduce((t, p) => t + p.lng, 0) / at.length }, col = omColor(vn(z.v))[0];
         return { ...c, mi: Math.max(0.35, ...at.map(p => earthMiles(c, p))) * 1.2, bg:col + '55', bd:col + '99' }; }).filter(Boolean) : [],
       shapes: hv ? hv.shapes : [],
-      fit: hv && hv.box ? [{ lat:hv.box.s, lng:hv.box.w }, { lat:hv.box.n, lng:hv.box.e }] : undefined,
+      fit: hv && hv.box ? [{ lat:hv.box.s, lng:hv.box.w }, { lat:hv.box.n, lng:hv.box.e }] : stateFit || undefined,
       sel: s.omSel && !s.omSel.startsWith('z:') ? s.omSel : null,
       cmd: s.omCmd,
       fitKey: [search?.key,s.omKind,s.omMode,s.omRadius,city,startLabel,types.join(','),src.length,layer,hv?.regions.length].join('|'),
@@ -11673,8 +11683,8 @@ class Component extends DCLogic {
       omState: stateLabel, omStatesOn: !!s.omStatesOn && !!service, omOpenStates: () => this.setState({ omStatesOn:!s.omStatesOn }),
       omStateOpts: (service?.states || []).map(o => ({ label:o.label, ...chipOf((s.omState || AREA.mapState) === o.value),
         go:() => this.setState({ omState:o.value, omStatesOn:false, omCity:'All cities' }) })),
-      omOpenArea: () => this.setState({ sheet:'range', omBefore:{ omMode:s.omMode, omState:s.omState, omCity:s.omCity, omStart:s.omStart, omRadius:s.omRadius, mapTypes:s.mapTypes } }),
-      omApply: () => this.setState({ sheet:null, omBefore:null, omStatesOn:false, omSel:null, omExpanded:false }),
+      omOpenArea: () => this.setState({ sheet:'range' }),
+      omApply: () => this.setState({ sheet:null, omStatesOn:false, omSel:null, omExpanded:false }),
       omClearArea: () => this.setState({ omMode:'city', omState:null, omCity:'All cities', omStart:null, omAnchor:null, omRadius:25, mapTypes:null, omTypeNote:'', omSel:null, omQ:'' }),
       omShowClear: live && (near || !!s.omState || city !== 'All cities' || !!s.mapTypes || !!s.omQ),
       omSearchRetry: () => bookState === 'failed' ? AUTH.refreshWorkspace?.() : this.loadOpportunity(true),
@@ -11701,7 +11711,7 @@ class Component extends DCLogic {
       omQ: s.omQ || '', onOmQ: e => this.setState({ omQ:e.target.value, omSel:null, omExpanded:true }), hasOmQ: !!s.omQ, clearOmQ: () => this.setState({ omQ:'', omSel:null }),
       omQHint: s.omKind === 'acc' ? 'Name or city' : 'Name, hospital or city',
       omQEmpty: omQ && !mapIssue && !src.length ? 'No ' + noun[1] + ' match “' + (s.omQ || '').trim() + '” in these ' + srcArea.length + (data?.capped ? '. The area is cut at its top ' + (search.request.wide ? '1,000' : '200') + ', so narrow it to look further.' : '.') : '',
-      omSummary: mapIssue || (hState === 'ready' ? hv.regions.length + ' ' + heatNoun[hv.regions.length === 1 ? 0 : 1] + ' · ' + hv.regions.reduce((t, r) => t + r.n, 0) + ' ' + noun[hv.regions.reduce((t, r) => t + r.n, 0) === 1 ? 0 : 1] + ' · ' + fmt(hv.regions.reduce((t, r) => t + r.value, 0)) + ' value'
+      omSummary: mapIssue || emptyWhy || (hState === 'ready' ? hv.regions.length + ' ' + heatNoun[hv.regions.length === 1 ? 0 : 1] + ' · ' + hv.regions.reduce((t, r) => t + r.n, 0) + ' ' + noun[hv.regions.reduce((t, r) => t + r.n, 0) === 1 ? 0 : 1] + ' · ' + fmt(hv.regions.reduce((t, r) => t + r.value, 0)) + ' value'
         : src.length + ' ' + (src.length === 1 ? noun[0] : noun[1]) + ' · ' + zips.length + (zips.length === 1 ? ' ZIP · ' : ' ZIPs · ') + fmt(total) + (priced || !live ? ' value' : '')),
       omMoneyNote: !mapIssue && src.length > 0 && data?.hasOpportunity && !priced ? (moneyRead?.status === 'failed' ? 'Billed charges unavailable. Showing activity.' : 'Loading billed charges…') : '',
       omLimitNote: !mapIssue && data?.capped ? 'Top ' + (search.request.wide ? '1,000' : '200') + ' by activity. Narrow the area to find more.' : '',
@@ -13228,7 +13238,8 @@ class Component extends DCLogic {
 
       // sheets
       hasSheet: !!s.sheet, sheetHeight: s.sheet === 'insight' || s.sheet === 'coverage' ? '88%' : 'auto', sheetTitle: s.sheet === 'leakage' ? 'Leakage report' : s.sheet === 'views' ? 'Workspace view' : titles[s.sheet] || '', closeSheet: () => {
-        if (s.sheet === 'range') { this.setState({ ...s.omBefore, sheet:null, omBefore:null, omStatesOn:false }); return; }
+        // the map has followed every pick behind the sheet, so closing it keeps them (the header says what the map shows)
+        if (s.sheet === 'range') { this.setState({ sheet:null, omStatesOn:false, omSel:null, omExpanded:false }); return; }
         if (s.sheet === 'form' && s.fm && s.fm.fromCov) { if (!s.fm.busy) this.formDone(false); return; }
         if (s.sheet === 'sphreq' && s.sphReqBusy) return;
         if (s.sheet === 'sphconf') this.sphConfDone();
