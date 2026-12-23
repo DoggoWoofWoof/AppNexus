@@ -404,6 +404,10 @@ input,textarea,button{font-family:inherit}
               </div>
             </div>
             <sc-if value="{{ hStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ hStale }}</div></sc-if>
+            <!-- the Specialty chips on, right under the header and above the actions so they read as important and toggle there: they narrow every count on this page -->
+            <sc-if value="{{ hOverview }}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{ specLineHco }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
+            </sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcoActions }}" as="a" hint-placeholder-count="5">
                 <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="opacity:{{ a.op }};flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
@@ -427,8 +431,6 @@ input,textarea,button{font-family:inherit}
             </sc-if>
             <sc-if value="{{ hOverview }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;flex-direction:column;">
-            <!-- the Specialty chips on, under the bar as on the website's pages: they narrow every count on this page -->
-            <sc-if value="{{ specLineHco }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
             <!-- Volume: the figures, then the years as bars -->
             <sc-for list="{{ hcoVolSections }}" as="sec" hint-placeholder-count="1"><div style="padding:18px 18px 0;">
               <sc-if value="{{ sec.title }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom:8px;font-size:15px;font-weight:700;">{{ sec.title }}</div></sc-if>
@@ -1083,6 +1085,10 @@ input,textarea,button{font-family:inherit}
                 <div style="font-size:12.5px;line-height:1.45;color:#5B4510;">{{ a.text }}</div>
               </div>
             </sc-for>
+            <!-- the Specialty chips on, right under the header and above the actions so they read as important and toggle there: they narrow every count on this page -->
+            <sc-if value="{{ pOverview }}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{ specLineOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
+            </sc-if>
             <div style="display:flex;gap:4px;padding:16px 12px 0;">
               <sc-for list="{{ hcpActions }}" as="a" hint-placeholder-count="5">
                 <button onClick="{{ a.go }}" aria-label="{{ a.tip }}" style="opacity:{{ a.op }};flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:0;">
@@ -1127,8 +1133,6 @@ input,textarea,button{font-family:inherit}
             </div>
             <sc-if value="{{ pOverview }}" hint-placeholder-val="{{ true }}">
               <div style="padding:12px 18px 0;display:flex;flex-direction:column;gap:12px;">
-                <!-- the Specialty chips on, under the bar as on the website's pages: they narrow every count on this page -->
-                <sc-if value="{{ specLineOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
                 <sc-if value="{{ pEmailOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                     <div style="display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;">
@@ -1175,38 +1179,36 @@ input,textarea,button{font-family:inherit}
                     </div><sc-if value="{{ pStatsMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pStatsMoreGo }}" style="width:100%;padding:11px 14px;border:0;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pStatsMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
-                <!-- the doctor's visits on each weekday, as the run sheet's Visit volume by day -->
+                <!-- the doctor's visits on each weekday, as the run sheet's Visit volume by day: the bars with each day's share, or (Field Pro) the same visits split by organization -->
                 <sc-if value="{{ pDaysOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
-                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Visit volume by day</span></div>
-                    <div style="display:flex;align-items:flex-end;gap:6px;height:110px;">
-                      <sc-for list="{{ pDays }}" as="pd" hint-placeholder-count="5">
-                        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:110px;">
-                          <span style="width:100%;text-align:center;font-size:10.5px;color:#5B6478;">{{ pd.n }}</span>
-                          <div style="width:100%;height:{{ pd.h }};border-radius:6px 6px 2px 2px;background:{{ pd.bg }};"></div>
-                          <span style="width:100%;text-align:center;font-size:11px;font-weight:600;color:#5B6478;">{{ pd.day }}</span>
-                        </div>
-                      </sc-for>
-                    </div>
+                    <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Visit volume by day</span><sc-if value="{{ pDaysRange }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#7A839A;">{{ pDaysRange }}</span></sc-if></div>
+                    <sc-if value="{{ pDayModesOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap;"><sc-for list="{{ pDayModes }}" as="dm" hint-placeholder-count="3"><button onClick="{{ dm.go }}" style="padding:6px 12px;border:1px solid {{ dm.bd }};border-radius:999px;background:{{ dm.bg }};color:{{ dm.fg }};font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ dm.label }}</button></sc-for></div></sc-if>
+                    <sc-if value="{{ pDaysTotalOn }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;align-items:flex-end;gap:6px;height:136px;">
+                        <sc-for list="{{ pDays }}" as="pd" hint-placeholder-count="5">
+                          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:136px;">
+                            <span style="width:100%;text-align:center;font-size:10.5px;color:#5B6478;">{{ pd.n }}</span>
+                            <div style="width:100%;height:{{ pd.h }};border-radius:6px 6px 2px 2px;background:{{ pd.bg }};"></div>
+                            <span style="width:100%;text-align:center;font-size:11px;font-weight:600;color:#5B6478;">{{ pd.day }}</span>
+                            <span style="width:100%;min-height:13px;text-align:center;font-size:10.5px;color:#7A839A;">{{ pd.share }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ pDaysOrgOn }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:7px;">
+                        <sc-for list="{{ rsDowRows }}" as="dr" hint-placeholder-count="7">
+                          <div style="display:flex;align-items:center;gap:8px;">
+                            <span style="width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
+                            <span style="flex:1;min-width:0;height:22px;border-radius:6px;background:#F4F6FA;display:flex;overflow:hidden;"><sc-for list="{{ dr.segs }}" as="sg" hint-placeholder-count="2"><span style="width:{{ sg.w }};height:22px;background:{{ sg.bg }};color:#fff;font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center;">{{ sg.t }}</span></sc-for></span>
+                            <span style="width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <div style="display:flex;flex-wrap:wrap;gap:5px 12px;"><sc-for list="{{ rsDowLegend }}" as="lg" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#5B6478;"><span style="width:9px;height:9px;border-radius:3px;background:{{ lg.bg }};"></span>{{ lg.name }}</span></sc-for></div>
+                    </sc-if>
                     <sc-if value="{{ pDaysPeak }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ pDaysPeak }}</span></sc-if>
-                  </div>
-                </sc-if>
-                <!-- the same visits split by organization, as the run sheet's Visit volume by day: every organization stacked, or each weekday's top one -->
-                <sc-if value="{{ pRsDowOn }}" hint-placeholder-val="{{ false }}">
-                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;">
-                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Visits by organization</span><span style="font-size:12px;color:#7A839A;">{{ rsDowRange }}</span></div>
-                    <div style="display:flex;gap:6px;"><sc-for list="{{ rsDowModes }}" as="dm" hint-placeholder-count="2"><button onClick="{{ dm.go }}" style="padding:6px 12px;border:1px solid {{ dm.bd }};border-radius:999px;background:{{ dm.bg }};color:{{ dm.fg }};font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ dm.label }}</button></sc-for></div>
-                    <div style="display:flex;flex-direction:column;gap:7px;">
-                      <sc-for list="{{ rsDowRows }}" as="dr" hint-placeholder-count="7">
-                        <div style="display:flex;align-items:center;gap:8px;">
-                          <span style="width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
-                          <span style="flex:1;min-width:0;height:22px;border-radius:6px;background:#F4F6FA;display:flex;overflow:hidden;"><sc-for list="{{ dr.segs }}" as="sg" hint-placeholder-count="2"><span style="width:{{ sg.w }};height:22px;background:{{ sg.bg }};color:#fff;font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center;">{{ sg.t }}</span></sc-for></span>
-                          <span style="width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
-                        </div>
-                      </sc-for>
-                    </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:5px 12px;"><sc-for list="{{ rsDowLegend }}" as="lg" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#5B6478;"><span style="width:9px;height:9px;border-radius:3px;background:{{ lg.bg }};"></span>{{ lg.name }}</span></sc-for></div>
-                    <sc-if value="{{ rsDowPeak }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ rsDowPeak }}</span></sc-if>
                   </div>
                 </sc-if>
                 <!-- the doctor's top diagnoses by patients, as the run sheet's Clinical tab -->
@@ -1466,7 +1468,7 @@ input,textarea,button{font-family:inherit}
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                     <div style="padding:14px 15px 12px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Background</span></div>
                     <sc-if value="{{ pBgPillsOn }}" hint-placeholder-val="{{ true }}">
-                      <div style="display:flex;gap:1px;background:#E1E6F0;border-top:1px solid #E1E6F0;"><sc-for list="{{ rsPills }}" as="pl" hint-placeholder-count="3"><div style="flex:1;min-width:0;padding:11px 4px 10px;background:{{ pl.bg }};display:flex;flex-direction:column;align-items:center;gap:1px;"><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.15;color:{{ pl.fg }};">{{ pl.n }}</div><div style="font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:{{ pl.fg }};">{{ pl.unit }}</div></div></sc-for></div>
+                      <div style="display:flex;gap:1px;background:#E1E6F0;border-top:1px solid #E1E6F0;"><sc-for list="{{ pBgPills }}" as="pl" hint-placeholder-count="3"><div style="flex:1;min-width:0;padding:11px 4px 10px;background:{{ pl.bg }};display:flex;flex-direction:column;align-items:center;gap:1px;"><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.15;color:{{ pl.fg }};">{{ pl.n }}</div><div style="font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:{{ pl.fg }};">{{ pl.unit }}</div></div></sc-for></div>
                     </sc-if>
                     <sc-if value="{{ pBgTrainedOn }}" hint-placeholder-val="{{ true }}"><div style="padding:10px 15px;display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.45;border-top:1px solid #F0F3F8;"><div style="width:68px;flex:0 0 68px;color:#7A839A;">Trained at</div><div style="flex:1;min-width:0;color:#0B1220;">{{ rsTrained }}</div></div></sc-if>
                     <sc-if value="{{ pBgPhoneOn }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 15px;display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.45;border-top:1px solid #F0F3F8;"><div style="width:68px;flex:0 0 68px;color:#7A839A;">Phone</div><button onClick="{{ rsCall }}" style="padding:0;border:0;background:none;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;">{{ rsPhone }}</button></div></sc-if>
@@ -1477,77 +1479,6 @@ input,textarea,button{font-family:inherit}
                       </div>
                       <sc-if value="{{ rsBioMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsBioMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsBioMoreLabel }}</button></sc-if>
                     </sc-if>
-                  </div>
-                </sc-if>
-                <sc-if value="{{ pRsHospOn }}" hint-placeholder-val="{{ false }}">
-                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
-                      <div style="padding:14px 15px;display:flex;flex-direction:column;gap:10px;">
-                        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Most active at</span><span style="font-size:12px;color:#7A839A;">Where the visits actually land, last 12 months</span></div>
-                        <sc-for list="{{ rsHosp }}" as="hh" hint-placeholder-count="1">
-                          <div style="display:flex;flex-direction:column;gap:9px;padding-top:10px;border-top:1px solid #EEF1F7;">
-                            <span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ hh.name }}</span>
-                            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;"><sc-for list="{{ hh.fields }}" as="hf" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ hf.k }}</span><span style="font-size:13px;color:#0B1220;">{{ hf.v }}</span></div></sc-for></div>
-                          </div>
-                        </sc-for>
-                      </div>
-                      <sc-if value="{{ rsHospMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsHospMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsHospMoreLabel }}</button></sc-if>
-                    </div>
-                </sc-if>
-                <sc-if value="{{ pRsRefOn }}" hint-placeholder-val="{{ false }}">
-                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
-                  <div style="padding:14px 15px;display:flex;flex-direction:column;gap:12px;">
-                    <span style="font-size:14px;font-weight:700;color:#0B1220;">Who refers to them</span>
-                    <sc-if value="{{ rsRefSwitchOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;"><sc-for list="{{ rsRefSwitch }}" as="rw" hint-placeholder-count="2"><button onClick="{{ rw.go }}" style="padding:6px 12px;border:1px solid {{ rw.bd }};border-radius:999px;background:{{ rw.bg }};color:{{ rw.fg }};font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ rw.label }}</button></sc-for></div></sc-if>
-                    <sc-if value="{{ rsRefNone }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#7A839A;">{{ rsRefNone }}</span></sc-if>
-                    <sc-if value="{{ rsRefOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;font-size:12.5px;color:#5B6478;"><span style="font-weight:700;color:#0B1220;">{{ rsRefTotal }}</span><span>referrals in from</span><span style="font-weight:700;color:#0B1220;">{{ rsRefProviders }}</span><span>providers · by {{ rsRefKind }}</span><sc-if value="{{ rsRefCap }}" hint-placeholder-val="{{ false }}"><span style="color:#7A839A;">{{ rsRefCap }}</span></sc-if></div>
-                      <div style="display:flex;flex-direction:column;">
-                        <span style="font-size:13px;font-weight:700;color:#0B1220;padding-bottom:2px;">Top referring partners</span>
-                        <sc-for list="{{ rsRefPartners }}" as="rp" hint-placeholder-count="8">
-                          <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
-                            <div style="display:flex;align-items:flex-start;gap:8px;">
-                              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ rp.name }}</span><sc-if value="{{ rp.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ rp.sub }}</span></sc-if></div>
-                              <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rp.value }}</span>
-                            </div>
-                            <div style="height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rp.w }};height:5px;border-radius:3px;background:#2447C4;"></div></div>
-                          </div>
-                        </sc-for>
-                      </div>
-                      <sc-if value="{{ rsRefReasonsOn }}" hint-placeholder-val="{{ true }}">
-                        <div style="display:flex;flex-direction:column;">
-                          <span style="font-size:13px;font-weight:700;color:#0B1220;padding-bottom:2px;">What they're referred for</span>
-                          <sc-for list="{{ rsRefReasons }}" as="rr" hint-placeholder-count="6">
-                            <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
-                              <div style="display:flex;align-items:flex-start;gap:8px;">
-                                <div style="margin-top:2px;padding:2px 5px;border-radius:5px;background:#E7ECFA;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#22409F;">{{ rr.tag }}</span></div>
-                                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ rr.name }}</span><sc-if value="{{ rr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ rr.sub }}</span></sc-if></div>
-                                <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rr.value }}</span>
-                              </div>
-                              <div style="height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rr.w }};height:5px;border-radius:3px;background:#7616D0;"></div></div>
-                            </div>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                      <sc-if value="{{ rsRefSpecOn }}" hint-placeholder-val="{{ true }}">
-                        <div style="display:flex;flex-direction:column;">
-                          <span style="font-size:13px;font-weight:700;color:#0B1220;">Referring specialties</span>
-                          <span style="font-size:12px;color:#7A839A;padding-bottom:2px;">{{ rsRefSpecLine }}</span>
-                          <sc-for list="{{ rsRefSpec }}" as="rs2" hint-placeholder-count="6">
-                            <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
-                              <div style="display:flex;align-items:baseline;gap:8px;">
-                                <span style="width:16px;font-size:11px;color:#7A839A;">{{ rs2.rank }}</span>
-                                <span style="flex:1;min-width:0;font-size:13.5px;color:#0B1220;">{{ rs2.label }}</span>
-                                <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rs2.value }}</span>
-                                <span style="width:34px;text-align:right;font-size:12px;color:#7A839A;">{{ rs2.pct }}</span>
-                              </div>
-                              <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rs2.w }};height:5px;border-radius:3px;background:{{ rs2.bg }};"></div></div>
-                            </div>
-                          </sc-for>
-                        </div>
-                      </sc-if>
-                    </sc-if>
-                  </div>
-                  <sc-if value="{{ rsRefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsRefMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsRefMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
                 <sc-for list="{{ pPanels }}" as="panel" hint-placeholder-count="0">
@@ -10711,6 +10642,10 @@ class Component extends DCLogic {
     if (!id || !SERVICE.runSheet) return;
     const redraw = () => { if (!this._gone) this.setState({}); };
     if (!page) { SERVICE.runSheet.open(id, this.runUi(id), redraw); return; }
+    // a doctor's own page draws what the route read ahead or the device kept, and starts these reads once its own first reads have landed (the page
+    // redraws then and this runs again): they never queue ahead of the page's own reads in the five a host takes at a time
+    SERVICE.runSheet.draw?.(id, redraw);
+    if (HCPS[id]?.profileReading) return;
     SERVICE.runSheet.open(id, { ...this.runUi(id), tab:'overview' }, redraw);
     SERVICE.runSheet.open(id, { ...this.runUi(id), tab:'clinical' }, redraw);
   }
@@ -11254,6 +11189,63 @@ class Component extends DCLogic {
     return { open, on:hidden, label:open ? 'Show less' : 'Show more',
       go:() => this.setState(st => ({ cardState:{ ...(st.cardState || {}), [key]:!(st.cardState || {})[key] } })) };
   }
+  // A Field Pro doctor's page reads the run sheet too (`o.R`, when `o.rs`). Where a card it brings would say what a card of the page says, the figures go into
+  // that card and the copy is not drawn, so the page says each thing once and keeps every field: the run sheet's hospitals join Where they operate, its
+  // referral reasons and specialties join Referral network, its payment records count joins Industry payments. `o.days`: Visit volume by day carries the
+  // weekday figures, so the Weekdays card leaves; `o.contact`: the labels the Contact card shows, whose Email and Phone leave Primary information.
+  pagePanels(panels, o) {
+    const R = o.rs ? o.R || {} : {}, DOT = ' \u00b7 ', norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    let out = (panels || []).filter(p => !(o.days && p.id === 'weekdays'));
+    const shown = (o.contact || []).map(l => String(l).toLowerCase());
+    if (shown.length) out = out.map(p => p.id === 'info' ? { ...p, rows:(p.rows || []).filter(r => !shown.includes(String(r.label).replace(/s$/i, '').toLowerCase())) } : p);
+    if (R.rsPayRecords != null) {
+      const n = Number(R.rsPayRecords);
+      out = out.map(p => p.id === 'payments' ? { ...p, detail:[p.detail, n.toLocaleString('en-US') + ' payment record' + (n === 1 ? '' : 's')].filter(Boolean).join(DOT) } : p);
+    }
+    const hosp = R.rsHospAll || [];
+    if (hosp.length) {
+      const home = norm(((out.find(p => p.id === 'hospital') || {}).rows || [])[0]?.label);
+      const field = (h, k) => (h.fields.find(f => f.k === k) || {}).v || '-', real = v => v && v !== '-';
+      // the primary hospital's own type, system and latest year are in its card; every other facility says them here
+      const facts = h => norm(h.name) === home ? [] : [field(h, 'Org type'), field(h, 'Parent org'), real(field(h, 'Latest year')) ? 'latest ' + field(h, 'Latest year') : ''];
+      const visits = h => real(field(h, 'Total visits')) ? field(h, 'Total visits') : '';
+      const line = (h, last) => [...facts(h), ...last].filter(real).join(DOT);
+      const sites = out.find(p => p.id === 'sites'), known = new Set((sites?.rows || []).map(r => norm(r.label)));
+      const rows = (sites?.rows || []).map(r => {
+        const h = hosp.find(x => norm(x.name) === norm(r.label));
+        const add = h ? line(h, [visits(h) ? visits(h) + ' visits, last 12 months' : '']) : '';
+        return add ? { ...r, detail:[r.detail, add].filter(Boolean).join(DOT) } : r;
+      });
+      const more = hosp.filter(h => !known.has(norm(h.name))).map(h => ({ label:h.name, value:visits(h) || '\u2014', detail:line(h, ['last 12 months']) }));
+      const merged = { ...(sites || { id:'sites', title:'Where they operate', detail:'visits at each facility \u00b7 last 12 months' }), rows:[...rows, ...more] };
+      if (sites) out = out.map(p => p.id === 'sites' ? merged : p);
+      else { const at = out.findIndex(p => p.id === 'referrals' || p.id === 'leaving'); out = at < 0 ? [...out, merged] : [...out.slice(0, at), merged, ...out.slice(at)]; }
+    }
+    const all = R.rsRefAll;
+    if (all && (R.rsRefOn || R.rsRefNone)) {
+      const ref = out.find(p => p.id === 'referrals'), switchOn = !!R.rsRefSwitchOn && !(ref && ref.pick);
+      const view = switchOn ? ((R.rsRefSwitch || []).find(w => w.on) || {}).id : undefined;
+      const bar = r => Math.max(3, parseFloat(r.w) || 0), inbound = ((ref && ref.groups) || []).find(g => /^WHO SENDS/i.test(g.title));
+      const extra = [];
+      if (R.rsRefOn) {
+        // the run sheet's partners are the same people as the card's own list; they are drawn only when the card's list has none
+        if (!(inbound && (inbound.rows || []).length) && all.partners.length) extra.push({ title:'TOP REFERRING PARTNERS', count:'Referrals \u00b7 all years', view,
+          rows:all.partners.map(r => ({ label:r.name, value:r.value, detail:r.sub, bar:bar(r) })) });
+        if (all.reasons.length) extra.push({ title:'WHAT THEY\u2019RE REFERRED FOR', count:'Referrals \u00b7 all years', view,
+          rows:all.reasons.map(r => ({ label:r.name, value:r.value, detail:[r.tag, r.sub].filter(Boolean).join(DOT), bar:bar(r) })),
+          foot:R.rsRefTotal + ' referrals in from ' + R.rsRefProviders + ' providers \u00b7 by ' + R.rsRefKind + (R.rsRefCap ? ' ' + R.rsRefCap : '') });
+        if (all.specs.length) extra.push({ title:'REFERRING SPECIALTIES', count:'Referrals \u00b7 share', view,
+          rows:all.specs.map(r => ({ label:r.label, value:r.value + DOT + r.pct, bar:bar(r) })), foot:R.rsRefSpecLine });
+      } else extra.push({ title:'REFERRED IN, ALL YEARS', rows:[], message:R.rsRefNone, view });
+      const groups = [...((ref && ref.groups) || [])], at = groups.findIndex(g => /^WHO SENDS/i.test(g.title));
+      groups.splice(at < 0 ? groups.length : at + 1, 0, ...extra);
+      const merged = { ...(ref || { id:'referrals', title:'Referral network', detail:'who sends them work \u00b7 all years' }), groups,
+        pick:(ref && ref.pick) || (switchOn ? R.rsRefSwitch.map(w => ({ id:w.id, label:w.label, on:w.on, go:w.go })) : undefined) };
+      if (ref) out = out.map(p => p.id === 'referrals' ? merged : p);
+      else { const next = out.findIndex(p => p.id === 'leaving'); out = next < 0 ? [...out, merged] : [...out.slice(0, next), merged, ...out.slice(next)]; }
+    }
+    return out;
+  }
   // A card of facts, as the website's AccountWorkspace cards: a title and its sub-line, figure tiles, rows (a name and its figure, or a label over
   // its value; a bar for a share) and groups of rows under a heading with a caption at the right. `who` names the page the card is on, so a choice
   // made on one page never carries to another. A card with `pick` shows the groups of its first choice until the rep picks another (a group's
@@ -11281,9 +11273,10 @@ class Component extends DCLogic {
     const allTiles = (panel.tiles || []).map(t => ({ s:'', ...t, fs:tileFs }));
     const tiles = cardCut(allTiles, CARD_LIMITS.tiles, open);
     const tilesTop = panel.tilesAfter ? [] : tiles, tilesBottom = panel.tilesAfter ? tiles : [];
-    const choices = panel.pick || [], chosen = choices.length ? (choices.find(o => o.id === keep[base + '|pick']) || choices[0]).id : '';
+    const choices = panel.pick || [], own = choices.some(o => o.on != null);
+    const chosen = !choices.length ? '' : own ? (choices.find(o => o.on) || choices[0]).id : (choices.find(o => o.id === keep[base + '|pick']) || choices[0]).id;
     const pickChips = choices.map(o => ({ label:o.label, bg:o.id === chosen ? '#fff' : 'transparent', fg:o.id === chosen ? '#0B1220' : '#5B6478',
-      sh:o.id === chosen ? '0 1px 2px rgba(11,18,32,.14)' : 'none', go:() => set(base + '|pick', o.id) }));
+      sh:o.id === chosen ? '0 1px 2px rgba(11,18,32,.14)' : 'none', go:o.go || (() => set(base + '|pick', o.id)) }));
     const allRows = panel.rows || [];
     // the groups on show, each on its page, and then every line the card has: its rows, and a group's heading and rows (or its one message)
     const onShow = (panel.groups || []).filter(g => !g.view || g.view === chosen).map(g => {
@@ -12706,6 +12699,8 @@ class Component extends DCLogic {
     const rsPage = scr === 'hcp' && !ins && !!SH.route && !!SERVICE.runSheet && /^\d{10}$/.test(pId || '');
     const rsOn = (onStop && !!SERVICE.runSheet && !!curId && !C.isHco && /^\d{10}$/.test(curId)) || rsPage;
     const rsId = rsPage ? pId : curId, rsWho = rsPage ? P : C;
+    // a doctor's own days of visits: when it has some, Visit volume by day is the one weekday card (daysMerge)
+    const daysList = Array.isArray(P.profileDays) ? P.profileDays : [], daysMerge = !ins && scr === 'hcp' && daysList.some(d => d.visits > 0);
     const RSV = rsOn ? SERVICE.runSheet.view(rsId, this.runUi(rsId), has(rsWho.phone) ? rsWho.phone : '', patch => this.runSet(rsId, patch), { name:rsWho.name || '', specialty:rsWho.spec || '' }, (text, done) => this.copy(text, done)) : NO_RS;
     // a pick in the menu closes it
     const rsPick = go => () => { go(); this.setState({ sheet:null }); };
@@ -13199,9 +13194,17 @@ class Component extends DCLogic {
       pDrugsOn:pSegNow === 'insight' && !!pTarget, pNoDrugs:!!pTarget && !(pTarget.drugs || []).length,
       pDrugs:(pTarget?.drugs || []).map(d => ({ label:d.name, n:'×' + d.count })),
       // Visit volume by day: one bar a weekday, the busiest darkest, the count over each bar (the run sheet's chart)
-      ...(() => { const days = Array.isArray(P.profileDays) ? P.profileDays : [], top = Math.max(0, ...days.map(d => d.visits)), peak = days.find(d => d.visits === top);
-        return { pDaysOn:scr === 'hcp' && top > 0, pDaysPeak:peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' : '',
-          pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:d.visits === top ? '#2447C4' : '#B9C8F2' })) }; })(),
+      ...(() => { const days = daysList, top = Math.max(0, ...days.map(d => d.visits)), peak = days.find(d => d.visits === top);
+        // on a Field Pro page the Weekdays card's figures (each day's share, the heaviest day with its organization, the quietest) and the run sheet's split by
+        // organization are this card's too: Total, or the visits of each day split by organization
+        const wk = daysMerge ? (P.profilePanels || []).find(p => p.id === 'weekdays') : null, R = RSV, orgs = rsPage && !!R.rsDowOn, modeKey = 'hcp:' + pId + '|dayMode';
+        const org = orgs && (s.cardState || {})[modeKey] === 'org', setMode = v => this.setState(st => ({ cardState:{ ...(st.cardState || {}), [modeKey]:v } }));
+        const shares = Object.fromEntries((wk?.rows || []).map(r => [String(r.label).slice(0, 3).toLowerCase(), String(r.value).split(' \u00b7 ')[1] || '']));
+        const chip = (label, on, go) => ({ label, go, bg:on ? '#E7ECFA' : '#fff', fg:on ? '#2447C4' : '#5B6478', bd:on ? '#2447C4' : '#D7DEEC' });
+        return { pDaysOn:scr === 'hcp' && top > 0, pDaysTotalOn:!org, pDaysOrgOn:org, pDayModesOn:orgs, pDaysRange:org ? R.rsDowRange : wk?.detail || '',
+          pDayModes:orgs ? [chip('Total', !org, () => setMode('total')), ...(R.rsDowModes || []).map(m => chip(m.label, org && !!m.on, () => { m.go(); setMode('org'); }))] : [],
+          pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' : ''),
+          pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:d.visits === top ? '#2447C4' : '#B9C8F2' })) }; })(),
       pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
         const dxMore = this.moreOf('hcp:' + pId + '|dx|more', cardHidden(rows, CARD_LIMITS.lines)), dxCut = dxMore.on && !dxMore.open;
@@ -13211,9 +13214,11 @@ class Component extends DCLogic {
       // What the run sheet reads of a Field Pro doctor, on the doctor's own page (RSV is that read; a card draws once it has data, so a doctor with none shows none)
       ...(() => { const R = RSV, digits = v => String(v ?? '').replace(/\D/g, ''), known = [...(P.profilePhones || []), P.phone].map(digits).filter(Boolean),
           phoneNew = rsPage && !!R.rsPhone && !known.includes(digits(R.rsPhone)), clin = rsPage ? (R.rsCards || []).filter(c => c.key !== 'dx' && c.listOn) : [];
+        // the payment records count moves into Industry payments when that card is on the page; the pill goes with it
+        const payShown = (P.profilePanels || []).some(p => p.id === 'payments'), pills = rsPage ? (R.rsPills || []).filter(p => !(payShown && /^payment record/.test(p.unit))) : [];
         return { pRsOn:rsPage, pBookedOn:rsPage && this.scheduleOptions(pId).length > 0 && (!!(s.booked || {})[pId] || !!R.rsBooked), pRsStale:rsPage ? R.rsStale : '',
-          pBgOn:rsPage && ((R.rsPills || []).length > 0 || !!R.rsTrained || phoneNew || !!R.rsBioOn), pBgPillsOn:rsPage && (R.rsPills || []).length > 0, pBgTrainedOn:rsPage && !!R.rsTrained, pBgPhoneOn:phoneNew,
-          pRsDowOn:rsPage && !!R.rsDowOn, pRsClin:clin, pRsClinOn:clin.length > 0, pRsHospOn:rsPage && (R.rsHosp || []).length > 0, pRsRefOn:rsPage && (!!R.rsRefOn || !!R.rsRefNone) }; })(),
+          pBgOn:rsPage && (pills.length > 0 || !!R.rsTrained || phoneNew || !!R.rsBioOn), pBgPillsOn:pills.length > 0, pBgPills:pills, pBgTrainedOn:rsPage && !!R.rsTrained, pBgPhoneOn:phoneNew,
+          pRsClin:clin, pRsClinOn:clin.length > 0 }; })(),
       // Volume: the page's year against the year before, the only two years the page reads
       ...(() => { const now = Number(String(P.profileClaims ?? '').replace(/[^0-9]/g, '')), before = Number(P.profilePrior), top = Math.max(now, before, 1),
           on = !ins && scr === 'hcp' && has(P.profileClaims) && P.profileClaims !== '…' && P.profileClaims !== '—' && P.profilePrior != null && Number.isFinite(before) && (now > 0 || before > 0);
@@ -13244,7 +13249,7 @@ class Component extends DCLogic {
       pIssuesOn:pIssueLabels.length > 0, pIssues:pIssueLabels.join(', '), pIssuesRetry:() => { P.profileIssues?.retry?.(); docMix.retry(); },
       // the website's competitive mix is the doctor page's last card, its first on Pharma
       pMix:WORKSPACE.drugAccount ? docMix.list : [], pMixEnd:WORKSPACE.drugAccount ? [] : docMix.list,
-      pPanels:(P.profilePanels || []).map(panel => this.panelView(panel, 'hcp:' + pId)),
+      pPanels:this.pagePanels(P.profilePanels || [], { rs:rsPage, R:RSV, days:daysMerge, contact:!ins && !pTarget ? pContact.map(r => r.label) : [] }).map(panel => this.panelView(panel, 'hcp:' + pId)),
       // on a target's Meetings, the website logs a meeting with no write-up; on Notes, a note. A Field Pro doctor logs a visit
       // from the "Log visit" tile alone (the website's one "＋ Log a visit"), so Activity has no second button for it
       pLogOn:pTarget ? pSegNow === 'meeting' : ins, pNoteTop:!!pTarget && pSegNow === 'note',
