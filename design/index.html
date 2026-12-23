@@ -16,6 +16,10 @@
 body{margin:0;background:#E8EBF2;-webkit-font-smoothing:antialiased;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#0B1220}
 a{color:#2447C4;text-decoration:none}a:hover{color:#1B3494}
 *::-webkit-scrollbar{width:0;height:0}
+/* a grid of tiles whose count leaves a cell empty: its last tile takes the rest of the row (data-span-last = the grid's columns) */
+[data-span-last="2"]>:last-child:nth-child(odd){grid-column:1/-1}
+[data-span-last="3"]>:last-child:nth-child(3n+1){grid-column:1/-1}
+[data-span-last="3"]>:last-child:nth-child(3n+2){grid-column:2/-1}
 input,textarea,button{font-family:inherit}
 @keyframes sheetUp{from{transform:translateY(102%)}to{transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -153,7 +157,7 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ showTargetMetrics }}" hint-placeholder-val="{{ false }}">
               <div style="background:#fff;border:1px solid #D7DEEC;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;">
                 <div style="padding:0 2px;font-size:12px;font-weight:650;color:#3C4557;">{{ fpMetricsScope }}</div>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
+                <div data-span-last="2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;">
                   <sc-for list="{{ fpTiles }}" as="k" hint-placeholder-count="4">
                     <div style="display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 9px;border-radius:9px;background:#F4F7FD;">
                       <span style="font-size:11px;font-weight:650;color:#5B6478;">{{ k.eb }}</span>
@@ -435,10 +439,10 @@ input,textarea,button{font-family:inherit}
             <sc-for list="{{ hcoVolSections }}" as="sec" hint-placeholder-count="1"><div style="padding:18px 18px 0;">
               <sc-if value="{{ sec.title }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom:8px;font-size:15px;font-weight:700;">{{ sec.title }}</div></sc-if>
               <sc-if value="{{ sec.message }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;color:#5B6478;font-size:13px;">{{ sec.message }}</div></sc-if>
-              <sc-if value="{{ sec.stats.length }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div style="display:grid;grid-template-columns:1fr 1fr;">
+              <sc-if value="{{ sec.stats.length }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;">
                 <sc-for list="{{ sec.stats }}" as="st" hint-placeholder-count="4">
                     <div title="{{ st.tip }}" style="padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
+                      <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
                       <sc-if value="{{ st.v }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:{{ st.c }};">{{ st.v }}<span style="font-size:14px;color:#7A839A;">{{ st.v2 }}</span></span></sc-if>
                       <sc-if value="{{ st.pipsOn }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:3px;height:23px;align-items:center;"><sc-for list="{{ st.pips }}" as="d" hint-placeholder-count="5"><span style="width:12px;height:6px;border-radius:3px;background:{{ d.bg }};"></span></sc-for></span></sc-if>
                       <span style="font-size:11.5px;color:#5B6478;">{{ st.s }}</span>
@@ -479,10 +483,10 @@ input,textarea,button{font-family:inherit}
             <sc-for list="{{ hcoDxSections }}" as="sec" hint-placeholder-count="1"><div style="padding:18px 18px 0;">
               <sc-if value="{{ sec.title }}" hint-placeholder-val="{{ true }}"><div style="margin-bottom:8px;font-size:15px;font-weight:700;">{{ sec.title }}</div></sc-if>
               <sc-if value="{{ sec.message }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 14px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;color:#5B6478;font-size:13px;">{{ sec.message }}</div></sc-if>
-              <sc-if value="{{ sec.stats.length }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div style="display:grid;grid-template-columns:1fr 1fr;">
+              <sc-if value="{{ sec.stats.length }}" hint-placeholder-val="{{ true }}"><div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;">
                 <sc-for list="{{ sec.stats }}" as="st" hint-placeholder-count="4">
                     <div title="{{ st.tip }}" style="padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
+                      <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
                       <sc-if value="{{ st.v }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:{{ st.c }};">{{ st.v }}<span style="font-size:14px;color:#7A839A;">{{ st.v2 }}</span></span></sc-if>
                       <sc-if value="{{ st.pipsOn }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:3px;height:23px;align-items:center;"><sc-for list="{{ st.pips }}" as="d" hint-placeholder-count="5"><span style="width:12px;height:6px;border-radius:3px;background:{{ d.bg }};"></span></sc-for></span></sc-if>
                       <span style="font-size:11.5px;color:#5B6478;">{{ st.s }}</span>
@@ -498,10 +502,10 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -533,10 +537,10 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.msgAfter }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 14px 12px;border-top:1px solid #F0F3F8;"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgAfter }}</span></div></sc-if>
                     <sc-if value="{{ panel.tilesBottomOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesBottom }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -555,8 +559,8 @@ input,textarea,button{font-family:inherit}
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
                       <div style="display:flex;flex-direction:column;border-top:1px solid #E6EAF2;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;background:#F7F9FC;">
-                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
-                          <span style="font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
+                          <span style="flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
+                          <span style="flex:0 0 auto;white-space:nowrap;font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
                         </div>
                         <sc-if value="{{ grp.message }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;font-size:12.5px;color:#5B6478;line-height:1.45;">{{ grp.message }}</span></sc-if>
                         <sc-for list="{{ grp.rows }}" as="row" hint-placeholder-count="2">
@@ -643,7 +647,7 @@ input,textarea,button{font-family:inherit}
                       <div style="flex:1;min-width:0;">
                         <div style="display:flex;gap:8px;align-items:flex-start;">
                           <div style="flex:1;min-width:0;font-size:13.5px;font-weight:650;line-height:1.3;">{{ d.name }}</div>
-                          <div style="width:50px;text-align:right;font-size:13px;font-weight:650;color:#0B1220;">{{ d.share }}</div>
+                          <div style="white-space:nowrap;width:50px;text-align:right;font-size:13px;font-weight:650;color:#0B1220;">{{ d.share }}</div>
                         </div>
                         <div style="font-size:12px;color:#5B6478;margin-top:2px;">{{ d.place }}</div>
                         <div style="font-size:12px;color:#0B1220;margin-top:3px;">{{ d.figures }}</div>
@@ -693,10 +697,10 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -728,10 +732,10 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.msgAfter }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 14px 12px;border-top:1px solid #F0F3F8;"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgAfter }}</span></div></sc-if>
                     <sc-if value="{{ panel.tilesBottomOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesBottom }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -750,8 +754,8 @@ input,textarea,button{font-family:inherit}
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
                       <div style="display:flex;flex-direction:column;border-top:1px solid #E6EAF2;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;background:#F7F9FC;">
-                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
-                          <span style="font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
+                          <span style="flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
+                          <span style="flex:0 0 auto;white-space:nowrap;font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
                         </div>
                         <sc-if value="{{ grp.message }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;font-size:12.5px;color:#5B6478;line-height:1.45;">{{ grp.message }}</span></sc-if>
                         <sc-for list="{{ grp.rows }}" as="row" hint-placeholder-count="2">
@@ -886,10 +890,10 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ hCapOn }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
               <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                 <div style="display:flex;flex-direction:column;gap:2px;padding:14px 14px 12px;"><span style="font-size:15px;font-weight:700;">{{ hCapTitle }}</span><sc-if value="{{ hCapSub }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ hCapSub }}</span></sc-if></div>
-                <sc-if value="{{ hCapTilesOn }}" hint-placeholder-val="{{ true }}"><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                <sc-if value="{{ hCapTilesOn }}" hint-placeholder-val="{{ true }}"><div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                   <sc-for list="{{ hCapTiles }}" as="t" hint-placeholder-count="8">
                     <div title="{{ t.tip }}" style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                      <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                       <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:{{ t.c }};overflow-wrap:anywhere;">{{ t.v }}</span>
                     </div>
                   </sc-for>
@@ -906,10 +910,10 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -941,10 +945,10 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.msgAfter }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 14px 12px;border-top:1px solid #F0F3F8;"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgAfter }}</span></div></sc-if>
                     <sc-if value="{{ panel.tilesBottomOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesBottom }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -963,8 +967,8 @@ input,textarea,button{font-family:inherit}
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
                       <div style="display:flex;flex-direction:column;border-top:1px solid #E6EAF2;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;background:#F7F9FC;">
-                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
-                          <span style="font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
+                          <span style="flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
+                          <span style="flex:0 0 auto;white-space:nowrap;font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
                         </div>
                         <sc-if value="{{ grp.message }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;font-size:12.5px;color:#5B6478;line-height:1.45;">{{ grp.message }}</span></sc-if>
                         <sc-for list="{{ grp.rows }}" as="row" hint-placeholder-count="2">
@@ -1063,7 +1067,7 @@ input,textarea,button{font-family:inherit}
                   <sc-for list="{{ pContact }}" as="c" hint-placeholder-count="2">
                     <div style="display:flex;flex-direction:column;gap:5px;">
                       <div style="display:flex;align-items:baseline;gap:10px;">
-                        <span style="width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span>
+                        <span style="white-space:nowrap;width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span>
                         <button onClick="{{ c.go }}" title="{{ c.tip }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:{{ c.fg }};cursor:pointer;text-align:left;"><span style="overflow-wrap:anywhere;">{{ c.value }}</span></button>
                         <sc-if value="{{ c.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.toggle }}" style="flex:0 0 auto;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#2447C4;cursor:pointer;white-space:nowrap;">{{ c.moreLabel }}</button></sc-if>
                       </div>
@@ -1101,10 +1105,10 @@ input,textarea,button{font-family:inherit}
             </div>
             <sc-if value="{{ pStatsTopOn }}" hint-placeholder-val="{{ true }}">
               <div style="padding:16px 18px 0;">
-                <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div style="display:grid;grid-template-columns:1fr 1fr;">
+                <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;"><div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;">
                   <sc-for list="{{ pStatTiles }}" as="st" hint-placeholder-count="4">
                     <div title="{{ st.tip }}" style="padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
+                      <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
                       <sc-if value="{{ st.v }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:{{ st.c }};">{{ st.v }}<span style="font-size:14px;color:#7A839A;">{{ st.v2 }}</span></span></sc-if>
                       <sc-if value="{{ st.pipsOn }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:3px;height:23px;align-items:center;"><sc-for list="{{ st.pips }}" as="d" hint-placeholder-count="5"><span style="width:12px;height:6px;border-radius:3px;background:{{ d.bg }};"></span></sc-for></span></sc-if>
                       <span style="font-size:11.5px;color:#5B6478;">{{ st.s }}</span>
@@ -1160,9 +1164,9 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;align-items:flex-end;gap:14px;height:118px;padding:10px 15px 12px;">
                         <sc-for list="{{ pClaimBars }}" as="cb" hint-placeholder-count="2">
                           <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:96px;">
-                            <span style="width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#0B1220;">{{ cb.n }}</span>
+                            <span style="white-space:nowrap;width:100%;text-align:center;font-size:11.5px;font-weight:700;color:#0B1220;">{{ cb.n }}</span>
                             <div style="width:100%;height:{{ cb.h }};border-radius:6px 6px 2px 2px;background:{{ cb.bg }};"></div>
-                            <span style="width:100%;text-align:center;font-size:11px;font-weight:600;color:#5B6478;">{{ cb.year }}</span>
+                            <span style="white-space:nowrap;width:100%;text-align:center;font-size:11px;font-weight:600;color:#5B6478;">{{ cb.year }}</span>
                           </div>
                         </sc-for>
                       </div>
@@ -1185,10 +1189,10 @@ input,textarea,button{font-family:inherit}
                       </div>
                     </sc-if>
                     <sc-if value="{{ pVolAllOn }}" hint-placeholder-val="{{ true }}">
-                    <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                    <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                   <sc-for list="{{ pStatTiles }}" as="st" hint-placeholder-count="4">
                     <div title="{{ st.tip }}" style="padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
+                      <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;min-height:{{ st.kh }};">{{ st.k }}</span>
                       <sc-if value="{{ st.v }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:{{ st.c }};">{{ st.v }}<span style="font-size:14px;color:#7A839A;">{{ st.v2 }}</span></span></sc-if>
                       <sc-if value="{{ st.pipsOn }}" hint-placeholder-val="{{ false }}"><span style="display:flex;gap:3px;height:23px;align-items:center;"><sc-for list="{{ st.pips }}" as="d" hint-placeholder-count="5"><span style="width:12px;height:6px;border-radius:3px;background:{{ d.bg }};"></span></sc-for></span></sc-if>
                       <span style="font-size:11.5px;color:#5B6478;">{{ st.s }}</span>
@@ -1207,11 +1211,11 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;align-items:flex-end;gap:6px;height:150px;">
                         <sc-for list="{{ pDays }}" as="pd" hint-placeholder-count="5">
                           <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:150px;">
-                            <span style="width:100%;text-align:center;font-size:10.5px;color:#5B6478;">{{ pd.n }}</span>
+                            <span style="white-space:nowrap;width:100%;text-align:center;font-size:10.5px;color:#5B6478;">{{ pd.n }}</span>
                             <div style="width:100%;height:{{ pd.h }};border-radius:6px 6px 2px 2px;background:{{ pd.bg }};"></div>
-                            <span style="width:100%;text-align:center;font-size:11px;font-weight:600;color:{{ pd.fg }};">{{ pd.day }}</span>
-                            <span style="width:100%;min-height:13px;text-align:center;font-size:10.5px;color:#7A839A;">{{ pd.share }}</span>
-                            <span style="width:100%;min-height:{{ pd.mh }};text-align:center;font-size:10px;font-weight:700;color:#B45309;">{{ pd.mark }}</span>
+                            <span style="white-space:nowrap;width:100%;text-align:center;font-size:11px;font-weight:600;color:{{ pd.fg }};">{{ pd.day }}</span>
+                            <span style="white-space:nowrap;width:100%;min-height:13px;text-align:center;font-size:10.5px;color:#7A839A;">{{ pd.share }}</span>
+                            <span style="white-space:nowrap;width:100%;min-height:{{ pd.mh }};text-align:center;font-size:10px;font-weight:700;color:#B45309;">{{ pd.mark }}</span>
                           </div>
                         </sc-for>
                       </div>
@@ -1220,9 +1224,9 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;flex-direction:column;gap:7px;">
                         <sc-for list="{{ rsDowRows }}" as="dr" hint-placeholder-count="7">
                           <div style="display:flex;align-items:center;gap:8px;">
-                            <span style="width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
+                            <span style="white-space:nowrap;width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
                             <span style="flex:1;min-width:0;height:22px;border-radius:6px;background:#F4F6FA;display:flex;overflow:hidden;"><sc-for list="{{ dr.segs }}" as="sg" hint-placeholder-count="2"><span style="width:{{ sg.w }};height:22px;background:{{ sg.bg }};color:#fff;font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center;">{{ sg.t }}</span></sc-for></span>
-                            <span style="width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
+                            <span style="white-space:nowrap;width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
                           </div>
                         </sc-for>
                       </div>
@@ -1241,8 +1245,8 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;flex-direction:column;gap:6px;padding:7px 0;border-top:1px solid #EEF1F7;">
                         <div style="display:flex;align-items:center;gap:10px;">
                           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13px;color:#0B1220;">{{ dx.label }}</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7A839A;">{{ dx.code }}</span></div>
-                          <span style="width:40px;text-align:right;font-size:12px;color:#7A839A;">{{ dx.share }}</span>
-                          <span style="width:52px;text-align:right;font-size:13px;font-weight:700;color:#0B1220;">{{ dx.n }}</span>
+                          <span style="white-space:nowrap;width:40px;text-align:right;font-size:12px;color:#7A839A;">{{ dx.share }}</span>
+                          <span style="white-space:nowrap;width:52px;text-align:right;font-size:13px;font-weight:700;color:#0B1220;">{{ dx.n }}</span>
                         </div>
                         <span style="display:flex;height:4px;border-radius:2px;overflow:hidden;background:#EEF1F7;"><span style="width:{{ dx.w }};background:#2447C4;"></span></span>
                       </div>
@@ -1260,7 +1264,7 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ cd.loading }}" hint-placeholder-val="{{ false }}"><div style="height:120px;border-radius:12px;background:#EEF1F7;"></div></sc-if>
                           <sc-if value="{{ cd.fell }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ cd.fell }}</span></sc-if>
                           <sc-if value="{{ cd.listOn }}" hint-placeholder-val="{{ true }}">
-                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
+                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;min-width:0;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="flex:0 1 auto;max-width:55%;text-align:right;font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
                           </sc-if>
                           <sc-if value="{{ cd.searchOn }}" hint-placeholder-val="{{ false }}">
                             <div style="display:flex;align-items:center;gap:8px;padding:0 11px;height:36px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
@@ -1271,9 +1275,9 @@ input,textarea,button{font-family:inherit}
                           <sc-for list="{{ cd.rows }}" as="cr" hint-placeholder-count="5">
                             <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #EEF1F7;">
                               <div style="display:flex;align-items:flex-start;gap:8px;">
-                                <span style="width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ cr.rank }}</span>
+                                <span style="white-space:nowrap;width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ cr.rank }}</span>
                                 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:14px;font-weight:500;color:#0B1220;">{{ cr.name }}</span><sc-if value="{{ cr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ cr.sub }}</span></sc-if></div>
-                                <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="font-size:14.5px;font-weight:700;color:#0B1220;">{{ cr.value }}</span><span style="font-size:12px;color:#7A839A;">{{ cr.share }}</span></div>
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="white-space:nowrap;font-size:14.5px;font-weight:700;color:#0B1220;">{{ cr.value }}</span><span style="white-space:nowrap;font-size:12px;color:#7A839A;">{{ cr.share }}</span></div>
                               </div>
                               <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ cr.w }};height:5px;border-radius:3px;background:{{ cr.bg }};"></div></div>
                             </div>
@@ -1509,10 +1513,10 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -1544,10 +1548,10 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.msgAfter }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 14px 12px;border-top:1px solid #F0F3F8;"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgAfter }}</span></div></sc-if>
                     <sc-if value="{{ panel.tilesBottomOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesBottom }}" as="t" hint-placeholder-count="2">
                           <div style="padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;border-right:1px solid #F0F3F8;border-bottom:1px solid #F0F3F8;">
-                            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ t.k }}</span>
                             <span style="font-family:'Source Serif 4',Georgia,serif;font-size:{{ t.fs }};line-height:1.15;color:#0B1220;overflow-wrap:anywhere;">{{ t.v }}</span>
                             <sc-if value="{{ t.s }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;line-height:1.35;color:#5B6478;">{{ t.s }}</span></sc-if>
                           </div>
@@ -1566,8 +1570,8 @@ input,textarea,button{font-family:inherit}
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
                       <div style="display:flex;flex-direction:column;border-top:1px solid #E6EAF2;">
                         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;background:#F7F9FC;">
-                          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
-                          <span style="font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
+                          <span style="flex:1;min-width:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ grp.title }}</span>
+                          <span style="flex:0 0 auto;white-space:nowrap;font-size:11.5px;color:#7A839A;">{{ grp.count }}</span>
                         </div>
                         <sc-if value="{{ grp.message }}" hint-placeholder-val="{{ false }}"><span style="padding:10px 14px;font-size:12.5px;color:#5B6478;line-height:1.45;">{{ grp.message }}</span></sc-if>
                         <sc-for list="{{ grp.rows }}" as="row" hint-placeholder-count="2">
@@ -1656,7 +1660,7 @@ input,textarea,button{font-family:inherit}
                     <sc-if value="{{ trkHas }}" hint-placeholder-val="{{ true }}">
                       <div style="display:flex;flex-direction:column;gap:11px;">
                         <sc-if value="{{ trkStale }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#A16207;">Couldn't refresh just now. Showing the last loaded scores.</div></sc-if>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                           <sc-for list="{{ trkGroups }}" as="g" hint-placeholder-count="2">
                             <div style="border-radius:13px;padding:10px 12px;background:{{ g.bg }};display:flex;flex-direction:column;gap:2px;">
                               <span style="font-size:11px;font-weight:650;color:{{ g.fg }};">{{ g.label }}</span>
@@ -1729,7 +1733,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ sdLoc }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#5B6478;">{{ sdLoc }}</div></sc-if>
                 <div style="font-size:12.5px;color:#7A839A;">{{ sdNpiLabel }}</div>
                 <sc-for list="{{ sdContact }}" as="c" hint-placeholder-count="1">
-                  <div style="display:flex;align-items:baseline;gap:10px;"><span style="width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span><button onClick="{{ c.go }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;">{{ c.value }}</button></div>
+                  <div style="display:flex;align-items:baseline;gap:10px;"><span style="white-space:nowrap;width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span><button onClick="{{ c.go }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;">{{ c.value }}</button></div>
                 </sc-for>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1805,7 +1809,7 @@ input,textarea,button{font-family:inherit}
             </div>
             </sc-if>
             <sc-if value="{{ pt.isTiles }}" hint-placeholder-val="{{ false }}">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">
+            <div data-span-last="2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;">
               <sc-for list="{{ pt.tiles }}" as="t" hint-placeholder-count="2">
                 <div style="border-radius:13px;padding:10px 12px;background:{{ t.bg }};border:1px solid {{ t.bd }};display:flex;flex-direction:column;gap:2px;min-width:0;">
                   <span style="font-size:11px;font-weight:650;color:{{ t.fg }};">{{ t.label }}</span>
@@ -1889,7 +1893,7 @@ input,textarea,button{font-family:inherit}
               <div style="display:flex;align-items:flex-end;gap:5px;height:{{ pt.hPx }};padding-top:14px;">
                 <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6">
                   <div title="{{ c.tip }}" aria-label="{{ c.tip }}" style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px;">
-                    <span style="position:relative;width:100%;height:12px;"><span style="position:absolute;left:50%;top:0;width:48px;margin-left:-24px;text-align:center;font-size:9.5px;line-height:12px;color:#7A839A;">{{ c.top }}</span></span>
+                    <span style="position:relative;width:100%;height:12px;"><span style="white-space:nowrap;position:absolute;left:50%;top:0;width:48px;margin-left:-24px;text-align:center;font-size:9.5px;line-height:12px;color:#7A839A;">{{ c.top }}</span></span>
                     <div style="width:100%;display:flex;flex-direction:column-reverse;">
                       <sc-for list="{{ c.segs }}" as="g" hint-placeholder-count="2"><div style="width:100%;height:{{ g.h }};background:{{ g.color }};"></div></sc-for>
                     </div>
@@ -1897,7 +1901,7 @@ input,textarea,button{font-family:inherit}
                 </sc-for>
               </div>
               <div style="display:flex;gap:5px;height:13px;">
-                <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6"><span style="flex:1 1 0;min-width:0;position:relative;"><span style="position:absolute;left:50%;top:0;width:56px;margin-left:-28px;text-align:center;font-size:10px;line-height:13px;color:#5B6478;">{{ c.label }}</span></span></sc-for>
+                <sc-for list="{{ pt.cols }}" as="c" hint-placeholder-count="6"><span style="flex:1 1 0;min-width:0;position:relative;"><span style="white-space:nowrap;position:absolute;left:50%;top:0;width:56px;margin-left:-28px;text-align:center;font-size:10px;line-height:13px;color:#5B6478;">{{ c.label }}</span></span></sc-for>
               </div>
               <sc-if value="{{ pt.hasLegend }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-wrap:wrap;gap:4px 12px;">
@@ -2025,7 +2029,7 @@ input,textarea,button{font-family:inherit}
                   <sc-if value="{{ trkHas }}" hint-placeholder-val="{{ true }}">
                     <div style="display:flex;flex-direction:column;gap:11px;">
                       <sc-if value="{{ trkStale }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#A16207;">Couldn't refresh just now. Showing the last loaded scores.</div></sc-if>
-                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                      <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                         <sc-for list="{{ trkGroups }}" as="g" hint-placeholder-count="2">
                           <div style="border-radius:13px;padding:10px 12px;background:{{ g.bg }};display:flex;flex-direction:column;gap:2px;">
                             <span style="font-size:11px;font-weight:650;color:{{ g.fg }};">{{ g.label }}</span>
@@ -2234,9 +2238,9 @@ input,textarea,button{font-family:inherit}
                 <div style="font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.32;margin-top:6px;">{{ rc.open }}</div>
                 <div style="font-size:13px;line-height:1.5;color:#3C4557;margin-top:8px;">{{ rc.brief }}</div>
               </div></sc-if>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid {{ rcStatsLine }};">
+              <div data-span-last="3" style="display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid {{ rcStatsLine }};">
                 <sc-for list="{{ rcStats }}" as="m" hint-placeholder-count="3">
-                  <div style="padding:10px 14px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ m.k }}</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-top:3px;color:{{ m.c }};">{{ m.v }}</div></div>
+                  <div style="padding:10px 14px;"><div style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ m.k }}</div><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-top:3px;color:{{ m.c }};">{{ m.v }}</div></div>
                 </sc-for>
               </div>
             </div>
@@ -2371,9 +2375,9 @@ input,textarea,button{font-family:inherit}
                         <div style="display:flex;flex-direction:column;gap:7px;">
                           <sc-for list="{{ rsDowRows }}" as="dr" hint-placeholder-count="7">
                             <div style="display:flex;align-items:center;gap:8px;">
-                              <span style="width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
+                              <span style="white-space:nowrap;width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
                               <span style="flex:1;min-width:0;height:22px;border-radius:6px;background:#F4F6FA;display:flex;overflow:hidden;"><sc-for list="{{ dr.segs }}" as="sg" hint-placeholder-count="2"><span style="width:{{ sg.w }};height:22px;background:{{ sg.bg }};color:#fff;font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center;">{{ sg.t }}</span></sc-for></span>
-                              <span style="width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
+                              <span style="white-space:nowrap;width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
                             </div>
                           </sc-for>
                         </div>
@@ -2422,7 +2426,7 @@ input,textarea,button{font-family:inherit}
                           <sc-for list="{{ mc.rows }}" as="mr" hint-placeholder-count="5">
                             <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #EEF1F7;">
                               <div style="display:flex;align-items:flex-start;gap:8px;">
-                                <span style="width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ mr.rank }}</span>
+                                <span style="white-space:nowrap;width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ mr.rank }}</span>
                                 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:14px;font-weight:500;color:#0B1220;">{{ mr.name }}</span><sc-if value="{{ mr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ mr.sub }}</span></sc-if></div>
                                 <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="font-size:14.5px;font-weight:700;color:#0B1220;">{{ mr.value }}</span><span style="font-size:12px;color:#7A839A;">{{ mr.share }}</span></div>
                               </div>
@@ -2472,7 +2476,7 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ cd.loading }}" hint-placeholder-val="{{ false }}"><div style="height:120px;border-radius:12px;background:#EEF1F7;"></div></sc-if>
                           <sc-if value="{{ cd.fell }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ cd.fell }}</span></sc-if>
                           <sc-if value="{{ cd.listOn }}" hint-placeholder-val="{{ true }}">
-                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
+                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;min-width:0;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="flex:0 1 auto;max-width:55%;text-align:right;font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
                           </sc-if>
                           <sc-if value="{{ cd.searchOn }}" hint-placeholder-val="{{ false }}">
                             <div style="display:flex;align-items:center;gap:8px;padding:0 11px;height:36px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
@@ -2483,9 +2487,9 @@ input,textarea,button{font-family:inherit}
                           <sc-for list="{{ cd.rows }}" as="cr" hint-placeholder-count="5">
                             <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #EEF1F7;">
                               <div style="display:flex;align-items:flex-start;gap:8px;">
-                                <span style="width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ cr.rank }}</span>
+                                <span style="white-space:nowrap;width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ cr.rank }}</span>
                                 <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:14px;font-weight:500;color:#0B1220;">{{ cr.name }}</span><sc-if value="{{ cr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ cr.sub }}</span></sc-if></div>
-                                <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="font-size:14.5px;font-weight:700;color:#0B1220;">{{ cr.value }}</span><span style="font-size:12px;color:#7A839A;">{{ cr.share }}</span></div>
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="white-space:nowrap;font-size:14.5px;font-weight:700;color:#0B1220;">{{ cr.value }}</span><span style="white-space:nowrap;font-size:12px;color:#7A839A;">{{ cr.share }}</span></div>
                               </div>
                               <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ cr.w }};height:5px;border-radius:3px;background:{{ cr.bg }};"></div></div>
                             </div>
@@ -2551,10 +2555,10 @@ input,textarea,button{font-family:inherit}
                           <sc-for list="{{ rsRefSpec }}" as="rs2" hint-placeholder-count="6">
                             <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
                               <div style="display:flex;align-items:baseline;gap:8px;">
-                                <span style="width:16px;font-size:11px;color:#7A839A;">{{ rs2.rank }}</span>
+                                <span style="white-space:nowrap;width:16px;font-size:11px;color:#7A839A;">{{ rs2.rank }}</span>
                                 <span style="flex:1;min-width:0;font-size:13.5px;color:#0B1220;">{{ rs2.label }}</span>
                                 <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rs2.value }}</span>
-                                <span style="width:34px;text-align:right;font-size:12px;color:#7A839A;">{{ rs2.pct }}</span>
+                                <span style="white-space:nowrap;width:34px;text-align:right;font-size:12px;color:#7A839A;">{{ rs2.pct }}</span>
                               </div>
                               <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rs2.w }};height:5px;border-radius:3px;background:{{ rs2.bg }};"></div></div>
                             </div>
@@ -2972,9 +2976,9 @@ input,textarea,button{font-family:inherit}
                         <div style="display:flex;flex-direction:column;gap:3px;">
                           <sc-if value="{{ m.stacked }}" hint-placeholder-val="{{ true }}"><span style="font-size:12.5px;color:#0B1220;">{{ m.name }}</span></sc-if>
                           <div style="display:flex;align-items:center;gap:8px;">
-                            <sc-if value="{{ m.inline }}" hint-placeholder-val="{{ false }}"><span style="flex:0 0 auto;width:84px;font-size:12.5px;color:#0B1220;">{{ m.name }}</span></sc-if>
+                            <sc-if value="{{ m.inline }}" hint-placeholder-val="{{ false }}"><span style="white-space:nowrap;flex:0 0 auto;width:84px;font-size:12.5px;color:#0B1220;">{{ m.name }}</span></sc-if>
                             <div style="flex:1;height:6px;background:#EEF1F7;border-radius:3px;overflow:hidden;"><div style="height:6px;width:{{ m.width }};background:{{ m.color }};border-radius:3px;"></div></div>
-                            <span style="font-family:'IBM Plex Mono',monospace;width:42px;text-align:right;font-size:12px;color:{{ m.color }};">{{ m.delta }}</span>
+                            <span style="white-space:nowrap;font-family:'IBM Plex Mono',monospace;width:42px;text-align:right;font-size:12px;color:{{ m.color }};">{{ m.delta }}</span>
                           </div>
                         </div>
                       </sc-for>
@@ -3126,7 +3130,7 @@ input,textarea,button{font-family:inherit}
                     <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">
                       <sc-for list="{{ myTiles }}" as="t" hint-placeholder-count="4">
                         <div style="background:#fff;border:1px solid #E1E6F0;border-radius:13px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;">
-                          <span style="font-size:11px;font-weight:500;color:#5B6478;line-height:1.25;min-height:28px;">{{ t.label }}</span>
+                          <span style="white-space:nowrap;font-size:11px;font-weight:500;color:#5B6478;line-height:1.25;">{{ t.label }}</span>
                           <span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:#0B1220;">{{ t.value }}</span>
                         </div>
                       </sc-for>
@@ -4186,7 +4190,7 @@ input,textarea,button{font-family:inherit}
                   </div>
                 </sc-if>
                 <sc-if value="{{ fullStatsOn }}" hint-placeholder-val="{{ true }}">
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                     <sc-for list="{{ fullStats }}" as="x" hint-placeholder-count="4">
                       <div style="display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid #E1E6F0;border-radius:14px;padding:10px 12px;min-width:0;">
                         <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ x.k }}</span>
@@ -4198,7 +4202,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ fullContactOn }}" hint-placeholder-val="{{ true }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                     <sc-for list="{{ fullContact }}" as="c" hint-placeholder-count="2">
-                      <button onClick="{{ c.go }}" disabled="{{ c.off }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid #F0F3F8;background:#fff;cursor:pointer;text-align:left;"><span style="font-size:11px;color:#7A839A;width:56px;">{{ c.k }}</span><span style="flex:1;min-width:0;font-size:14px;color:#2447C4;font-weight:600;white-space:nowrap;">{{ c.v }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+                      <button onClick="{{ c.go }}" disabled="{{ c.off }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid #F0F3F8;background:#fff;cursor:pointer;text-align:left;"><span style="white-space:nowrap;font-size:11px;color:#7A839A;width:56px;">{{ c.k }}</span><span style="flex:1;min-width:0;font-size:14px;color:#2447C4;font-weight:600;white-space:nowrap;">{{ c.v }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -4395,7 +4399,7 @@ input,textarea,button{font-family:inherit}
                     <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">
                       <sc-for list="{{ skTiles }}" as="t" hint-placeholder-count="4">
                         <div title="{{ t.hint }}" style="background:#fff;border:1px solid #E1E6F0;border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;">
-                          <span style="font-size:11px;font-weight:500;color:#5B6478;line-height:1.25;">{{ t.label }}</span>
+                          <span style="white-space:nowrap;font-size:11px;font-weight:500;color:#5B6478;line-height:1.25;">{{ t.label }}</span>
                           <span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;line-height:1.05;color:#0B1220;">{{ t.value }}</span>
                         </div>
                       </sc-for>
@@ -4434,13 +4438,13 @@ input,textarea,button{font-family:inherit}
                         <span style="font-size:11px;font-weight:700;letter-spacing:.06em;color:#7A839A;">Where it comes from</span>
                         <sc-for list="{{ skClasses }}" as="c" hint-placeholder-count="3">
                           <div title="{{ c.tip }}" style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#5B6478;">
-                            <span style="width:62px;">{{ c.label }}</span>
+                            <span style="white-space:nowrap;width:62px;">{{ c.label }}</span>
                             <span style="flex:1;display:flex;height:10px;border-radius:5px;overflow:hidden;background:#EEF1F7;">
                               <span style="width:{{ c.w1 }};background:#1f7a4d;"></span>
                               <span style="width:{{ c.w2 }};background:#c9a227;"></span>
                               <span style="width:{{ c.w3 }};background:#b23b2e;"></span>
                             </span>
-                            <span style="width:28px;text-align:right;">{{ c.total }}</span>
+                            <span style="white-space:nowrap;width:28px;text-align:right;">{{ c.total }}</span>
                           </div>
                         </sc-for>
                       </div>
@@ -4648,7 +4652,7 @@ input,textarea,button{font-family:inherit}
                       <div style="display:flex;flex-direction:column;gap:12px;">
                         <div style="display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
                           <span style="font-size:10.5px;font-weight:650;letter-spacing:.06em;color:#5B6478;">Detected columns</span>
-                          <sc-for list="{{ upCols }}" as="c" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:8px;"><span style="width:84px;font-size:12px;color:#5B6478;">{{ c.label }}</span><sc-if value="{{ c.found }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;font-size:12.5px;font-weight:600;color:#0B1220;">{{ c.header }}</span></sc-if><sc-if value="{{ c.missing }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-style:italic;color:#7A839A;">not found</span></sc-if></div></sc-for>
+                          <sc-for list="{{ upCols }}" as="c" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:8px;"><span style="white-space:nowrap;width:84px;font-size:12px;color:#5B6478;">{{ c.label }}</span><sc-if value="{{ c.found }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;font-size:12.5px;font-weight:600;color:#0B1220;">{{ c.header }}</span></sc-if><sc-if value="{{ c.missing }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-style:italic;color:#7A839A;">not found</span></sc-if></div></sc-for>
                         </div>
                         <sc-if value="{{ upRowsOn }}" hint-placeholder-val="{{ true }}">
                           <div style="display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid #E1E6F0;border-radius:12px;background:#fff;">
@@ -4692,7 +4696,7 @@ input,textarea,button{font-family:inherit}
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C7A4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
                           <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;"><span style="font-size:13.5px;font-weight:650;color:#0B1220;">{{ acFile }}</span><span style="font-size:12.5px;color:#5B6478;">{{ acRead }}</span></span>
                         </div>
-                        <div style="display:flex;gap:8px;"><sc-for list="{{ acStats }}" as="t" hint-placeholder-count="3"><div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#F4F6FA;"><span style="font-size:18px;font-weight:700;color:{{ t.c }};">{{ t.n }}</span><span style="font-size:11.5px;color:#5B6478;">{{ t.k }}</span></div></sc-for></div>
+                        <div style="display:flex;gap:8px;"><sc-for list="{{ acStats }}" as="t" hint-placeholder-count="3"><div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#F4F6FA;"><span style="font-size:18px;font-weight:700;color:{{ t.c }};">{{ t.n }}</span><span style="white-space:nowrap;font-size:11.5px;color:#5B6478;">{{ t.k }}</span></div></sc-for></div>
                       </div>
                     </sc-if>
                     <sc-if value="{{ acNeedOn }}" hint-placeholder-val="{{ false }}">
@@ -4861,11 +4865,11 @@ input,textarea,button{font-family:inherit}
                             </div>
                             <sc-if value="{{ insShowAdv }}" hint-placeholder-val="{{ true }}"><div>
                             <div style="display:flex;align-items:center;gap:6px;margin-top:10px;">
-                              <span style="font-size:12px;color:#5B6478;width:62px;">Advocacy</span>
+                              <span style="white-space:nowrap;font-size:12px;color:#5B6478;width:62px;">Advocacy</span>
                               <sc-for list="{{ a.scores }}" as="sc" hint-placeholder-count="5"><button onClick="{{ sc.go }}" style="width:30px;height:30px;border-radius:50%;border:1px solid {{ sc.bd }};background:{{ sc.bg }};color:{{ sc.fg }};font-size:12.5px;font-weight:700;cursor:pointer;padding:0;">{{ sc.n }}</button></sc-for>
                             </div>
                             <div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;">
-                              <span style="font-size:12px;color:#5B6478;width:62px;">Quarter</span>
+                              <span style="white-space:nowrap;font-size:12px;color:#5B6478;width:62px;">Quarter</span>
                               <sc-for list="{{ a.qtrs }}" as="q" hint-placeholder-count="5"><button onClick="{{ q.go }}" style="padding:6px 10px;border-radius:999px;border:1px solid {{ q.bd }};background:{{ q.bg }};color:{{ q.fg }};font-size:12px;font-weight:650;cursor:pointer;">{{ q.label }}</button></sc-for>
                             </div>
                             <sc-if value="{{ a.hasAdvLabel }}" hint-placeholder-val="{{ false }}"><div style="margin:6px 0 0 68px;font-size:12px;font-weight:650;color:#22409F;">{{ a.advLabel }}</div></sc-if>
@@ -5951,7 +5955,7 @@ const milesApart = (a, b) => {
   let m;
   if (onEarth(a) && onEarth(b)) m = earthMiles(a, b);
   else m = Math.hypot(parseFloat(a.x) - parseFloat(b.x), parseFloat(a.y) - parseFloat(b.y)) * (AREA.miPerPct || 0.08);
-  return (m < 10 ? Math.round(m * 10) / 10 : Math.round(m).toLocaleString('en-US')) + ' mi';
+  return (m < 10 ? Math.round(m * 10) / 10 : Math.round(m).toLocaleString('en-US')) + '\u00a0mi';
 };
 // a new territory's states, as the website's (AccountWorkspace lib/territories.ts STATE_CHOICES): every state and DC, by name
 const COV_COLOURS = ['#2447C4', '#0F766E', '#B45309', '#7C3AED', '#BE185D', '#047857', '#C2410C', '#4338CA'];
@@ -6361,7 +6365,11 @@ const wordsOf = A => A.fieldPro ? { one:'Note', many:'Notes' } : { one:'Insight'
 // one filter group in the filter sheet, for every account: its label, a figure at its side, a note above and below its options
 // one stat tile, for every account: its label, value (and a smaller second value), pips, the line under it and its tooltip
 const statTile = x => ({ v2:'', pipsOn:false, pips:[], tip:'', kh:'0px', c:x.v === '—' ? '#7A839A' : '#0B1220', ...x });
-const statTiles = list => { const tall = list.some(x => String(x.k || '').length > 19); return list.map(x => statTile({ kh:tall ? '24px' : '0px', ...x })); };
+// a tile's label is one line that shrinks to fit (white-space:nowrap), so no tile reserves a second line for it
+const statTiles = list => list.map(x => statTile({ kh:'0px', ...x }));
+// a grid of tiles with an odd count takes the first of these figures the page already reads (never an empty cell); with none to add, the grid's
+// last tile spans the row (data-span-last)
+const fillTiles = (tiles, extras) => { const more = tiles.length % 2 ? (extras || []).find(x => x && x.v != null && x.v !== '' && x.v !== '—' && x.v !== '…') : null; return more ? [...tiles, more] : tiles; };
 // Kura's advocacy, one colour by score and the five pips it fills: the Targets row's cell and the doctor's tile both draw them
 const advTone = n => n >= 4 ? '#1C7A4E' : n === 3 ? '#B7791F' : '#C0392B';
 const advPips = n => [1, 2, 3, 4, 5].map(i => n && i <= n ? advTone(n) : '#E1E6F0');
@@ -7548,7 +7556,7 @@ class Component extends DCLogic {
         return { label, bg:on ? '#fff' : 'transparent', fg:on ? '#2447C4' : '#5B6478', sh:on ? '0 1px 3px rgba(11,18,32,.12)' : 'none', go: () => this.setState({ rfTab:k, rfPage:0 }) }; }) };
     if (!acc && !doc) return out;
     const many = doc ? 'doctors' : 'hospitals', kind = acc ? 'acc' : 'doc', search = this.routeFindSearch(), read = s.rfSearch, book = this.mapBookState(kind);
-    const count = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), mi = d => (d < 10 ? Number(d.toFixed(1)) : Math.round(d)) + ' mi';
+    const count = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','), mi = d => (d < 10 ? Number(d.toFixed(1)) : Math.round(d)) + '\u00a0mi';
     const fin = () => { out.rfLinePad = out.rfMilesOn ? '2px 14px 10px' : '12px 14px 10px'; return out; };
     const failed = retrying => { out.rfRetryOn = true; out.rfRetrying = !!retrying; out.rfRetryLabel = retrying ? 'Trying again…' : 'Try again'; out.rfRetryFg = retrying ? '#7A839A' : '#2447C4';
       out.rfLine = 'The search didn’t finish.'; return fin(); };
@@ -7592,19 +7600,19 @@ class Component extends DCLogic {
     if (book === 'failed') { out.rfLine = accountsFailed; return fin(); }
     if (!read || read.key !== search.key || read.status === 'loading' || book !== 'ready') { out.rfLine = 'Finding ' + many + ' near your start…'; return fin(); }
     if (read.status === 'failed') {
-      if (/too many zip/i.test(read.error || '')) { out.rfLine = s.rfMiles + ' miles covers too many ZIP codes to search at once. Try a smaller radius.'; return fin(); }
+      if (/too many zip/i.test(read.error || '')) { out.rfLine = s.rfMiles + '\u00a0miles covers too many ZIP codes to search at once. Try a smaller radius.'; return fin(); }
       return failed(read.retrying);
     }
     // the area's busiest 200 in the group's codes, less the book's own
-    const rows = this.mapOutsideBook(read.data.rows, kind), within = 'within ' + s.rfMiles + ' miles of your start', where = doc ? 'practising ' + within : within;
+    const rows = this.mapOutsideBook(read.data.rows, kind), within = 'within ' + s.rfMiles + '\u00a0miles of your start', where = doc ? 'practising ' + within : within;
     const yr = bookYr(), capped = !!read.data.capped;
     if (!rows.length) {
       out.rfLine = capped ? 'The busiest 200 ' + many + ' in your codes ' + within + ' are all in ' + (doc ? 'your saved HCPs' : 'your list') + '. Narrow the radius to see others.'
-        : doc ? 'No doctors in your codes ' + within + ' that aren’t in your saved HCPs · ' + yr : 'No hospitals in your codes ' + within + ' that aren’t already in your list · ' + yr;
+        : doc ? 'No doctors in your codes ' + within + ' that aren’t in your saved HCPs\u00a0·\u00a0' + yr : 'No hospitals in your codes ' + within + ' that aren’t already in your list\u00a0·\u00a0' + yr;
       return fin();
     }
-    out.rfLine = capped ? 'Top ' + count(rows.length) + ' of the busiest 200 ' + many + ' in your codes ' + where + ', by volume · ' + yr
-      : count(rows.length) + ' ' + (rows.length === 1 ? many.slice(0, -1) : many) + ' ' + where + ', by volume · ' + yr;
+    out.rfLine = capped ? 'Top ' + count(rows.length) + ' of the busiest 200 ' + many + ' in your codes ' + where + ', by volume\u00a0·\u00a0' + yr
+      : count(rows.length) + ' ' + (rows.length === 1 ? many.slice(0, -1) : many) + ' ' + where + ', by volume\u00a0·\u00a0' + yr;
     if (capped) out.rfNotes = [doc ? 'Narrow the radius to see others.' : 'Narrow the radius, or type a name to search.'];
     const page = pageOf(rows.length);
     out.rfRows = rows.slice(page * TARGET_PAGE_SIZE, (page + 1) * TARGET_PAGE_SIZE).map((r, i) => {
@@ -7663,7 +7671,7 @@ class Component extends DCLogic {
     const out = { hNearOn:on, hNearTitle:'', hNearSub:'', hNearHeadOn:false, hNearHead:'', hNearRows:[], hNearPager:[], hNearMoreOn:false, hNearMoreLabel:'', hNearMoreGo:() => {}, hNearRetryOn:false, hNearRetry: () => this.loadNearby(true) };
     if (!on) return out;
     const yr = bookYr(), n = s.hNear && s.hNear.id === H.id ? s.hNear : null, count = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    out.hNearTitle = 'Opportunity inside ' + (n?.data?.miles || 50) + ' miles · ' + yr;
+    out.hNearTitle = 'Opportunity inside ' + (n?.data?.miles || 50) + '\u00a0miles\u00a0·\u00a0' + yr;
     if (!onEarth(H)) { out.hNearSub = 'This account has no saved location, so there’s no radius to search around it.'; return out; }
     if (!n || n.status === 'loading') { out.hNearSub = 'Finding the facilities around it…'; return out; }
     if (n.status === 'failed') { out.hNearSub = n.error || 'That didn’t load.'; out.hNearRetryOn = true; return out; }
@@ -7674,14 +7682,14 @@ class Component extends DCLogic {
       + (n.money === 'loading' ? ' · Loading billed charges…' : '');
     if (!rows.length) return out;
     out.hNearHeadOn = true;
-    out.hNearHead = 'FACILITIES IN THE RADIUS · BY ' + (dollars ? 'OPPORTUNITY' : 'VOLUME') + ' · ' + yr;
+    out.hNearHead = 'FACILITIES IN THE RADIUS · BY ' + (dollars ? 'OPPORTUNITY' : 'VOLUME');
     const more = this.moreOf('hco:' + H.id + '|near|more', cardHidden(rows, CARD_LIMITS.lines)), cut = more.on && !more.open;
     const pages = Math.max(1, Math.ceil(rows.length / TARGET_PAGE_SIZE)), page = cut ? 0 : Math.min(s.hNearPage || 0, pages - 1);
     Object.assign(out, { hNearMoreOn:more.on, hNearMoreLabel:more.label, hNearMoreGo:more.go });
     out.hNearRows = rows.slice(page * TARGET_PAGE_SIZE, cut ? CARD_LIMITS.lines : (page + 1) * TARGET_PAGE_SIZE).map(({ r, v }, i) => {
       const mine = !!(HCOS[r.id] && HCOS[r.id].mine);
       return { n:page * TARGET_PAGE_SIZE + i + 1, name:r.name, value:dollars ? money(v) : count(v), rkBg:mine ? '#2447C4' : '#EDF1FB', rkFg:mine ? '#fff' : '#22409F',
-        sub:[r.area, r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + ' mi'].filter(Boolean).join(' · '),
+        sub:[r.area, r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + '\u00a0mi'].filter(Boolean).join(' · '),
         open: () => { SERVICE.rememberEntity?.(r); if (HCOS[r.id]) this.go('hco', r.id); } };
     });
     out.hNearPager = cut ? [] : this.pager(page, rows.length, p => this.setState({ hNearPage:p }));
@@ -8367,8 +8375,10 @@ class Component extends DCLogic {
       ...(has(f.linkedin) ? [{ k:'LinkedIn', v:'Open profile', go: () => this.openLink(f.linkedin) }] : []),
       ...(has(f.twitter) ? [{ k:'X', v:'Open profile', go: () => this.openLink(f.twitter) }] : []),
     ];
-    const stats = [...stat('BUSIEST DAY', f.busiest), ...stat('LIGHTEST WEEKDAY', f.lightest), ...stat('PAYMENTS', f.payments),
+    const base = [...stat('BUSIEST DAY', f.busiest), ...stat('LIGHTEST WEEKDAY', f.lightest), ...stat('PAYMENTS', f.payments),
       ...stat('CLINICAL TRIALS', f.trials), ...stat('PUBLICATIONS', f.publications)];
+    // an odd count takes the number of hospitals they are at, so no cell is left empty
+    const stats = base.length % 2 && (f.hospitals || []).length > 0 ? [...base, { k:'HOSPITALS', v:String(f.hospitals.length) }] : base;
     const hosp = (f.hospitals || []).map(h => ({ name:h.name, sub:[h.system, h.place, h.phone].filter(has).join(' · '), main:!!h.main }));
     const specs = (f.specs || []).filter(x => x !== f.spec).map(label => ({ label }));
     const any = has(f.name) || contact.length || stats.length || hosp.length;
@@ -9575,14 +9585,14 @@ class Component extends DCLogic {
     if (panel === 'county') {
       const noun = hcp ? 'HCPs' : 'organizations', retry = () => this.countyRead(req), cPage = pageOf(c.page, view.rows.length), lastPage = pageOf(Infinity, view.rows.length);
       const covering = area.ids.filter(id => shown.has(id)).map(id => rows.find(r => r.id === id)).filter(Boolean);
-      panelBits = { covPanelOn:true, covPanelAria:'County data', covCountyOn:true, covCountyTitle:area.full + ', ' + area.state, covCountySub:(view.group || 'No code group selected') + ' · ' + view.year,
+      panelBits = { covPanelOn:true, covPanelAria:'County data', covCountyOn:true, covCountyTitle:area.full + ', ' + area.state, covCountySub:(cgWord(view.group) || 'No code group selected') + ' · ' + view.year,
         covCountyTerrs: [...covering.map(r => ({ dotOn:true, dot:colour(r.id), label:r.name })), ...(covering.some(r => r.reach === 'zips') ? [{ dotOn:false, dot:'', label:'Approximate ZIP coverage' }] : [])],
         covCountyNote: hcp ? 'HCPs may have several county locations. Dots show their primary practice ZIP and can appear outside this county.' : 'Organizations can have multiple sites. Their dots may show a different site outside this county.',
         covLens: [['hco', 'Organizations'], ['hcp', 'HCPs']].map(([k, label]) => ({ label, ...seg(c.lens === k), go: () => { if (c.lens !== k) this.covSet({ lens:k, page:0, reads:1, sel:null }); } })),
         covMsgs: [...(view.refreshFailed ? [msg('Live county data couldn’t refresh. Showing available results.', '#A94D1B', retry, 'Try again')] : []),
           ...(view.status === 'codes' ? [msg('Choose a code group to see county data.')] : view.status === 'loading' ? [msg('Loading ' + noun + ' in this county…')]
             : view.status === 'failed' ? [msg('County data couldn’t load.', '#C0392B', retry, 'Try again')]
-            : !view.rows.length ? [msg('No ' + noun + ' matched ' + view.group + ' here in ' + view.year + '. Saved account locations remain visible on the map.')] : [])],
+            : !view.rows.length ? [msg('No ' + noun + ' matched ' + cgWord(view.group) + ' here in ' + view.year + '. Saved account locations remain visible on the map.')] : [])],
         covRowsOn: view.rows.length > 0,
         covRows: view.rows.slice(cPage * PER, cPage * PER + PER).map(r => row(r, hcp, c.sel === r.id, { tagOn:!!r.saved, metricOn:true,
           metric: r.count != null ? n(r.count) + ' ' + (r.count === 1 ? String(view.unit).replace(/s$/, '') : view.unit) + ' · ' + view.year : 'Volume unavailable', pick: () => { pickRow(r.id); toMap(); },
@@ -10917,9 +10927,9 @@ class Component extends DCLogic {
     const meta = (...p) => p.filter(x => x && x !== '—').join(' · ');
     const finished = s.reports.filter(r => !r.busy), running = s.reports.some(r => r.busy);
     const rows = tab === 'emails' ? (jobs || []).map(j => row({ nm:j.purpose, sub:j.count, meta:meta(j.when, j.time, j.emails ? j.emails + ' emails' : ''), badge:j.badge, tone:j.tone, go: () => this.toast('Opening a batch email job isn’t connected yet') }))
-      : tab === 'shared' ? shared.map(e => row({ nm:e.name, sub:e.group, meta:meta(e.sharedBy ? 'Shared by ' + e.sharedBy : '', e.when, e.size), badge:e.missing ? 'Removed' : e.unresolved ? 'Checking…' : 'Shared', tone:e.missing || e.unresolved ? '' : 'new', op:e.missing ? .5 : 1, go: () => e.missing ? null : this.sheet('report', 's:' + e.id) }))
+      : tab === 'shared' ? shared.map(e => row({ nm:e.name, sub:cgWord(e.group), meta:meta(e.sharedBy ? 'Shared by ' + e.sharedBy : '', e.when, e.size), badge:e.missing ? 'Removed' : e.unresolved ? 'Checking…' : 'Shared', tone:e.missing || e.unresolved ? '' : 'new', op:e.missing ? .5 : 1, go: () => e.missing ? null : this.sheet('report', 's:' + e.id) }))
       : s.reports.map(r => r.busy ? row({ nm:nameOf(r), meta:'You · Usually 3–5 minutes', badge:'Generating', tone:'run', go: () => this.sheet('report', 'job') })
-        : row({ nm:nameOf(r), sub:r.group, meta:meta('You', r.when || r.date, r.size), badge:'Ready', tone:'ok', go: () => this.sheet('report', String(r.id)) }));
+        : row({ nm:nameOf(r), sub:cgWord(r.group), meta:meta('You', r.when || r.date, r.size), badge:'Ready', tone:'ok', go: () => this.sheet('report', String(r.id)) }));
     const msg = (tab === 'mine' ? (RV.loading ? 'Loading your reports…' : RV.failed ? 'Your reports could not be loaded. Try again.' : '')
       : tab === 'shared' ? (RV.loading ? 'Loading shared reports…' : RV.sharedFailed ? 'Shared reports could not be loaded. Try again.' : shared.length ? '' : 'Nobody has shared a report with you yet.') : '');
     return {
@@ -10943,7 +10953,7 @@ class Component extends DCLogic {
     const chips = !r || running ? [] : [{ t:'PDF' }, ...(r.size && r.size !== '—' ? [{ t:r.size }] : []), ...(r.seconds ? [{ t:Math.round(r.seconds / 60) + ' min', ok:true }] : []), ...(other ? [{ t:'Shared by ' + other.sharedBy }] : [])];
     return { title: running ? 'Generating report' : 'Report ready', view: {
       // as the website's drawer (ReportDrawer.tsx:47-48): the group after the name, never a lone 8-digit code
-      shReport: on && !!r, repName: name, repSubtitle: name + (r && r.group && !/^\d{8}$/.test(String(r.group).trim()) ? ' · ' + r.group : ''), repRunning: running, repDone: !!r && !running,
+      shReport: on && !!r, repName: name, repSubtitle: name + (r && r.group && !/^\d{8}$/.test(String(r.group).trim()) ? ' · ' + cgWord(r.group) : ''), repRunning: running, repDone: !!r && !running,
       repChips: chips.map(c => ({ ok:false, ...c, bg: c.ok ? '#E3F5EC' : '#EEF1F7', fg: c.ok ? '#1C7A4E' : '#5B6478' })),
       repUrlOn: !!url && !WORKSPACE.exportsLocked, repLocked: !!url && !!WORKSPACE.exportsLocked, repNoUrl: !!r && !running && !url, repOpen: () => this.exportsLocked() ? null : this.openLink(url),
       repStop: () => this.setState(st => ({ sheet:null, reports: st.reports.filter(x => !(x.busy && String(x.id) === (mine ? String(mine.id) : ''))) })),
@@ -11013,12 +11023,12 @@ class Component extends DCLogic {
     return { shLeakage:true,lrHospital:d.hospital.name || 'No hospital resolved for this HCP',lrMatched:d.hospital.matched ? 'Matched' + (d.hospital.state ? ' · ' + d.hospital.state : '') : 'Hospital from this stop',
       lrLoading:d.loading,lrError:d.error,lrEmpty:!d.loading && !d.error && !d.groups.length,lrRetry:() => this.openRunLeakage(d.key,d.hospital.name,d.hospital.state),
       lrGroupQuery:d.query || '',lrOnGroupQuery:e => this.runLeakageSet({ query:e.target.value,page:0 }),
-      lrSelected:selected ? 'Selected: ' + selected.name : '',lrGroupNone:!d.loading && !d.error && !!d.groups.length && !filtered.length,
+      lrSelected:selected ? 'Selected: ' + cgWord(selected.name) : '',lrGroupNone:!d.loading && !d.error && !!d.groups.length && !filtered.length,
       lrGroupPaged:pages > 1,lrGroupRange:filtered.length ? (page * 20 + 1) + '–' + Math.min(filtered.length,(page + 1) * 20) + ' of ' + filtered.length : '',
       lrGroupPrevOff:page === 0,lrGroupNextOff:page === pages - 1,lrGroupPrev:() => this.runLeakageSet({ page:Math.max(0,page - 1) }),lrGroupNext:() => this.runLeakageSet({ page:Math.min(pages - 1,page + 1) }),
-      lrGroups:rows.map(g => ({ label:g.name,meta:g.count + ' Dx/Px codes',bg:bg(g.id === d.group),bd:g.id === d.group ? '#2447C4' : '#D7DEEC',go:() => this.runLeakageSet({ group:g.id,error:'' }) })),
+      lrGroups:rows.map(g => ({ label:cgWord(g.name),meta:g.count + ' Dx/Px codes',bg:bg(g.id === d.group),bd:g.id === d.group ? '#2447C4' : '#D7DEEC',go:() => this.runLeakageSet({ group:g.id,error:'' }) })),
       lrTitle:d.title,lrOnTitle:e => this.runLeakageSet({ title:e.target.value,error:'' }),
-      lrRadii:[25,50,100,150,200].map(n => ({ label:n + ' mi',bg:bg(n === d.radius),bd:n === d.radius ? '#2447C4' : '#D7DEEC',go:() => this.runLeakageSet({ radius:n }) })),lrGo:() => this.runLeakageGenerate(),lrOff:d.loading || !d.group || !d.title.trim() || !d.hospital.name.trim(),lrOpacity:d.loading || !d.group ? .45 : 1 };
+      lrRadii:[25,50,100,150,200].map(n => ({ label:n + '\u00a0mi',bg:bg(n === d.radius),bd:n === d.radius ? '#2447C4' : '#D7DEEC',go:() => this.runLeakageSet({ radius:n }) })),lrGo:() => this.runLeakageGenerate(),lrOff:d.loading || !d.group || !d.title.trim() || !d.hospital.name.trim(),lrOpacity:d.loading || !d.group ? .45 : 1 };
   }
   // Field Pro's Book appointment (the website's Work step, BookMeetingPanel.tsx): a week out at ten, an hour long, the doctor's email as the guest.
   // Open invite hands the phone the prefilled calendar page inside the tap, then writes "Meeting booked" to the doctor's notes. Nothing is sent to anyone.
@@ -11217,7 +11227,19 @@ class Component extends DCLogic {
     const R = o.rs ? o.R || {} : {}, DOT = ' \u00b7 ', norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
     let out = (panels || []).filter(p => !(o.days && p.id === 'weekdays') && !(o.mix && p.id === 'mix'));
     const shown = (o.contact || []).map(l => String(l).toLowerCase());
-    if (shown.length) out = out.map(p => p.id === 'info' ? { ...p, rows:(p.rows || []).filter(r => !shown.includes(String(r.label).replace(/s$/i, '').toLowerCase())) } : p);
+    // Primary information leaves out what the header says already (the NPI, the practice location, the specialty) and what the Contact card shows;
+    // with no row left, and nothing to say about the profile, the card goes
+    const head = o.head || {}, plain = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const said = r => {
+      const k = String(r.label).replace(/s$/i, '').toLowerCase();
+      if (shown.includes(k)) return true;
+      if (k === 'npi') return !!head.npi;
+      if (k === 'practice location') return !!head.place;
+      if (k === 'specialty') return !!head.spec && String(r.value).split(' \u00b7 ').every(part => part === '\u2014' || plain(head.spec).includes(plain(part)));
+      return false;
+    };
+    out = out.map(p => p.id === 'info' ? { ...p, rows:(p.rows || []).filter(r => !said(r)) } : p)
+      .filter(p => !(p.id === 'info' && !(p.rows || []).length && (!p.message || p.message === 'Loading\u2026')));
     if (R.rsPayRecords != null) {
       const n = Number(R.rsPayRecords);
       out = out.map(p => p.id === 'payments' ? { ...p, detail:[p.detail, n.toLocaleString('en-US') + ' payment record' + (n === 1 ? '' : 's')].filter(Boolean).join(DOT) } : p);
@@ -11706,7 +11728,7 @@ class Component extends DCLogic {
   makeHco(r) {
     // the map's value is dollars only where its unit is ('$' or '$K'); a count isn't an opportunity
     const usd = OM_UNIT.acc === '$K' || OM_UNIT.acc === '$', perK = OM_UNIT.acc === '$K' ? 1000 : 1, ini = r.name.split(/[\s-]+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join('');
-    HCOS[r.id] = { id:r.id, name:r.name, ini, type:r.type, city:r.city || AREA.city, boro:r.boro || AREA.city, proc:'—', yoy:'—', share:'—', opp:usd && r.v != null ? money(r.v * perK) : '—', leak:'—', left:'—', stayed:'—', dist:r.dist != null ? r.dist + ' mi' : '', mine:false, hcps:[], oppN:usd ? (r.v || 0) * perK / 1e6 : 0, volN:0, yoyN:0, distN:r.dist ?? 0, x:r.x, y:r.y, specs:[] };
+    HCOS[r.id] = { id:r.id, name:r.name, ini, type:r.type, city:r.city || AREA.city, boro:r.boro || AREA.city, proc:'—', yoy:'—', share:'—', opp:usd && r.v != null ? money(r.v * perK) : '—', leak:'—', left:'—', stayed:'—', dist:r.dist != null ? r.dist + '\u00a0mi' : '', mine:false, hcps:[], oppN:usd ? (r.v || 0) * perK / 1e6 : 0, volN:0, yoyN:0, distN:r.dist ?? 0, x:r.x, y:r.y, specs:[] };
     return HCOS[r.id];
   }
   storeTarget(r) {
@@ -11962,7 +11984,7 @@ class Component extends DCLogic {
       omBubbles: src.map((r, i) => { const [bg, fg] = omColor(vn(r.v)); const size = Math.round(22 + Math.sqrt(vn(r.v)) * 2); const on = s.omSel === r.id || inSel(r);
         return { x:r.x, y:py(r.y), size:size + 'px', off:(-size / 2) + 'px', bg, fg, n:i + 1, sh: on ? '0 0 0 3px #0B1220, 0 6px 14px rgba(11,18,32,.3)' : '0 4px 10px rgba(11,18,32,.22)', go: () => this.setState({ omSel: r.id, omGroup:'all', omExpanded:false }) }; }),
       omKinds: [['acc','Accounts'], ['doc','Doctors']].map(([k, label]) => ({ label, short:k === 'acc' ? 'HCOs' : 'HCPs', ...segOf(s.omKind === k), go: () => this.setState({ omKind:k, omSel:null, omCity:'All cities' }) })),
-      omAreaKicker: near ? (typeOn ? Nouns + ' within ' : 'Within ') + s.omRadius + ' mi of' : typeOn ? Nouns + ' in' : 'Searching in',
+      omAreaKicker: near ? (typeOn ? Nouns + ' within ' : 'Within ') + s.omRadius + '\u00a0mi of' : typeOn ? Nouns + ' in' : 'Searching in',
       omAreaLabel: near ? startLabel : [city, stateLabel].join(' · '),
       omState: stateLabel, omStatesOn: !!s.omStatesOn && !!service, omOpenStates: () => this.setState({ omStatesOn:!s.omStatesOn }),
       omStateOpts: (service?.states || []).map(o => ({ label:o.label, ...chipOf((s.omState || AREA.mapState) === o.value),
@@ -12007,7 +12029,7 @@ class Component extends DCLogic {
       omGroups: [['all','All'], ['zip','By ' + (detail ? heatNoun[0] : 'ZIP')]].map(([k, label]) => ({ label, ...segOf(s.omGroup === k), go: () => this.setState({ omGroup:k, omSel:null }) })),
       omIsAll: s.omGroup === 'all', omIsZip: s.omGroup === 'zip',
       omRows: src.slice(omPage * TARGET_PAGE_SIZE, (omPage + 1) * TARGET_PAGE_SIZE).map((r, i) => { const [bg, fg] = omColor(vn(r.v)); const dayList = s.route, inR = dayList.includes(r.id) || (!!HCOS[r.id] && HCOS[r.id].hcps.some(x => dayList.includes(x))); const on = s.omSel === r.id;
-        return { n:omPage * TARGET_PAGE_SIZE + i + 1, bg, fg, name:r.name, meta:[r.area,r.type && !typeOn ? r.type : '',r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist).toLocaleString('en-US')) + ' mi'].filter(Boolean).join(' · '), value:fmt(r.v), rowBg: on ? '#EEF3FD' : '#fff',
+        return { n:omPage * TARGET_PAGE_SIZE + i + 1, bg, fg, name:r.name, meta:[r.area,r.type && !typeOn ? r.type : '',r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist).toLocaleString('en-US')) + '\u00a0mi'].filter(Boolean).join(' · '), value:fmt(r.v), rowBg: on ? '#EEF3FD' : '#fff',
           select: () => on ? openRow(r) : this.setState({ omSel:r.id }),
           toggle: () => { SERVICE.rememberEntity?.(r); this.addFromMap(r); }, ...addSt(inR), addAria:inR ? 'In route, ' + r.name : 'Add ' + r.name + ' to route' }; }),
       omPager: s.omGroup === 'all' ? this.pager(omPage, src.length, p => this.setState({ omPage:p, omPageKey })) : [],
@@ -12017,7 +12039,7 @@ class Component extends DCLogic {
       shRange: s.sheet === 'range',
       omModes: [['near','Near a place'], ['city','State & city']].map(([k, label]) => ({ label, ...segOf((k === 'near') === near), go: () => this.setState({ omMode:k }) })),
       omStarts: [...([AREA.centre,'My location',firstStop].includes(s.omStart) || !s.omStart ? [] : [[s.omStart, 'The account you came from']]), ...((!live || AREA.centreAt) && AREA.centre ? [[AREA.centre,'Your territory centre']] : []), ...(AREA.here ? [['My location','Using GPS']] : []), ...(firstStop ? [[firstStop,'Your first stop today']] : [])].map(([label, meta]) => { const on = startLabel === label; return { label, meta, check: on ? '✓' : '', bg: on ? '#EDF1FB' : '#fff', bd: on ? '#2447C4' : '#E1E6F0', go: () => this.setState({ omStart:label }) }; }),
-      omRadii: [10, 25, 50, 100].map(r => ({ label:r + ' mi', ...chipOf(s.omRadius === r), go: () => this.setState({ omRadius:r }) })),
+      omRadii: [10, 25, 50, 100].map(r => ({ label:r + '\u00a0mi', ...chipOf(s.omRadius === r), go: () => this.setState({ omRadius:r }) })),
       omCities: ['All cities', ...(live ? [...new Set(outside.map(r => r.city).filter(Boolean))].sort((a,b) => a.localeCompare(b)) : AREA.cities)].map(c => ({ label:c, ...chipOf(city === c), go: () => this.setState({ omCity:c,omSel:null }) })),
       omCitiesNote: live && !data && !near ? 'Cities appear after the state search.' : '',
       omApplyLabel: !live ? 'Show ' + src.length + ' ' + (src.length === 1 ? noun[0] : noun[1]) : 'Apply map filters'
@@ -12049,7 +12071,7 @@ class Component extends DCLogic {
     const driveMi = !SERVICE.routeStop ? null : routeRoad ? routeRoad.m / 1609.344
       : legMiles.length && legMiles.every(x => x === null || Number.isFinite(x)) && legMiles.some(Number.isFinite) ? legMiles.reduce((t, x) => t + (Number.isFinite(x) ? x : 0), 0) : null;
     const humanSec = sec => { const m = Math.round(sec / 60); return m < 60 ? m + ' m' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2,'0') + ' m'; };
-    const driveParts = [routeRoad ? '~' + humanSec(routeRoad.sec) : '',driveMi != null ? '≈ ' + Math.round(driveMi).toLocaleString() + ' mi of driving' : ''].filter(Boolean);
+    const driveParts = [routeRoad ? '~' + humanSec(routeRoad.sec) : '',driveMi != null ? '≈ ' + Math.round(driveMi).toLocaleString() + '\u00a0mi of driving' : ''].filter(Boolean);
     // the website's one-day check (routePlanning.ts impossibleAsOneDay, RouteView.tsx:434): more than ten hours on the road, or stops in more than two states
     const placeState = p => (String(p?.city || '').match(/,\s*([A-Za-z]{2})\s*$/) || [])[1]?.toUpperCase();
     const routeStates = new Set(routePlaces.filter(onEarth).map(placeState).filter(Boolean));
@@ -12377,7 +12399,7 @@ class Component extends DCLogic {
       return [
         charged.length ? { eb:'Leaking', n:money(charged.reduce((n, h) => n + h.leakN, 0)), k:'left ' + (WORKSPACE.leakSince ? 'since ' + WORKSPACE.leakSince : 'over all years on file') + ' · ' + measuredOf, color:'#A94D1B' }
           : { eb:'Leaking', n:'—', k:'leaving your accounts', color:'#5B6478' },
-        { eb:'Volume', n:scored.length ? vol.toLocaleString('en-US') : '—', k:String(WORKSPACE.metric || 'Procedures').toLowerCase() + ' · ' + bookY, color:'#0B1220' },
+        { eb:'Volume', n:scored.length ? vol.toLocaleString('en-US') : '—', k:String(WORKSPACE.metric || 'Procedures').toLowerCase() + '\u00a0·\u00a0' + bookY, color:'#0B1220' },
         total > 0 ? { eb:'Leakage', n:sharePct(100 * left / total), k:'left in ' + bookY + ' · ' + measuredOf, color:'#A94D1B' }
           : { eb:'Leakage', n:'—', k:'left across your book', color:'#5B6478' },
         { eb:'Trend', n:trend == null ? '—' : (trend > 0 ? '+' : '') + trend.toFixed(1) + '%', k:'volume, ' + bookY + ' vs ' + (bookY - 1), color:trend == null ? '#5B6478' : trend < 0 ? '#A94D1B' : '#1C7A4E' },
@@ -12810,7 +12832,7 @@ class Component extends DCLogic {
         tag:!v.owner || String(v.owner).toLowerCase() === hMeEmail ? 'YOU' : 'TEAM', text:v.note || v.topic || 'Note',
         meta:[v.topic || v.type, (HCPS[this.whoOf(v)[0]] || {}).name, v.date].filter(Boolean).join(' · ') })),
       ...(SH.reports ? (s.reports || []).filter(x => x.hco === H.id && !x.busy).map(r => ({ at:r.at || 0, tag:'RPT',
-        text:'Hospital Leakage Report generated' + (r.group && !/^\d{8}/.test(String(r.group)) ? ' for ' + r.group : '') + '.', meta:['Report', r.when].filter(Boolean).join(' · ') })) : []),
+        text:'Hospital Leakage Report generated' + (r.group && !/^\d{8}/.test(String(r.group)) ? ' for ' + cgWord(r.group) : '') + '.', meta:['Report', r.when].filter(Boolean).join(' · ') })) : []),
     ].sort((a, b) => b.at - a.at).slice(0, 4);
     // leakage by quarter (the website's QuarterCard): Q1 of last year to Q4 of this one, kept under left, the year before as a tick
     const hQ = H.profileQuarters, hQRows = hQ && hQ.rows ? hQ.rows : null, hQAt = (y, n) => (hQRows || []).find(x => x.year === y && x.quarter === n);
@@ -12832,11 +12854,19 @@ class Component extends DCLogic {
     const hGrowth = H.metric === 'PROCEDURES' ? H.yoy : H.profileYoy ?? H.yoy;
     // the account's own start year, as its website page writes it
     const hLeakFrom = H.profileLeak ? H.profileLeak.since : H.leakFrom, hLeakPeriod = hLeakFrom ? 'since ' + hLeakFrom : 'all years on file';
+    // an odd count of top tiles takes one more figure the page already reads (fillTiles): the year's patients, the HCPs listed here or the staffed beds
+    const hMore = WORKSPACE.drugAccount ? [] : (() => {
+      const yearRow = hYrRows.find(r => r.year === pYear), pats = yearRow ? yearRow.patients ?? (hYrUnit.toLowerCase() === 'patients' ? yearRow.count : null) : null;
+      const beds = (H.profileCapacity || []).find(t => t.k === 'STAFFED BEDS'), docs = H.profilePeopleCount || hPeople.length;
+      return [pats != null && Number.isFinite(Number(pats)) ? { k:'PATIENTS', v:Number(pats).toLocaleString('en-US'), s:'seen here \u00b7 ' + pYear, c:'#0B1220' } : null,
+        docs > 0 ? { k:'HCPS HERE', v:String(docs), s:'listed at this account', c:'#0B1220' } : null,
+        beds && has(beds.v) ? { k:'STAFFED BEDS', v:beds.v, s:'hospital capacity', c:'#0B1220' } : null];
+    })();
     const hcoStats = WORKSPACE.drugAccount ? [] : [
       { k:H.metric || WORKSPACE.metric || 'PROCEDURES',v:hVolume,s:has(hGrowth) && has(hVolume) && hVolume !== '…' ? hGrowth + ' vs ' + (pYear - 1) : String(pYear),c:'#0B1220' },
-      { k:'LEFT THE ACCOUNT',v:!has(hProfile.left) && hLeakWait ? '…' : hProfile.left,s:'all cohort codes · ' + pYear,c:'#A94D1B' },
-      { k:'OPPORTUNITY',v:H.opp === '—' && H.profileOpp ? H.profileOpp : H.opp,s:'billed charges · ' + pYear,c:'#22409F' },
-      { k:'IN-RADIUS SHARE',v:hMarketWait ? '…' : hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + ' miles',c:'#0B1220' },
+      { k:'LEFT THE ACCOUNT',v:!has(hProfile.left) && hLeakWait ? '…' : hProfile.left,s:'all cohort codes\u00a0·\u00a0' + pYear,c:'#A94D1B' },
+      { k:'OPPORTUNITY',v:H.opp === '—' && H.profileOpp ? H.profileOpp : H.opp,s:'billed charges\u00a0·\u00a0' + pYear,c:'#22409F' },
+      { k:'IN-RADIUS SHARE',v:hMarketWait ? '…' : hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + '\u00a0miles',c:'#0B1220' },
       ...(has(hProfile.leak) ? [{ k:'LEAKING $',v:hProfile.leak,s:'billed charges of cases that left · ' + hLeakPeriod,c:'#A94D1B' }] : []),
     ];
     // the book is still being read, so whether this account is a target is not known yet
@@ -12849,7 +12879,7 @@ class Component extends DCLogic {
         : H.profileFiguresFailed ? (WORKSPACE.drugAccount ? 'Account figures are temporarily unavailable.' : 'These cardiac figures couldn’t be loaded.')
           : !H.profileFigures ? 'Loading account figures…' : !H.profileFigures.length ? (WORKSPACE.drugAccount ? 'No figures available for this account.' : 'No cardiac figures for this account.') : '',
     });
-    if (hcoStats.length) hcoSections.push({ title:WORKSPACE.view === 'cardiac_sales' ? (cgWord(CODE_GROUPS[0]?.name) || 'Selected codes') : '',stats:statTiles(hcoStats),message:'' });
+    if (hcoStats.length) hcoSections.push({ title:WORKSPACE.view === 'cardiac_sales' ? (cgWord(CODE_GROUPS[0]?.name) || 'Selected codes') : '',stats:statTiles(fillTiles(hcoStats, hMore)),message:'' });
     // each card of figures opens on its first six (CARD_LIMITS) and a "Show more" below it opens the rest
     const hcoSectionsShown = hcoSections.map((sec, i) => { const more = this.moreOf('hco:' + H.id + '|stats|' + i, cardHidden(sec.stats, CARD_LIMITS.stats));
       return { ...sec, stats:cardCut(sec.stats, CARD_LIMITS.stats, more.open), moreOn:more.on, moreLabel:more.label, moreGo:more.go }; });
@@ -12879,11 +12909,26 @@ class Component extends DCLogic {
       { k:(WORKSPACE.hcpMetric || 'CLAIMS').toUpperCase(),v:or(P.profileClaims ?? (profileMetrics ? '…' : P.claims)),v2:has(profileGrowth) && P.profileClaims != null ? ' ' + profileGrowth : '',
         tip:has(P.profileClaims) ? profileGrowth + ' vs ' + (pYear - 1) : 'Not measured',
         s:['in ' + pYear,P.profilePrior != null ? P.profilePrior.toLocaleString('en-US') + ' in ' + (pYear - 1) : ''].filter(Boolean).join(' · '),c:'#0B1220',on:SH.claims },
-      { k:P.profileBusiest ? 'BUSIEST DAY' : 'LIGHTEST WEEKDAY', v:pRead(P.dayL, 'dayL'), tip:has(P.dayL) || pWait('dayL') ? '' : 'No weekday data', s:has(P.dayL) ? (P.profileBusiest ? 'most visits' : 'fewest visits') + ', all claims · ' + pYear : 'visits by weekday', c:'#22409F', on: SH.lightest },
+      { k:P.profileBusiest ? 'BUSIEST DAY' : 'LIGHTEST WEEKDAY', v:pRead(P.dayL, 'dayL'), tip:has(P.dayL) || pWait('dayL') ? '' : 'No weekday data', s:has(P.dayL) ? (P.profileBusiest ? 'most visits' : 'fewest visits') + ', all claims\u00a0·\u00a0' + pYear : 'visits by weekday', c:'#22409F', on: SH.lightest },
       { k:WORKSPACE.topCodeLabel || 'TOP CODE',v:pRead(P.top, 'top'),tip:has(P.top) || pWait('top') ? '' : 'No volume in these codes',s:P.profileTopDetail || 'their largest code in ' + pYear,c:'#0B1220',on:SH.topCode },
       { k:'REFERRED IN', v:pRead(P.ref, 'ref'), tip:has(P.ref) || pWait('ref') ? '' : 'No referral data on file', s:has(P.ref) && P.refOn ? P.refOn : 'referrals to them', c:'#0B1220', on: SH.referred }
     ]).filter(x => x.on !== false).map(statTile);
-    const pStatTiles = pTarget ? pTStats : pStats;
+    // an odd count of tiles takes one more figure the page already reads (fillTiles): an account of logged insights: a doctor with no target gets the meetings, a target the insights;
+    // a doctor on a field account, the top diagnosis, the payments, the publications or the primary hospital, whichever the page has
+    const pMore = (() => {
+      const dxRows = P.profileDx?.rows || [], dx = dxRows[0], dxSum = dxRows.reduce((t, r) => t + Number(r.count || 0), 0);
+      const panelRows = id => ((P.profilePanels || []).find(x => x.id === id) || {}).rows || [];
+      const pay = panelRows('payments').find(r => /^Total in \d{4}$/.test(r.label || '')), hosp = panelRows('hospital')[0];
+      const pub = rsPage ? (RSV.rsPills || []).find(x => /^publication/.test(x.unit)) : null;
+      const met = pId ? s.visits.filter(v => this.whoOf(v).includes(pId)).length : 0, said = pId ? this.convCount(pId) : 0;
+      return (pTarget ? [{ k:'INSIGHTS', v:said > 0 ? String(said) : '', s:said === 1 ? 'conversation logged' : 'conversations logged', c:'#22409F' }]
+        : ins ? [{ k:'MEETINGS', v:met > 0 ? String(met) : '', s:'logged with them', c:'#0B1220' }]
+        : [dx ? { k:'TOP DIAGNOSIS', v:dx.code, s:[dx.description, dxSum > 0 ? Math.round(100 * Number(dx.count || 0) / dxSum) + '% of those listed' : ''].filter(Boolean).join(' · '), c:'#0B1220' } : null,
+          pay ? { k:'PAID IN ' + pay.label.slice(-4), v:pay.value, s:'industry payments', c:'#0B1220' } : null,
+          pub ? { k:'PUBLICATIONS', v:pub.n, s:'on record', c:'#0B1220' } : null,
+          hosp ? { k:'PRIMARY HOSPITAL', v:hosp.label, s:hosp.value || 'where they work most', c:'#0B1220' } : null]).map(x => x && statTile({ tip:x.k, ...x }));
+    })();
+    const pStatTiles = fillTiles(pTarget ? pTStats : pStats, pMore);
     const pStatsMore = this.moreOf('hcp:' + pId + '|stats|more', cardHidden(pStatTiles, CARD_LIMITS.stats));
     // Volume's switch: All (the bars and the figures) or Top codes (What they do); a doctor with only one of them shows that one with no switch
     const volHasAll = volBarsOn || pStatTiles.length > 0, volTopMode = volTop && (!volHasAll || (s.cardState || {})['hcp:' + pId + '|volMode'] === 'top');
@@ -13019,7 +13064,7 @@ class Component extends DCLogic {
       // the same load problem with Try again on Route and the account and HCP pages (AccountWorkspace.tsx:1372-1397); Insights' drawer has none
       pageNotes: ins ? [] : loadNote,
       targetCount: openingTargets || exploreMode || workspaceFailed || tlist.readFailed || (savedState === 'failed' && !WORKSPACE.targetsKept) || bookEmpty ? '' : ins ? (items.length < insTotal ? items.length + ' of ' : '') + insTotal + ' ' + (insTotal === 1 ? unit[0] : unit[1]) + ' on this list'
-        : items.length.toLocaleString('en-US') + ' of ' + bookN.toLocaleString('en-US') + ' ' + (bookN === 1 ? unit[0] : unit[1]) + ' · ' + bookY,
+        : items.length.toLocaleString('en-US') + ' of ' + bookN.toLocaleString('en-US') + ' ' + (bookN === 1 ? unit[0] : unit[1]) + '\u00a0·\u00a0' + bookY,
       targetToolbarOn:ins ? !!tlist.id && !openingTargets : !exploreMode && (!bookEmpty || (!!SERVICE.removedDelete && this.removedRows().length > 0)),
       toolbarAddOn: !ins && s.scope === 'mine' && !bookEmpty,
       // Explore: Select (tick boxes, Select all on this page, the bar) and the website's ↓ Export
@@ -13046,7 +13091,7 @@ class Component extends DCLogic {
       targetFoot: exploreMode ? xFoot : ins ? '' : openingTargets ? 'Loading more…' : rangeOf(targetPage, PG, items.length) + ' ' + (items.length === 1 ? unit[0] : unit[1])
         + (s.kind === 'hcp' ? (items.length !== bookN ? ' · filtered from ' + bookN.toLocaleString('en-US') + ' target HCPs' : ' · saved target list')
           : items.length !== bookN ? ' · filtered from ' + bookN.toLocaleString('en-US') : '')
-        + (groupName ? ' · ' + cgWord(groupName) + ' · ' + bookY : '') + (ql ? ' · matching “' + s.q.trim() + '”' : ''),
+        + (groupName ? ' · ' + cgWord(groupName) + '\u00a0·\u00a0' + bookY : '') + (ql ? ' · matching “' + s.q.trim() + '”' : ''),
       fpTilesOn:fpTilesOn && !bookNone, fpTiles, fpMeasured:cgWord(groupName), fpMetricsScope:'My targets · ' + territoryName, targetMetricsOpen, showTargetMetrics:fpTilesOn && targetMetricsOpen && !bookNone,
       toggleTargetMetrics:() => this.toggleTargetMetrics(), metricsButton:chip(targetMetricsOpen), metricsChevron:targetMetricsOpen ? ICON_D.chu : ICON_D.chd,
       targetSearchOn:!!targetSearch, targetSearchItems, targetSearchGo:openSearchExplore,
@@ -13284,7 +13329,7 @@ class Component extends DCLogic {
       pIssuesOn:pIssueLabels.length > 0, pIssues:pIssueLabels.join(', '), pIssuesRetry:() => { P.profileIssues?.retry?.(); docMix.retry(); },
       // the website's competitive mix is the doctor page's last card, its first on Pharma
       pMix:WORKSPACE.drugAccount ? docMix.list : [], pMixEnd:WORKSPACE.drugAccount ? [] : docMix.list,
-      pPanels:this.pagePanels(P.profilePanels || [], { rs:rsPage, R:RSV, days:daysMerge, mix:volTop, contact:!ins && !pTarget ? pContact.map(r => r.label) : [] }).map(panel => this.panelView(panel, 'hcp:' + pId)),
+      pPanels:this.pagePanels(P.profilePanels || [], { rs:rsPage, R:RSV, days:daysMerge, mix:volTop, contact:!ins && !pTarget ? pContact.map(r => r.label) : [], head:{ npi:/^\d{10}$/.test(pId || ''), place:casePlace(pTarget?.place || P.profilePlace || ''), spec:pTarget ? caseSpecs(pTarget.specialty || P.spec) : caseSpec(P.spec) } }).map(panel => this.panelView(panel, 'hcp:' + pId)),
       // on a target's Meetings, the website logs a meeting with no write-up; on Notes, a note. A Field Pro doctor logs a visit
       // from the "Log visit" tile alone (the website's one "＋ Log a visit"), so Activity has no second button for it
       pLogOn:pTarget ? pSegNow === 'meeting' : ins, pNoteTop:!!pTarget && pSegNow === 'note',
@@ -13341,7 +13386,7 @@ class Component extends DCLogic {
         const ready = onEarth(from) && onEarth(g.place);
         const road = routeLegs[i];
         const miles = Number.isFinite(road) ? road : ready ? earthMiles(from,g.place) : null;
-        const dist = SERVICE.routeStop ? (road === null ? 'no road route' : miles == null ? '' : (miles < 10 ? Math.round(miles * 10) / 10 : Math.round(miles)) + (Number.isFinite(road) ? ' mi driving' : ' mi straight-line')) : milesApart(from,g.place);
+        const dist = SERVICE.routeStop ? (road === null ? 'no road route' : miles == null ? '' : (miles < 10 ? Math.round(miles * 10) / 10 : Math.round(miles)) + (Number.isFinite(road) ? '\u00a0mi driving' : '\u00a0mi straight-line')) : milesApart(from,g.place);
         const location = SERVICE.routeStop ? (g.place?.city || (g.place === undefined ? 'Finding location…' : 'Location unavailable')) : '';
         // a stop is a tile: its account's page opens from the tile and its visits extend under it (a place with no page of its own only extends);
         // each visit opens its doctor's page (or the account's) and can come off the route
@@ -13380,7 +13425,8 @@ class Component extends DCLogic {
       rcObjectiveOn: C.isHco || (ins && !!(C.iOpen || C.iBrief)), rcStatsLine: C.isHco || (ins && !!(C.iOpen || C.iBrief)) ? '#EEF1F7' : 'transparent',
       rcStats: C.isHco ? [{ k:CH.metric || WORKSPACE.metric || 'PROCEDURES', v:or(hFig.v), c:'#0B1220' }, { k:'YOY', v:or(hFig.yoy), c: hFig.down ? '#A94D1B' : '#1C7A4E' }, { k:'LEFT', v:or(leftShown(CH)), c:'#A94D1B' }]
         : ins
-        ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' }]
+        ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' },
+          ...(!A.adv && s.visits.some(v => this.whoOf(v).includes(curId)) ? [{ k:'MEETINGS', v:String(s.visits.filter(v => this.whoOf(v).includes(curId)).length), c:'#0B1220' }] : [])]
         : [{ k:WORKSPACE.hcpMetric || 'CLAIMS', v:or(cFig.claims), c:'#0B1220', on:SH.claims }, { k:'YOY', v:or(cFig.yoy), c: cFig.down ? '#A94D1B' : '#1C7A4E', on:SH.claims },
           { k:'REFERRED IN', v:or(C.ref), c:'#0B1220', on:SH.referred }].filter(x => x.on !== false),
       // End day opens the summary over the run sheet: Back returns to this stop
