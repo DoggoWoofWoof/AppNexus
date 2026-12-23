@@ -1055,6 +1055,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ pTargetLine }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;background:#EEF1F7;color:{{ pTerrFg }};">Territory · {{ pTerr }}</span></sc-if>
                 <sc-if value="{{ pInviteOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pInvite }}" aria-label="Create calendar invite" title="Create calendar invite" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8 M3 10h18 M16 19h6 M19 16v6"></path></svg>Invite</button></sc-if>
                 <sc-if value="{{ pApptOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pAppt }}" aria-label="Book appointment" title="Book appointment" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:1px solid #C9D5F5;background:#fff;color:#22409F;cursor:pointer;display:flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v2.2l1.6 1 M16 2v4 M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5 M3 10h5 M8 2v4"></path><circle cx="16" cy="16" r="6"></circle></svg>Book</button></sc-if>
+                <sc-if value="{{ pBookedOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:#E7ECFA;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22409F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:11.5px;font-weight:700;color:#22409F;">Booked</span></div></sc-if>
               </div>
               <sc-if value="{{ pContactOn }}" hint-placeholder-val="{{ false }}">
                 <div aria-label="Contact" style="display:flex;flex-direction:column;gap:7px;margin-top:12px;">
@@ -1075,6 +1076,7 @@ input,textarea,button{font-family:inherit}
             </div>
             <sc-if value="{{ pVisitSaved }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:13px;font-weight:600;color:#1F7A4D;display:flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Visit saved on the profile</div></sc-if>
             <sc-if value="{{ pStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ pStale }}</div></sc-if>
+            <sc-if value="{{ pRsStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B6478;">{{ pRsStale }}</div></sc-if>
             <sc-for list="{{ pAlertsTop }}" as="a" hint-placeholder-count="0">
               <div role="status" style="margin:12px 18px 0;background:#FDF4EE;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;">
                 <div style="font-size:13px;font-weight:650;line-height:1.4;color:#3C4557;">{{ a.head }}</div>
@@ -1127,6 +1129,25 @@ input,textarea,button{font-family:inherit}
               <div style="padding:12px 18px 0;display:flex;flex-direction:column;gap:12px;">
                 <!-- the Specialty chips on, under the bar as on the website's pages: they narrow every count on this page -->
                 <sc-if value="{{ specLineOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;padding:0;min-width:0;"><sc-if value="{{ cardLineOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openCard }}" aria-label="{{ cardAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ cardBd }};background:{{ cardBg }};color:{{ cardFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ cardText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if><sc-if value="{{ specChipOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openSpec }}" aria-label="{{ specAria }}" style="max-width:100%;padding:7px 10px;border-radius:999px;border:1px solid {{ specBd }};background:{{ specBg }};color:{{ specFg }};font-size:12px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:4px;"><span style="min-width:0;">{{ specText }}</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if></div></sc-if>
+                <sc-if value="{{ pEmailOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                    <div style="display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">EMAIL TO SEND</span>
+                      <span style="font-size:13px;line-height:1.45;color:#5B6478;">Pick what it's for, and it's written from their biography, papers, trials and focus, with no case volumes. Change anything in it, then copy it or open it in your email app.</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px;padding:0 14px 14px;">
+                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">PURPOSE</span>
+                      <span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ pEmailScope }}</span>
+                      <button onClick="{{ pEmailPick }}" aria-label="Purpose" style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid #D7DEEC;border-radius:12px;background:#F7F9FC;color:#0B1220;font-weight:650;cursor:pointer;"><span>{{ pEmailPurpose }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+                      <sc-if value="{{ pEmailPicking }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:5px;"><sc-for list="{{ pEmailPurposes }}" as="o" hint-placeholder-count="4">
+                        <button onClick="{{ o.go }}" aria-label="{{ o.label }}" style="padding:10px 12px;text-align:left;border:1px solid {{ o.bd }};border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-size:13.5px;font-weight:600;cursor:pointer;">{{ o.label }}</button>
+                      </sc-for></div></sc-if>
+                      <sc-if value="{{ pEmailIsCustom }}" hint-placeholder-val="{{ false }}"><input value="{{ pEmailCustom }}" onChange="{{ onPEmailCustom }}" maxlength="200" aria-label="Your own purpose" placeholder="e.g. Invite them to see our new robotic stapler" style="border:1px solid #D7DEEC;border-radius:12px;padding:12px;font-size:14px;background:#F7F9FC;outline:0;"></sc-if>
+                      <button onClick="{{ pEmailWrite }}" disabled="{{ pEmailWriteOff }}" title="{{ pEmailTip }}" style="padding:13px;border:0;border-radius:12px;background:{{ pEmailWriteBg }};color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Write email</button>
+                      <sc-if value="{{ pEmailWhy }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ pEmailWhy }}</div></sc-if>
+                    </div>
+                  </div>
+                </sc-if>
                 <!-- Volume: the website's figure strip, over the page's year against the year before as two bars -->
                 <sc-if value="{{ pStatsVolOn }}" hint-placeholder-val="{{ true }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
@@ -1168,20 +1189,24 @@ input,textarea,button{font-family:inherit}
                       </sc-for>
                     </div>
                     <sc-if value="{{ pDaysPeak }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ pDaysPeak }}</span></sc-if>
-                    <!-- the month, shaded by what each weekday carries: the data is one row a weekday, not a count a date, so no cell prints a figure -->
-                    <sc-if value="{{ pCalOn }}" hint-placeholder-val="{{ false }}">
-                      <div style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid #EEF1F7;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                          <button onClick="{{ pCalPrev }}" disabled="{{ pCalPrevOff }}" aria-label="Previous month" style="width:34px;height:34px;border-radius:50%;border:1px solid #D7DEEC;background:#fff;color:#3C4557;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;opacity:{{ pCalPrevOp }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
-                          <span style="font-size:14px;font-weight:650;color:#0B1220;">{{ pCalMonth }}</span>
-                          <button onClick="{{ pCalNext }}" disabled="{{ pCalNextOff }}" aria-label="Next month" style="width:34px;height:34px;border-radius:50%;border:1px solid #D7DEEC;background:#fff;color:#3C4557;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;opacity:{{ pCalNextOp }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+                  </div>
+                </sc-if>
+                <!-- the same visits split by organization, as the run sheet's Visit volume by day: every organization stacked, or each weekday's top one -->
+                <sc-if value="{{ pRsDowOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Visits by organization</span><span style="font-size:12px;color:#7A839A;">{{ rsDowRange }}</span></div>
+                    <div style="display:flex;gap:6px;"><sc-for list="{{ rsDowModes }}" as="dm" hint-placeholder-count="2"><button onClick="{{ dm.go }}" style="padding:6px 12px;border:1px solid {{ dm.bd }};border-radius:999px;background:{{ dm.bg }};color:{{ dm.fg }};font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ dm.label }}</button></sc-for></div>
+                    <div style="display:flex;flex-direction:column;gap:7px;">
+                      <sc-for list="{{ rsDowRows }}" as="dr" hint-placeholder-count="7">
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <span style="width:68px;font-size:12px;color:#5B6478;">{{ dr.day }}</span>
+                          <span style="flex:1;min-width:0;height:22px;border-radius:6px;background:#F4F6FA;display:flex;overflow:hidden;"><sc-for list="{{ dr.segs }}" as="sg" hint-placeholder-count="2"><span style="width:{{ sg.w }};height:22px;background:{{ sg.bg }};color:#fff;font-size:10.5px;font-weight:650;display:flex;align-items:center;justify-content:center;">{{ sg.t }}</span></sc-for></span>
+                          <span style="width:40px;text-align:right;font-size:12.5px;font-weight:700;color:#0B1220;">{{ dr.total }}</span>
                         </div>
-                        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;"><sc-for list="{{ pCalHead }}" as="ch" hint-placeholder-count="5"><span style="text-align:center;font-size:10.5px;color:#7A839A;">{{ ch.d }}</span></sc-for></div>
-                        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;"><sc-for list="{{ pCalCells }}" as="cc" hint-placeholder-count="20"><div style="height:36px;border-radius:8px;border:1.5px solid {{ cc.bd }};background:{{ cc.bg }};display:flex;align-items:center;justify-content:center;"><span style="font-size:11.5px;font-weight:600;color:{{ cc.fg }};">{{ cc.n }}</span></div></sc-for></div>
-                        <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#5B6478;"><span>light</span><span style="width:16px;height:10px;border-radius:3px;background:#DCE6FB;"></span><span style="width:16px;height:10px;border-radius:3px;background:#B9C8F2;"></span><span style="width:16px;height:10px;border-radius:3px;background:#7F9BE8;"></span><span style="width:16px;height:10px;border-radius:3px;background:#2447C4;"></span><span>busy</span></div>
-                        <span style="font-size:12px;color:#7A839A;">Each day is shaded by that weekday's visits.</span>
-                      </div>
-                    </sc-if>
+                      </sc-for>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px 12px;"><sc-for list="{{ rsDowLegend }}" as="lg" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:#5B6478;"><span style="width:9px;height:9px;border-radius:3px;background:{{ lg.bg }};"></span>{{ lg.name }}</span></sc-for></div>
+                    <sc-if value="{{ rsDowPeak }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#5B6478;">{{ rsDowPeak }}</span></sc-if>
                   </div>
                 </sc-if>
                 <!-- the doctor's top diagnoses by patients, as the run sheet's Clinical tab -->
@@ -1202,6 +1227,48 @@ input,textarea,button{font-family:inherit}
                     </sc-for><sc-if value="{{ pDxMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pDxMoreGo }}" style="width:100%;margin-top:2px;padding:11px 14px;border:0;border-radius:10px;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pDxMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
+                <!-- the run sheet's Clinical cards after the diagnoses: Procedure volumes, Prescribing and Payer mix (each opens to a search and pages) -->
+                <sc-for list="{{ pRsClin }}" as="cd" hint-placeholder-count="0">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                        <div style="padding:14px 15px;display:flex;flex-direction:column;gap:10px;">
+                          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">{{ cd.title }}</span><sc-if value="{{ cd.hint }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#7A839A;">{{ cd.hint }}</span></sc-if></div>
+                            <sc-if value="{{ cd.metaOn }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ cd.meta }}</span></sc-if>
+                          </div>
+                          <sc-if value="{{ cd.loading }}" hint-placeholder-val="{{ false }}"><div style="height:120px;border-radius:12px;background:#EEF1F7;"></div></sc-if>
+                          <sc-if value="{{ cd.fell }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ cd.fell }}</span></sc-if>
+                          <sc-if value="{{ cd.listOn }}" hint-placeholder-val="{{ true }}">
+                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
+                          </sc-if>
+                          <sc-if value="{{ cd.searchOn }}" hint-placeholder-val="{{ false }}">
+                            <div style="display:flex;align-items:center;gap:8px;padding:0 11px;height:36px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A839A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                              <input data-native="search" value="{{ cd.q }}" onChange="{{ cd.onQ }}" placeholder="{{ cd.ph }}" aria-label="{{ cd.ph }}" style="flex:1;min-width:0;border:0;outline:0;font-size:13px;background:transparent;color:#0B1220;">
+                            </div>
+                          </sc-if>
+                          <sc-for list="{{ cd.rows }}" as="cr" hint-placeholder-count="5">
+                            <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid #EEF1F7;">
+                              <div style="display:flex;align-items:flex-start;gap:8px;">
+                                <span style="width:16px;font-size:11px;color:#7A839A;padding-top:3px;">{{ cr.rank }}</span>
+                                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:14px;font-weight:500;color:#0B1220;">{{ cr.name }}</span><sc-if value="{{ cr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ cr.sub }}</span></sc-if></div>
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;"><span style="font-size:14.5px;font-weight:700;color:#0B1220;">{{ cr.value }}</span><span style="font-size:12px;color:#7A839A;">{{ cr.share }}</span></div>
+                              </div>
+                              <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ cr.w }};height:5px;border-radius:3px;background:{{ cr.bg }};"></div></div>
+                            </div>
+                          </sc-for>
+                          <sc-if value="{{ cd.empty }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#7A839A;">{{ cd.empty }}</span></sc-if>
+                          <sc-if value="{{ cd.footOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.45;color:#7A839A;">{{ cd.foot }}</span></sc-if>
+                          <sc-if value="{{ cd.pagerOn }}" hint-placeholder-val="{{ false }}">
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;">
+                              <button onClick="{{ cd.prev }}" disabled="{{ cd.prevOff }}" aria-label="Previous" style="width:34px;height:34px;border-radius:50%;border:1px solid #D7DEEC;background:#fff;color:#3C4557;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;opacity:{{ cd.prevOp }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+                              <span style="font-size:12.5px;color:#5B6478;">{{ cd.pageLabel }}</span>
+                              <button onClick="{{ cd.next }}" disabled="{{ cd.nextOff }}" aria-label="Next" style="width:34px;height:34px;border-radius:50%;border:1px solid #D7DEEC;background:#fff;color:#3C4557;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;opacity:{{ cd.nextOp }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+                            </div>
+                          </sc-if>
+                        </div>
+                        <sc-if value="{{ cd.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cd.more }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ cd.moreLabel }}</button></sc-if>
+                      </div>
+                </sc-for>
                 <!-- Competitors: the robotics alert, the competitive mix (the website puts it first on Pharma, last elsewhere), then the competitors' payments -->
                 <sc-for list="{{ pAlertsComp }}" as="a" hint-placeholder-count="0">
                   <div role="status" style="margin:0;background:#FDF4EE;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;">
@@ -1354,25 +1421,6 @@ input,textarea,button{font-family:inherit}
                     <sc-if value="{{ pBriefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pBriefMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pBriefMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
-                <sc-if value="{{ pEmailOn }}" hint-placeholder-val="{{ false }}">
-                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
-                    <div style="display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">EMAIL TO SEND</span>
-                      <span style="font-size:13px;line-height:1.45;color:#5B6478;">Pick what it's for, and it's written from their biography, papers, trials and focus, with no case volumes. Change anything in it, then copy it or open it in your email app.</span>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:10px;padding:0 14px 14px;">
-                      <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;color:#7A839A;">PURPOSE</span>
-                      <span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ pEmailScope }}</span>
-                      <button onClick="{{ pEmailPick }}" aria-label="Purpose" style="display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid #D7DEEC;border-radius:12px;background:#F7F9FC;color:#0B1220;font-weight:650;cursor:pointer;"><span>{{ pEmailPurpose }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
-                      <sc-if value="{{ pEmailPicking }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:5px;"><sc-for list="{{ pEmailPurposes }}" as="o" hint-placeholder-count="4">
-                        <button onClick="{{ o.go }}" aria-label="{{ o.label }}" style="padding:10px 12px;text-align:left;border:1px solid {{ o.bd }};border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-size:13.5px;font-weight:600;cursor:pointer;">{{ o.label }}</button>
-                      </sc-for></div></sc-if>
-                      <sc-if value="{{ pEmailIsCustom }}" hint-placeholder-val="{{ false }}"><input value="{{ pEmailCustom }}" onChange="{{ onPEmailCustom }}" maxlength="200" aria-label="Your own purpose" placeholder="e.g. Invite them to see our new robotic stapler" style="border:1px solid #D7DEEC;border-radius:12px;padding:12px;font-size:14px;background:#F7F9FC;outline:0;"></sc-if>
-                      <button onClick="{{ pEmailWrite }}" disabled="{{ pEmailWriteOff }}" title="{{ pEmailTip }}" style="padding:13px;border:0;border-radius:12px;background:{{ pEmailWriteBg }};color:#fff;font-size:14px;font-weight:700;cursor:pointer;">Write email</button>
-                      <sc-if value="{{ pEmailWhy }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ pEmailWhy }}</div></sc-if>
-                    </div>
-                  </div>
-                </sc-if>
                 <sc-if value="{{ pRowsOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 14px;">
@@ -1411,6 +1459,95 @@ input,textarea,button{font-family:inherit}
                   <div role="alert" style="display:flex;flex-direction:column;gap:6px;padding:11px 14px;border-radius:12px;background:#FFF6E5;border:1px solid #F3DFB1;">
                     <span style="font-size:12.5px;line-height:1.45;color:#5B4510;"><b>Some optional details could not be loaded:</b> {{ pIssues }}.</span>
                     <button onClick="{{ pIssuesRetry }}" style="align-self:flex-start;padding:0;border:0;background:none;font-size:12.5px;font-weight:700;color:#2447C4;cursor:pointer;">Try again</button>
+                  </div>
+                </sc-if>
+                <!-- the run sheet's credentials strip and biography: publications, payment records and trials, where they trained, a phone the Contact card lacks, then the biography -->
+                <sc-if value="{{ pBgOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                    <div style="padding:14px 15px 12px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Background</span></div>
+                    <sc-if value="{{ pBgPillsOn }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;gap:1px;background:#E1E6F0;border-top:1px solid #E1E6F0;"><sc-for list="{{ rsPills }}" as="pl" hint-placeholder-count="3"><div style="flex:1;min-width:0;padding:11px 4px 10px;background:{{ pl.bg }};display:flex;flex-direction:column;align-items:center;gap:1px;"><div style="font-family:'Source Serif 4',Georgia,serif;font-size:20px;line-height:1.15;color:{{ pl.fg }};">{{ pl.n }}</div><div style="font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:{{ pl.fg }};">{{ pl.unit }}</div></div></sc-for></div>
+                    </sc-if>
+                    <sc-if value="{{ pBgTrainedOn }}" hint-placeholder-val="{{ true }}"><div style="padding:10px 15px;display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.45;border-top:1px solid #F0F3F8;"><div style="width:68px;flex:0 0 68px;color:#7A839A;">Trained at</div><div style="flex:1;min-width:0;color:#0B1220;">{{ rsTrained }}</div></div></sc-if>
+                    <sc-if value="{{ pBgPhoneOn }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 15px;display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.45;border-top:1px solid #F0F3F8;"><div style="width:68px;flex:0 0 68px;color:#7A839A;">Phone</div><button onClick="{{ rsCall }}" style="padding:0;border:0;background:none;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;">{{ rsPhone }}</button></div></sc-if>
+                    <sc-if value="{{ rsBioOn }}" hint-placeholder-val="{{ true }}">
+                      <div style="padding:12px 15px 14px;border-top:1px solid #F0F3F8;display:flex;flex-direction:column;gap:9px;">
+                        <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">BIOGRAPHY</span>
+                        <sc-for list="{{ rsBio }}" as="bp" hint-placeholder-count="2"><div style="font-size:13.5px;line-height:1.55;color:#1B2333;">{{ bp.t }}</div></sc-for>
+                      </div>
+                      <sc-if value="{{ rsBioMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsBioMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsBioMoreLabel }}</button></sc-if>
+                    </sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ pRsHospOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                      <div style="padding:14px 15px;display:flex;flex-direction:column;gap:10px;">
+                        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Most active at</span><span style="font-size:12px;color:#7A839A;">Where the visits actually land, last 12 months</span></div>
+                        <sc-for list="{{ rsHosp }}" as="hh" hint-placeholder-count="1">
+                          <div style="display:flex;flex-direction:column;gap:9px;padding-top:10px;border-top:1px solid #EEF1F7;">
+                            <span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ hh.name }}</span>
+                            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;"><sc-for list="{{ hh.fields }}" as="hf" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ hf.k }}</span><span style="font-size:13px;color:#0B1220;">{{ hf.v }}</span></div></sc-for></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{ rsHospMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsHospMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsHospMoreLabel }}</button></sc-if>
+                    </div>
+                </sc-if>
+                <sc-if value="{{ pRsRefOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
+                  <div style="padding:14px 15px;display:flex;flex-direction:column;gap:12px;">
+                    <span style="font-size:14px;font-weight:700;color:#0B1220;">Who refers to them</span>
+                    <sc-if value="{{ rsRefSwitchOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;"><sc-for list="{{ rsRefSwitch }}" as="rw" hint-placeholder-count="2"><button onClick="{{ rw.go }}" style="padding:6px 12px;border:1px solid {{ rw.bd }};border-radius:999px;background:{{ rw.bg }};color:{{ rw.fg }};font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ rw.label }}</button></sc-for></div></sc-if>
+                    <sc-if value="{{ rsRefNone }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;color:#7A839A;">{{ rsRefNone }}</span></sc-if>
+                    <sc-if value="{{ rsRefOn }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;font-size:12.5px;color:#5B6478;"><span style="font-weight:700;color:#0B1220;">{{ rsRefTotal }}</span><span>referrals in from</span><span style="font-weight:700;color:#0B1220;">{{ rsRefProviders }}</span><span>providers · by {{ rsRefKind }}</span><sc-if value="{{ rsRefCap }}" hint-placeholder-val="{{ false }}"><span style="color:#7A839A;">{{ rsRefCap }}</span></sc-if></div>
+                      <div style="display:flex;flex-direction:column;">
+                        <span style="font-size:13px;font-weight:700;color:#0B1220;padding-bottom:2px;">Top referring partners</span>
+                        <sc-for list="{{ rsRefPartners }}" as="rp" hint-placeholder-count="8">
+                          <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
+                            <div style="display:flex;align-items:flex-start;gap:8px;">
+                              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ rp.name }}</span><sc-if value="{{ rp.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ rp.sub }}</span></sc-if></div>
+                              <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rp.value }}</span>
+                            </div>
+                            <div style="height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rp.w }};height:5px;border-radius:3px;background:#2447C4;"></div></div>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <sc-if value="{{ rsRefReasonsOn }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;flex-direction:column;">
+                          <span style="font-size:13px;font-weight:700;color:#0B1220;padding-bottom:2px;">What they're referred for</span>
+                          <sc-for list="{{ rsRefReasons }}" as="rr" hint-placeholder-count="6">
+                            <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
+                              <div style="display:flex;align-items:flex-start;gap:8px;">
+                                <div style="margin-top:2px;padding:2px 5px;border-radius:5px;background:#E7ECFA;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#22409F;">{{ rr.tag }}</span></div>
+                                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;"><span style="font-size:13.5px;font-weight:600;color:#0B1220;">{{ rr.name }}</span><sc-if value="{{ rr.sub }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;color:#7A839A;">{{ rr.sub }}</span></sc-if></div>
+                                <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rr.value }}</span>
+                              </div>
+                              <div style="height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rr.w }};height:5px;border-radius:3px;background:#7616D0;"></div></div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ rsRefSpecOn }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;flex-direction:column;">
+                          <span style="font-size:13px;font-weight:700;color:#0B1220;">Referring specialties</span>
+                          <span style="font-size:12px;color:#7A839A;padding-bottom:2px;">{{ rsRefSpecLine }}</span>
+                          <sc-for list="{{ rsRefSpec }}" as="rs2" hint-placeholder-count="6">
+                            <div style="display:flex;flex-direction:column;gap:5px;padding:9px 0;border-top:1px solid #EEF1F7;">
+                              <div style="display:flex;align-items:baseline;gap:8px;">
+                                <span style="width:16px;font-size:11px;color:#7A839A;">{{ rs2.rank }}</span>
+                                <span style="flex:1;min-width:0;font-size:13.5px;color:#0B1220;">{{ rs2.label }}</span>
+                                <span style="font-size:14px;font-weight:700;color:#0B1220;">{{ rs2.value }}</span>
+                                <span style="width:34px;text-align:right;font-size:12px;color:#7A839A;">{{ rs2.pct }}</span>
+                              </div>
+                              <div style="margin-left:24px;height:5px;border-radius:3px;background:#EEF1F7;"><div style="width:{{ rs2.w }};height:5px;border-radius:3px;background:{{ rs2.bg }};"></div></div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ rsRefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsRefMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsRefMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
                 <sc-for list="{{ pPanels }}" as="panel" hint-placeholder-count="0">
@@ -3457,12 +3594,35 @@ input,textarea,button{font-family:inherit}
           <div style="display:flex;flex-direction:row;gap:8px;">
             <sc-if value="{{ runBookOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runBook }}" aria-label="Schedule a visit" title="Schedule a visit" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8 M3 10h18 M16 19h6 M19 16v6"></path></svg>Schedule<sc-if value="{{ runBooked }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-if>
             <sc-if value="{{ runDirectionsOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runDirections }}" aria-label="Directions to this stop" title="Directions to this stop" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"></path></svg>Directions</button></sc-if>
+                <sc-if value="{{ runRepSheetOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runRep }}" aria-label="{{ runRepTip }}" title="{{ runRepTip }}" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z M14 2v4a2 2 0 0 0 2 2h4 M8 18v-2 M12 18v-4 M16 18v-6"></path></svg>{{ runRepLabel }}</button></sc-if>
           </div>
               <sc-if value="{{ rcObjectiveOn }}" hint-placeholder-val="{{ true }}"><div style="padding:14px 15px;border:1px solid #D9E2F6;border-radius:16px;background:linear-gradient(180deg,#F1F5FE 0%,#FFFFFF 100%);">
                 <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">OBJECTIVE FOR THIS VISIT</div>
                 <div style="font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.32;margin-top:6px;">{{ rc.open }}</div>
                 <div style="font-size:13px;line-height:1.5;color:#3C4557;margin-top:8px;">{{ rc.brief }}</div>
               </div></sc-if>
+      <sc-if value="{{ hBriefSheetOn }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px solid #D9E2F6;border-radius:16px;overflow:hidden;">
+                    <div style="display:flex;flex-direction:column;gap:7px;padding:14px 15px;background:#F1F5FE;">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <sc-if value="{{ hBriefBadge }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#fff;background:#2447C4;padding:3px 7px;border-radius:6px;display:flex;align-items:center;gap:4px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"></path></svg>{{ hBriefBadge }}</span></sc-if>
+                        <span style="font-size:12px;color:#5B6478;">{{ hBriefHead }}</span>
+                      </div>
+                      <span style="font-size:11.5px;color:#5B6478;">{{ hBriefBasis }}</span>
+                      <sc-if value="{{ hBriefMessage }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#3C4557;">{{ hBriefMessage }}</span></sc-if>
+                      <sc-if value="{{ hCanWriteBrief }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hWriteBrief }}" style="align-self:flex-start;padding:7px 0;border:0;background:transparent;font-size:13px;font-weight:700;color:#2447C4;cursor:pointer;">{{ hBriefAction }}</button></sc-if>
+                    </div>
+                    <sc-for list="{{ hBriefSections }}" as="section" hint-placeholder-count="3">
+                      <div style="display:flex;flex-direction:column;gap:8px;padding:12px 15px;border-top:1px solid #EEF1F7;">
+                        <sc-if value="{{ section.title }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5B6478;">{{ section.title }}</span></sc-if>
+                        <sc-if value="{{ section.text }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.32;color:#0B1220;">{{ section.text }}</span></sc-if>
+                        <sc-for list="{{ section.points }}" as="point" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:#1B2333;"><sc-if value="{{ point.lead }}" hint-placeholder-val="{{ true }}"><div style="font-weight:700;">{{ point.lead }}</div></sc-if><sc-if value="{{ point.text }}" hint-placeholder-val="{{ true }}"><div>{{ point.text }}</div></sc-if><sc-if value="{{ point.link }}" hint-placeholder-val="{{ false }}"><button onClick="{{ point.go }}" style="align-self:flex-start;padding:2px 0;border:0;background:transparent;font-size:12px;font-weight:650;color:#2447C4;cursor:pointer;">{{ point.link }}</button></sc-if></div></sc-for>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ hBriefMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hBriefMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hBriefMoreLabel }}</button></sc-if>
+                  </div>
+      </sc-if>
+      <sc-if value="{{ rsOn }}" hint-placeholder-val="{{ true }}">
               <div style="background:#fff;border:1px solid #D9E2F6;border-radius:16px;overflow:hidden;">
                       <div style="display:flex;flex-direction:column;gap:10px;padding:14px 15px;background:#F1F5FE;">
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -3549,6 +3709,7 @@ input,textarea,button{font-family:inherit}
                       </sc-if>
                       <sc-if value="{{ rsSayMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rsSayMore }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ rsSayMoreLabel }}</button></sc-if>
                     </div>
+      </sc-if>
           <div style="display:flex;flex-direction:row;gap:8px;">
             <button onClick="{{ runEnd }}" aria-label="End the day" title="End the day and see the summary" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;">End day</button>
           </div>
@@ -10541,10 +10702,17 @@ class Component extends DCLogic {
   loadRunSheet() {
     const s = this.state, top = s.stack[s.stack.length - 1];
     const prev = s.stack[s.stack.length - 2];
-    if (!top || (top.s !== 'run' && !(top.s === 'hcp' && prev && prev.s === 'run'))) return;
+    if (!top) return;
+    const onRoute = top.s === 'run' || (top.s === 'hcp' && prev && prev.s === 'run');
+    // a Field Pro doctor's own page reads the same sheet (Overview and Clinical) for the cards it draws
+    const page = !onRoute && top.s === 'hcp' && !!this.acct().fieldPro && s.pSeg !== 'activity';
+    if (!onRoute && !page) return;
     const [id] = this.onScreenDoc();
-    if (!id) return;
-    if (SERVICE.runSheet) SERVICE.runSheet.open(id, this.runUi(id), () => { if (!this._gone) this.setState({}); });
+    if (!id || !SERVICE.runSheet) return;
+    const redraw = () => { if (!this._gone) this.setState({}); };
+    if (!page) { SERVICE.runSheet.open(id, this.runUi(id), redraw); return; }
+    SERVICE.runSheet.open(id, { ...this.runUi(id), tab:'overview' }, redraw);
+    SERVICE.runSheet.open(id, { ...this.runUi(id), tab:'clinical' }, redraw);
   }
   // the alert banners under a doctor's name: read once per doctor by SERVICE.doctorAlerts, redrawn when the read lands
   loadAlerts() {
@@ -12534,8 +12702,11 @@ class Component extends DCLogic {
     const nextPending = runList.find(id => !s.runDone.includes(id) && !s.runSkip.includes(id));
     // the run sheet's pre-read of the doctor at this stop (the website's Work step; Field Pro, a doctor's stop). "What to say" is the website's own: the visit
     // purpose the rep picks, the data sources, and the brief written for that reason when they ask for it (SERVICE.runSheet.view's `rsSay…` values)
-    const rsOn = onStop && !!SERVICE.runSheet && !!curId && !C.isHco && /^\d{10}$/.test(curId);
-    const RSV = rsOn ? SERVICE.runSheet.view(curId, this.runUi(curId), has(C.phone) ? C.phone : '', patch => this.runSet(curId, patch), { name:C.name || '', specialty:C.spec || '' }, (text, done) => this.copy(text, done)) : NO_RS;
+    // a Field Pro doctor's own page reads the same sheet (rsPage): its credentials, biography, visits by organization, procedures, prescribing, payers, hospitals and referral reasons
+    const rsPage = scr === 'hcp' && !ins && !!SH.route && !!SERVICE.runSheet && /^\d{10}$/.test(pId || '');
+    const rsOn = (onStop && !!SERVICE.runSheet && !!curId && !C.isHco && /^\d{10}$/.test(curId)) || rsPage;
+    const rsId = rsPage ? pId : curId, rsWho = rsPage ? P : C;
+    const RSV = rsOn ? SERVICE.runSheet.view(rsId, this.runUi(rsId), has(rsWho.phone) ? rsWho.phone : '', patch => this.runSet(rsId, patch), { name:rsWho.name || '', specialty:rsWho.spec || '' }, (text, done) => this.copy(text, done)) : NO_RS;
     // a pick in the menu closes it
     const rsPick = go => () => { go(); this.setState({ sheet:null }); };
     const rsOff = on => on ? 1 : .35;
@@ -12545,7 +12716,10 @@ class Component extends DCLogic {
     // the website's Booked beside the name (WorkflowRunner.tsx:4522): a meeting booked with this doctor today, from this session or from the met index that outlives it
     const runBooked = runBookOn && (!!(s.booked || {})[curId] || !!RSV.rsBooked);
     const rrHid = C.isHco ? curId : C.hco, rrRow = (s.reports || []).find(x => x.hco === rrHid && x.busy) || (s.reports || []).find(x => x.hco === rrHid && !x.busy);
-    const runRepOn = isRun && !ins && (!!SERVICE.runLeakage || (!!SH.reports && !WORKSPACE.drugAccount && !!HCOS[rrHid] && !String(rrHid).startsWith('org:')));
+    const runRepAble = !ins && (!!SERVICE.runLeakage || (!!SH.reports && !WORKSPACE.drugAccount && !!HCOS[rrHid] && !String(rrHid).startsWith('org:')));
+    const runRepOn = isRun && runRepAble;
+    // a doctor's page opened from a stop gets the same Report in its sheet (a hospital's page has it in its action row)
+    const runRepSheetOn = fromStop && !C.isHco && runRepAble;
 
 
     const chId = s.sheet === 'choose' ? s.sheetData : activeOnly ? null : Object.keys(HCOS)[0];
@@ -13034,20 +13208,12 @@ class Component extends DCLogic {
         return { pDxShareNote:rows.length ? 'Share of the patients on the codes listed' : '', pDxMoreOn:dxMore.on, pDxMoreLabel:dxMore.label, pDxMoreGo:dxMore.go,
           pDx:(dxCut ? rows.slice(0, CARD_LIMITS.lines) : rows).map(r => ({ label:r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US'),
             share:sum > 0 ? Math.round(100 * Number(r.count || 0) / sum) + '%' : '', w:Math.max(2, Math.round(100 * Number(r.count || 0) / top)) + '%' })) }; })(),
-      // Visits by month: a calendar shaded by what the doctor's weekdays carry (one row a weekday, no count a date, so no cell prints a figure)
-      ...(() => { const days = Array.isArray(P.profileDays) ? P.profileDays : [], names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
-          byDow = new Map(days.map(d => [names.indexOf(String(d.day).slice(0, 3).toLowerCase()), Number(d.visits) || 0])), top = Math.max(0, ...byDow.values()),
-          off = Math.max(-11, Math.min(1, s.pCalM || 0)), at = new Date(), first = new Date(at.getFullYear(), at.getMonth() + off, 1), last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(),
-          shade = v => top <= 0 || !v ? ['#F4F6FA', '#7A839A'] : v / top > .75 ? ['#2447C4', '#fff'] : v / top > .5 ? ['#7F9BE8', '#0B1220'] : v / top > .25 ? ['#B9C8F2', '#0B1220'] : ['#DCE6FB', '#0B1220'],
-          cells = [];
-        for (let d = 1; d <= last; d++) { const dow = new Date(first.getFullYear(), first.getMonth(), d).getDay(); if (dow === 0 || dow === 6) continue;
-          if (!cells.length) for (let k = 1; k < dow; k++) cells.push({ n:'', bg:'transparent', fg:'#0B1220', bd:'transparent' });
-          const [bg, fg] = shade(byDow.get(dow));
-          cells.push({ n:String(d), bg, fg, bd:off === 0 && d === at.getDate() ? '#0B1220' : 'transparent' }); }
-        return { pCalOn:!ins && scr === 'hcp' && top > 0, pCalMonth:['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][first.getMonth()] + ' ' + first.getFullYear(),
-          pCalHead:['MON', 'TUE', 'WED', 'THU', 'FRI'].map(d => ({ d })), pCalCells:cells,
-          pCalPrev:() => this.setState({ pCalM:Math.max(-11, off - 1) }), pCalNext:() => this.setState({ pCalM:Math.min(1, off + 1) }),
-          pCalPrevOff:off <= -11, pCalNextOff:off >= 1, pCalPrevOp:off <= -11 ? .35 : 1, pCalNextOp:off >= 1 ? .35 : 1 }; })(),
+      // What the run sheet reads of a Field Pro doctor, on the doctor's own page (RSV is that read; a card draws once it has data, so a doctor with none shows none)
+      ...(() => { const R = RSV, digits = v => String(v ?? '').replace(/\D/g, ''), known = [...(P.profilePhones || []), P.phone].map(digits).filter(Boolean),
+          phoneNew = rsPage && !!R.rsPhone && !known.includes(digits(R.rsPhone)), clin = rsPage ? (R.rsCards || []).filter(c => c.key !== 'dx' && c.listOn) : [];
+        return { pRsOn:rsPage, pBookedOn:rsPage && this.scheduleOptions(pId).length > 0 && (!!(s.booked || {})[pId] || !!R.rsBooked), pRsStale:rsPage ? R.rsStale : '',
+          pBgOn:rsPage && ((R.rsPills || []).length > 0 || !!R.rsTrained || phoneNew || !!R.rsBioOn), pBgPillsOn:rsPage && (R.rsPills || []).length > 0, pBgTrainedOn:rsPage && !!R.rsTrained, pBgPhoneOn:phoneNew,
+          pRsDowOn:rsPage && !!R.rsDowOn, pRsClin:clin, pRsClinOn:clin.length > 0, pRsHospOn:rsPage && (R.rsHosp || []).length > 0, pRsRefOn:rsPage && (!!R.rsRefOn || !!R.rsRefNone) }; })(),
       // Volume: the page's year against the year before, the only two years the page reads
       ...(() => { const now = Number(String(P.profileClaims ?? '').replace(/[^0-9]/g, '')), before = Number(P.profilePrior), top = Math.max(now, before, 1),
           on = !ins && scr === 'hcp' && has(P.profileClaims) && P.profileClaims !== '…' && P.profileClaims !== '—' && P.profilePrior != null && Number.isFinite(before) && (now > 0 || before > 0);
@@ -13188,7 +13354,7 @@ class Component extends DCLogic {
       runLogLabel: s.logged.includes(curId) ? (ins ? W.one : 'Visit') + ' saved' : 'Nothing logged for this visit yet', runLogged: s.logged.includes(curId),
       runLogColor: s.logged.includes(curId) ? '#1C7A4E' : '#7A839A',
       runExtraOn: runBookOn || runRepOn, runBookOn, runBooked, runBook: () => this.openBook(curId),
-      runRepOn, runRep: () => rrRow ? this.sheet('report', rrRow.busy ? 'job' : String(rrRow.id)) : SERVICE.runLeakage ? this.openRunLeakage(rrHid, runPlace?.name || (HCOS[rrHid] || {}).name || C.profileSite || '', (HCOS[rrHid] || {}).city || runPlace?.city || '') : this.leakReport(rrHid),
+      runRepOn, runRepSheetOn, hBriefSheetOn:fromStop && scr === 'hco' && !!H.visitBrief, runRep: () => rrRow ? this.sheet('report', rrRow.busy ? 'job' : String(rrRow.id)) : SERVICE.runLeakage ? this.openRunLeakage(rrHid, runPlace?.name || (HCOS[rrHid] || {}).name || C.profileSite || '', (HCOS[rrHid] || {}).city || runPlace?.city || '') : this.leakReport(rrHid),
       runRepLabel: rrRow && rrRow.busy ? 'Generating…' : 'Leakage report',
       runRepTip: rrRow ? (rrRow.busy ? 'Open the report being generated' : 'Open the leakage report') : (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report',
       runNext: () => advance('done'), runSkip: () => advance('skip'),
