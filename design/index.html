@@ -400,7 +400,7 @@ input,textarea,button{font-family:inherit}
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:6px;margin-top:12px;min-width:0;">
-                <sc-if value="{{ hTagOn }}" hint-placeholder-val="{{ true }}"><span style="flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:#E7ECFA;color:#22409F;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="min-width:0;white-space:nowrap;">{{ hTag }}</span></span></sc-if>
+                <sc-if value="{{ hTagOn }}" hint-placeholder-val="{{ true }}"><span style="flex:0 0 auto;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:#E7ECFA;color:#22409F;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="min-width:0;white-space:nowrap;">{{ hTag }}</span></span></sc-if>
               </div>
             </div>
             <sc-if value="{{ hStale }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px 18px 0;font-size:12.5px;line-height:1.45;color:#5B4510;">{{ hStale }}</div></sc-if>
@@ -1971,6 +1971,7 @@ input,textarea,button{font-family:inherit}
                   <span style="flex:1;min-width:0;"><span style="display:block;font-size:14px;font-weight:650;">{{ r.name }}</span><span style="display:block;font-size:12px;color:#5B6478;">{{ r.status }}</span></span>
                   <sc-if value="{{ r.canContinue }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.go }}" style="padding:8px 11px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;font-size:12.5px;font-weight:650;cursor:pointer;color:#22409F;">Continue</button></sc-if>
                   <sc-if value="{{ r.canLog }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.log }}" style="padding:8px 11px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;font-size:12.5px;font-weight:650;cursor:pointer;color:#22409F;">{{ runLogBtn }}</button></sc-if>
+                  <sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.undo }}" title="Mark it not done: it goes back on the route" style="padding:8px 11px;border:1px solid #D7DEEC;border-radius:10px;background:#fff;font-size:12.5px;font-weight:650;cursor:pointer;color:#5B6478;">Undo</button></sc-if>
                 </div>
               </sc-for>
             </div>
@@ -2901,6 +2902,7 @@ input,textarea,button{font-family:inherit}
       <sc-if value="{{ isRun }}" hint-placeholder-val="{{ false }}">
         <div data-native="run-bar" style="position:absolute;left:0;right:0;bottom:0;z-index:20;padding:12px 16px 30px;background:#ffffffef;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #E1E6F0;display:flex;flex-direction:column;gap:8px;">
           <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:{{ runLogColor }};justify-content:center;font-weight:600;"><sc-if value="{{ runLogged }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>{{ runLogLabel }}</div>
+          <sc-if value="{{ runMarkedOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:#3C4557;font-weight:600;">{{ runMarked }}<button onClick="{{ runUnmark }}" style="border:0;background:none;color:#2447C4;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 4px;">Undo</button></div></sc-if>
           <button onClick="{{ runNext }}" style="padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#2F59DE,#22409F);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 22px -10px rgba(36,71,196,.8);display:flex;align-items:center;justify-content:center;gap:5px;gap:7px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>{{ runNextLabel }}</button>
           <div style="display:flex;gap:8px;">
             <button onClick="{{ runPrev }}" style="width:48px;padding:12px 0;border:1px solid #D7DEEC;border-radius:12px;background:#fff;cursor:pointer;color:{{ runPrevColor }};font-size:16px;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
@@ -10114,6 +10116,19 @@ class Component extends DCLogic {
   // `more` rides on the page's entry: `cov` marks a page opened from the Territory coverage sheet, so Back reopens the sheet; `from` marks a
   // doctor's page opened from a hospital's page (its HCP rows, the people on its cards), whose Also visit starts at that hospital (live.open)
   go(s, id, more) { if (s === 'hco' && !this.acct().fieldPro) return; if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => { const top = st.stack[st.stack.length - 1], keep = top && top.s === 'sdoc' ? [...st.stack.slice(0, -1), { ...top, ui:st.sdUi }] : st.stack; return { stack: [...keep, { s, id, ...more }], sheet:null,pSeg:'overview',hPeoplePage:0,hDestPage:0,hcoAddFailed:null, ...(s === 'sdoc' ? { sdUi:{} } : {}) }; }); }
+  // a stop marked by mistake: it goes back to still to see
+  runUnmark(id) {
+    if (!id) return;
+    this.setState(st => ({ runDone: st.runDone.filter(x => x !== id), runSkip: st.runSkip.filter(x => x !== id) }));
+    this.toast('Back on the route: ' + caseName(this.stopOf(id).name));
+  }
+  // the summary's Continue: back down to the run sheet under it when there is one, else the run sheet in its place
+  toRunStop(i) {
+    this.setState(st => {
+      const below = st.stack[st.stack.length - 2];
+      return below && below.s === 'run' ? { runIdx:i, stack:st.stack.slice(0, -1) } : { runIdx:i, stack:[...st.stack.slice(0, -1), { s:'run' }] };
+    });
+  }
   replaceTop(s, id) { if ((s === 'hcp' || s === 'hco') && typeof id === 'string') SERVICE.profileIntent?.(s,id); this.setState(st => ({ stack: [...st.stack.slice(0, -1), { s, id }] })); }
   setTab(t, extra) { if (t !== 'ask') this.stopListening(); if (t === 'insights' && this.acct().sphere) t = 'activity'; if (t === 'map' && AREA.geo && SERVICE.heat && SERVICE.heat.warm) SERVICE.heat.warm(); this.setState({ tab: t, stack: [], sheet: null, ...(extra || {}) }); }
   repPickKey(key) { this.setState(st => { const on = st.repPick || []; return { repPick: key == null ? [] : on.includes(key) ? on.filter(k => k !== key) : [...on, key].sort() }; }); }
@@ -11647,14 +11662,20 @@ class Component extends DCLogic {
       return { bg: done ? '#1C7A4E' : skip ? '#C3CAD8' : cur ? '#2447C4' : '#DCE3EE', heroBg: done ? '#6FE0B0' : skip ? '#ffffff55' : '#ffffff30' };
     });
     const advance = (mark) => {
-      const list = runList;
+      const list = runList, now = this.state, before = { runDone:now.runDone, runSkip:now.runSkip, runIdx:idx };
       this.setState(st => {
         const done = mark === 'done' ? [...new Set([...st.runDone, curId])] : st.runDone.filter(x => x !== curId);
         const skip = mark === 'skip' ? [...new Set([...st.runSkip, curId])] : st.runSkip.filter(x => x !== curId);
         const next = idx + 1;
-        if (next >= list.length) return { runDone: done, runSkip: skip, runIdx: next, stack: [...st.stack.slice(0, -1), { s:'summary' }] };
+        // the summary goes on top of the run sheet, so Back (or Undo) comes back to the last stop
+        if (next >= list.length) return { runDone: done, runSkip: skip, runIdx: next, stack: [...st.stack, { s:'summary' }] };
         return { runDone: done, runSkip: skip, runIdx: next };
       });
+      // every mark can be taken back: Undo restores the marks and the stop, and closes the summary it opened
+      this.toast((mark === 'done' ? 'Done: ' : 'Not today: ') + caseName(this.stopOf(curId).name), () => this.setState(st => {
+        const top = st.stack[st.stack.length - 1];
+        return { ...before, stack: top && top.s === 'summary' ? st.stack.slice(0, -1) : st.stack };
+      }));
     };
     const routeDone = runList.filter(id => s.runDone.includes(id)).length;
     const nextPending = runList.find(id => !s.runDone.includes(id) && !s.runSkip.includes(id));
@@ -11904,7 +11925,8 @@ class Component extends DCLogic {
       qHint: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
       qLabel: ins || s.kind === 'hcp' ? 'Search HCPs' : 'Search accounts',
       isFieldPro: !ins, showTargetSort:!ins && !exploreMode && !bookEmpty, sortAria:'Sort targets, currently ' + sortNow,
-      targetFiltersOn: !ins && (!bookEmpty || !!(CC || SPC)) && (!exploreMode || xChips.length > 0 || xClearOn),
+      // an empty target book still shows the HCP source when the target accounts or the territory have doctors (the website's select)
+      targetFiltersOn: !ins && (!bookEmpty || !!(CC || SPC) || mineSelects.some(x => x.key === 'mine:src' && x.options.some(o => o.count > 0))) && (!exploreMode || xChips.length > 0 || xClearOn),
       showSpecChip:!exploreMode && specMany, showGroupsChip:!exploreMode && CODE_GROUPS.length > 1,
       xChips, xClearOn, xClear,
       xfNote:repCardNow ? 'The leakage report counts ' + repCardNow + '.' : repNamed ? 'The ' + repNamed + ' report counts all of your codes.' : xfRep ? 'The report counts ' + (repOn.length ? xfRep.options.filter(o => repOn.includes(o.key)).map(o => o.label + ' (' + codeCount(o.count) + ')').join(', ') : xfRep.total ? 'all ' + codeCount(xfRep.total) : cgWord(groupName) || 'all of your codes') + '.' : xfSpecBy ? xfSpecBy + ' is on: a specialty, or All codes, replaces it.' : xfCardBy ? xfCardBy + ' is on: a cardiac chip, or All cardiac, replaces it.' : '',
@@ -12253,7 +12275,9 @@ class Component extends DCLogic {
         ? [...(A.adv ? [{ k:'ADVOCACY', v: cAdv ? cAdv + '/5' : '—', c:advC(cAdv) }] : []), { k:'LAST MEETING', v:cLast.label, c:'#0B1220' }, { k:'INSIGHTS', v:String(this.convCount(curId)), c:'#22409F' }]
         : [{ k:WORKSPACE.hcpMetric || 'CLAIMS', v:or(cFig.claims), c:'#0B1220', on:SH.claims }, { k:'YOY', v:or(cFig.yoy), c: cFig.down ? '#A94D1B' : '#1C7A4E', on:SH.claims },
           { k:'REFERRED IN', v:or(C.ref), c:'#0B1220', on:SH.referred }].filter(x => x.on !== false),
-      runEnd: () => this.replaceTop('summary'),
+      // End day opens the summary over the run sheet: Back returns to this stop
+      runEnd: () => this.go('summary'),
+      runMarkedOn: !!curId && (s.runDone.includes(curId) || s.runSkip.includes(curId)), runMarked: s.runDone.includes(curId) ? 'Marked done' : 'Marked not today', runUnmark: () => this.runUnmark(curId),
       runCallOn,
       runLog: () => C.isHco ? this.openInsight([], 'notes', curId) : this.openLog(curId), runCall: () => this.call(C.isHco ? null : C.phone), runProfile: () => this.go(C.isHco ? 'hco' : 'hcp', curId),
       // one row of actions at a stop: Record where the account records, Call where there's a phone
@@ -12279,7 +12303,7 @@ class Component extends DCLogic {
       // summary
       sumDate: dayFull(0).toUpperCase(),
       sumDone: routeDone + '/' + routeN, sumSkipped: s.runSkip.length, sumLoggedK: W.many.toUpperCase(), sumLogged: runList.filter(id => s.logged.includes(id)).length,
-      sumRows: runList.map((id, i) => { const d = s.runDone.includes(id), k = s.runSkip.includes(id); return { name: this.stopOf(id).name, status: d ? (s.logged.includes(id) ? 'Done · ' + (ins ? W.one.toLowerCase() : 'visit') + ' logged' : ins ? 'Done · no ' + W.one.toLowerCase() : 'Done · not logged') : k ? 'Not today' : 'Not visited', mark: d ? '✓' : k ? '–' : i + 1, dotBg: d ? '#1C7A4E' : k ? '#C3CAD8' : '#2447C4', canContinue: !d, canLog: d && !s.logged.includes(id), log: () => HCPS[id] ? this.openLog(id) : this.openInsight([], 'notes', id), go: () => { this.setState({ runIdx: i }); this.replaceTop('run'); } }; }),
+      sumRows: runList.map((id, i) => { const d = s.runDone.includes(id), k = s.runSkip.includes(id); return { name: this.stopOf(id).name, status: d ? (s.logged.includes(id) ? 'Done · ' + (ins ? W.one.toLowerCase() : 'visit') + ' logged' : ins ? 'Done · no ' + W.one.toLowerCase() : 'Done · not logged') : k ? 'Not today' : 'Not visited', mark: d ? '✓' : k ? '–' : i + 1, dotBg: d ? '#1C7A4E' : k ? '#C3CAD8' : '#2447C4', canContinue: !d, canLog: d && !s.logged.includes(id), canUndo: d, undo: () => this.runUnmark(id), log: () => HCPS[id] ? this.openLog(id) : this.openInsight([], 'notes', id), go: () => this.toRunStop(i) }; }),
       toActivity: () => this.setTab('activity'),
 
       // reports
