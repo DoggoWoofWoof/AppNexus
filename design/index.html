@@ -645,11 +645,11 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <span aria-label="Show" style="display:flex;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
-                            <button onClick="{{ o.go }}" style="flex:1;min-width:0;padding:8px 6px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
+                            <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
-                        </span>
+                        </div>
                       </div>
                     </sc-if>
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
@@ -1106,11 +1106,11 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <span aria-label="Show" style="display:flex;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
-                            <button onClick="{{ o.go }}" style="flex:1;min-width:0;padding:8px 6px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
+                            <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
-                        </span>
+                        </div>
                       </div>
                     </sc-if>
                     <sc-for list="{{ panel.groups }}" as="grp" hint-placeholder-count="0">
