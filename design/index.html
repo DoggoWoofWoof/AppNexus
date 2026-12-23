@@ -501,6 +501,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ panel.detail }}</span></sc-if>
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
+<div data-kit="chart" data-spec="{{ panel.chart }}" data-on-open="{{ panel.chartOpen }}">
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
                       <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
@@ -593,6 +594,7 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ panel.foot }}</span></sc-if>
                     <sc-if value="{{ panel.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ panel.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ panel.moreLabel }}</button></sc-if>
+</div>
                   </div>
             </div></sc-for>
             <!-- Competitors: where the cases go, what is nearby, robotic claims, the competitive mix -->
@@ -672,6 +674,7 @@ input,textarea,button{font-family:inherit}
                   <span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ hNearSub }}</span>
                   <sc-if value="{{ hNearRetryOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:row;margin-top:4px;"><button onClick="{{ hNearRetry }}" style="border:0;background:none;padding:0;color:#2447C4;font-size:12.5px;font-weight:650;cursor:pointer;">Try again</button></div></sc-if>
                 </div>
+<div data-kit="chart" data-spec="{{ hNearChart }}" data-on-open="{{ hNearOpen }}">
                 <sc-if value="{{ hNearHeadOn }}" hint-placeholder-val="{{ false }}"><div style="padding:9px 14px 7px;border-top:1px solid #F0F3F8;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#7A839A;">{{ hNearHead }}</div></sc-if>
                 <sc-for list="{{ hNearRows }}" as="r" hint-placeholder-count="0">
                   <button onClick="{{ r.open }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:10px 14px;border:0;border-top:1px solid #F0F3F8;background:none;cursor:pointer;text-align:left;color:#0B1220;">
@@ -687,6 +690,7 @@ input,textarea,button{font-family:inherit}
                     <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
                   </div>
                 </sc-for><sc-if value="{{ hNearMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hNearMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hNearMoreLabel }}</button></sc-if>
+</div>
               </div>
             </div></sc-if>
             <sc-for list="{{ hcoPanelsComp }}" as="panel" hint-placeholder-count="0"><div style="padding:12px 18px 0;">
@@ -696,6 +700,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ panel.detail }}</span></sc-if>
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
+<div data-kit="chart" data-spec="{{ panel.chart }}" data-on-open="{{ panel.chartOpen }}">
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
                       <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
@@ -788,6 +793,7 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ panel.foot }}</span></sc-if>
                     <sc-if value="{{ panel.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ panel.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ panel.moreLabel }}</button></sc-if>
+</div>
                   </div>
             </div></sc-for>
             <sc-for list="{{ hcoMix }}" as="mix" hint-placeholder-count="0">
@@ -909,6 +915,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ panel.detail }}</span></sc-if>
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
+<div data-kit="chart" data-spec="{{ panel.chart }}" data-on-open="{{ panel.chartOpen }}">
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
                       <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
@@ -1001,6 +1008,7 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ panel.foot }}</span></sc-if>
                     <sc-if value="{{ panel.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ panel.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ panel.moreLabel }}</button></sc-if>
+</div>
                   </div>
             </div></sc-for>
               </div>
@@ -1238,6 +1246,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ pDxOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
                     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Diagnoses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">PATIENTS</span></div>
+<div data-kit="chart" data-spec="{{ pDxChart }}" style="display:flex;flex-direction:column;gap:8px;">
                     <sc-if value="{{ pDxNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#7A839A;">{{ pDxNote }}</span></sc-if>
                     <span style="font-size:12px;color:#7A839A;">{{ pDxShareNote }}</span>
                     <sc-for list="{{ pDx }}" as="dx" hint-placeholder-count="5">
@@ -1250,6 +1259,7 @@ input,textarea,button{font-family:inherit}
                         <span style="display:flex;height:4px;border-radius:2px;overflow:hidden;background:#EEF1F7;"><span style="width:{{ dx.w }};background:#2447C4;"></span></span>
                       </div>
                     </sc-for><sc-if value="{{ pDxMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pDxMoreGo }}" style="width:100%;margin-top:2px;padding:11px 14px;border:0;border-radius:10px;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pDxMoreLabel }}</button></sc-if>
+</div>
                   </div>
                 </sc-if>
                 <!-- the run sheet's Clinical cards after the diagnoses: Procedure volumes, Prescribing and Payer mix (each opens to a search and pages) -->
@@ -1260,6 +1270,7 @@ input,textarea,button{font-family:inherit}
                             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">{{ cd.title }}</span><sc-if value="{{ cd.hint }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#7A839A;">{{ cd.hint }}</span></sc-if></div>
                             <sc-if value="{{ cd.metaOn }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">{{ cd.meta }}</span></sc-if>
                           </div>
+<div data-kit="chart" data-flush="1" data-spec="{{ cd.chart }}" style="display:flex;flex-direction:column;gap:10px;">
                           <sc-if value="{{ cd.loading }}" hint-placeholder-val="{{ false }}"><div style="height:120px;border-radius:12px;background:#EEF1F7;"></div></sc-if>
                           <sc-if value="{{ cd.fell }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ cd.fell }}</span></sc-if>
                           <sc-if value="{{ cd.listOn }}" hint-placeholder-val="{{ true }}">
@@ -1290,6 +1301,7 @@ input,textarea,button{font-family:inherit}
                               <button onClick="{{ cd.next }}" disabled="{{ cd.nextOff }}" aria-label="Next" style="width:34px;height:34px;border-radius:50%;border:1px solid #D7DEEC;background:#fff;color:#3C4557;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;opacity:{{ cd.nextOp }};"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
                             </div>
                           </sc-if>
+</div>
                         </div>
                         <sc-if value="{{ cd.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cd.more }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ cd.moreLabel }}</button></sc-if>
                       </div>
@@ -1511,6 +1523,7 @@ input,textarea,button{font-family:inherit}
                       <sc-if value="{{ panel.detail }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.4;color:#5B6478;">{{ panel.detail }}</span></sc-if>
                       <sc-if value="{{ panel.msgTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ panel.msgTop }}</span></sc-if>
                     </div>
+<div data-kit="chart" data-spec="{{ panel.chart }}" data-on-open="{{ panel.chartOpen }}">
                     <sc-if value="{{ panel.tilesTopOn }}" hint-placeholder-val="{{ false }}">
                       <div data-span-last="2" style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #F0F3F8;">
                         <sc-for list="{{ panel.tilesTop }}" as="t" hint-placeholder-count="2">
@@ -1603,6 +1616,7 @@ input,textarea,button{font-family:inherit}
                     </sc-for>
                     <sc-if value="{{ panel.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ panel.foot }}</span></sc-if>
                     <sc-if value="{{ panel.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ panel.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ panel.moreLabel }}</button></sc-if>
+</div>
                   </div>
                 </sc-for>
               </div>
@@ -7278,7 +7292,7 @@ class Component extends DCLogic {
   }
   nearbyView(H) {
     const s = this.state, on = !!SERVICE.opportunity && !!this.acct().fieldPro && !!H && !String(H.id).startsWith('org:');
-    const out = { hNearOn:on, hNearTitle:'', hNearSub:'', hNearHeadOn:false, hNearHead:'', hNearRows:[], hNearPager:[], hNearMoreOn:false, hNearMoreLabel:'', hNearMoreGo:() => {}, hNearRetryOn:false, hNearRetry: () => this.loadNearby(true) };
+    const out = { hNearOn:on, hNearTitle:'', hNearSub:'', hNearHeadOn:false, hNearHead:'', hNearRows:[], hNearPager:[], hNearMoreOn:false, hNearMoreLabel:'', hNearMoreGo:() => {}, hNearRetryOn:false, hNearRetry: () => this.loadNearby(true), hNearChart:null, hNearOpen:() => {} };
     if (!on) return out;
     const yr = bookYr(), n = s.hNear && s.hNear.id === H.id ? s.hNear : null, count = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     out.hNearTitle = 'Opportunity inside ' + (n?.data?.miles || 50) + '\u00a0miles\u00a0·\u00a0' + yr;
@@ -7303,6 +7317,16 @@ class Component extends DCLogic {
         open: () => { SERVICE.rememberEntity?.(r); if (HCOS[r.id]) this.go('hco', r.id); } };
     });
     out.hNearPager = cut ? [] : this.pager(page, rows.length, p => this.setState({ hNearPage:p }));
+    // the map: every facility with a place is a pin (the five biggest numbered), every facility is in the ranked list behind See all, each opening its page
+    const measure = dollars ? 'OPPORTUNITY' : 'VOLUME', say = v => dollars ? money(v) : count(v), away = r => r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + '\u00a0mi';
+    const known = r => !!HCOS[r.id], placed = rows.filter(({ r }) => Number.isFinite(r.lat) && Number.isFinite(r.lng));
+    if (placed.length) {
+      out.hNearChart = { kind:'map', centre:{ lat:H.lat, lng:H.lng, label:H.name }, radiusMi:n.data.miles || 50, measure:measure.toLowerCase(),
+        sites:placed.map(({ r, v }) => ({ id:r.id, name:r.name, lat:r.lat, lng:r.lng, n:Math.max(v, 0), text:say(v),
+          sheet:{ eyebrow:'FACILITY', title:r.name, tiles:[{ k:measure, v:say(v) }, ...(away(r) ? [{ k:'DISTANCE', v:away(r) }] : [])], ...(r.area ? { rows:[{ label:r.area, value:'' }] } : {}), ...(known(r) ? { open:{ label:'Open', id:'hco:' + r.id } } : {}) } })),
+        all:{ eyebrow:'FACILITIES IN THE RADIUS · BY ' + measure, title:rows.length + (n.data.capped ? '+' : '') + ' facilities', rows:rows.map(({ r, v }) => ({ label:r.name, value:say(v), detail:[r.area, away(r)].filter(Boolean).join(' · '), ...(known(r) ? { open:'hco:' + r.id } : {}) })) } };
+      out.hNearOpen = key => { const r = n.data.rows.find(x => 'hco:' + x.id === key); if (r) { SERVICE.rememberEntity?.(r); if (HCOS[r.id]) this.go('hco', r.id); } };
+    }
     return out;
   }
   areaOk(dist, boro) { const s = this.state; return s.omMode === 'near' ? dist != null && dist <= s.omRadius : s.omCity === 'All cities' || boro === s.omCity; }
@@ -10909,6 +10933,12 @@ class Component extends DCLogic {
   // heading being a line and each of its rows one; a group with no room left for its heading and a first row is left out, and a group cut short
   // leaves its notes for the rest. "Show more" opens all of it: the page of 20 and its pager. `from`: the hospital whose page the card is on, which
   // a doctor opened from it carries (a doctor's own cards pass none, as the website's)
+  // a chart's sheet row or button: 'hcp:<npi>' opens that doctor, 'hco:<id>' that account (as a card's own row does), with nothing else to do for one this page doesn't know
+  openChartTarget(key, from) {
+    const at = String(key).indexOf(':'), kind = String(key).slice(0, at), id = String(key).slice(at + 1);
+    if (kind === 'hcp' && HCPS[id]) this.go('hcp', id, from ? { from } : null);
+    else if (kind === 'hco' && HCOS[id]) this.go('hco', id);
+  }
   panelView(panel, who, from) {
     const keep = this.state.cardState || {}, base = (who || '') + '|' + panel.id, open = !!keep[base + '|more'];
     const set = (k, v) => this.setState(st => ({ cardState:{ ...(st.cardState || {}), [k]:v } }));
@@ -10960,7 +10990,7 @@ class Component extends DCLogic {
     // the card's message under its title, or under its rows when the card says so (`messageAfter`)
     return { ...panel, msgTop:panel.messageAfter ? '' : panel.message || '', msgAfter:panel.messageAfter ? panel.message || '' : '',
       rows:rows(allRows.slice(0, rowsShown)), foot:hidden && !open ? '' : panel.foot || '', tilesTop, tilesTopOn:tilesTop.length > 0, tilesBottom, tilesBottomOn:tilesBottom.length > 0,
-      pickOn:choices.length > 0, pickChips, groups, moreOn:more.on, moreLabel:more.label, moreGo:more.go };
+      pickOn:choices.length > 0, pickChips, groups, moreOn:more.on, moreLabel:more.label, moreGo:more.go, chartOpen:key => this.openChartTarget(key, from) };
   }
   // `preset`: the purpose picked on the page's Email card; the email is written at once, unless one is already kept for this doctor (that one is shown)
   openEmail(id, preset) {
@@ -12884,7 +12914,7 @@ class Component extends DCLogic {
           pDayModes:orgs ? [chip('Total', !org, () => setMode('total')), ...(R.rsDowModes || []).map(m => chip(m.label, org && !!m.on, () => { m.go(); setMode('org'); }))] : [],
           pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' + (lowKey ? ' \u00b7 Lightest weekday: ' + low.day + ' \u00b7 ' + low.visits.toLocaleString('en-US') + ' visits' : '') : ''),
           pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:lowKey && three(d) === lowKey ? '#E9A15B' : d.visits === top ? '#2447C4' : '#B9C8F2', fg:lowKey && three(d) === lowKey ? '#B45309' : '#5B6478' })) }; })(),
-      pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
+      pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxChart:P.profileDx?.chart || null, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
         const dxMore = this.moreOf('hcp:' + pId + '|dx|more', cardHidden(rows, CARD_LIMITS.lines)), dxCut = dxMore.on && !dxMore.open;
         return { pDxShareNote:rows.length ? 'Share of the patients on the codes listed' : '', pDxMoreOn:dxMore.on, pDxMoreLabel:dxMore.label, pDxMoreGo:dxMore.go,
