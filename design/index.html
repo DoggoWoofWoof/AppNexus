@@ -453,6 +453,8 @@ input,textarea,button{font-family:inherit}
             <sc-if value="{{ hYrOn }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
               <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px;">
                 <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:15px;font-weight:700;">{{ hYrTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hYrSub }}</span></div>
+                <!-- the years as columns; patients and charges are in the tap on a column, and the bars and table below are the card as it was when the chart has no spec -->
+                <div data-kit="chart" data-flush="1" data-spec="{{ hYrChart }}" style="display:flex;flex-direction:column;">
                 <sc-if value="{{ hYrBarsOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:6px;align-items:flex-end;margin-top:14px;">
                   <sc-for list="{{ hYrBars }}" as="y" hint-placeholder-count="5">
                     <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;">
@@ -476,6 +478,7 @@ input,textarea,button{font-family:inherit}
                     </div>
                   </sc-for>
                 </div></sc-if>
+                </div>
                 <sc-if value="{{ hYrMsg }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:12px;font-size:12.5px;line-height:1.45;color:#5B6478;">{{ hYrMsg }}</div></sc-if>
               </div>
             </div></sc-if>
@@ -624,7 +627,7 @@ input,textarea,button{font-family:inherit}
                 </div>
                 <div style="display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:6px;background:#DD6134;"><span style="width:{{ hQtrSplit }};background:#2447C4;"></span></div>
                 <div role="status" style="margin-top:10px;font-size:12px;line-height:1.45;color:#5B6478;">{{ hQtrNote }}</div>
-                <sc-for list="{{ hQtrLines }}" as="ln" hint-placeholder-count="0"><div style="margin-top:6px;font-size:12px;line-height:1.45;color:#5B6478;">{{ ln.text }}</div></sc-for>
+                <sc-for list="{{ hQtrLines }}" as="ln" hint-placeholder-count="0"><div style="margin-top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;"><div style="font-size:12px;line-height:1.45;color:#5B6478;">{{ ln.text }}</div><sc-if value="{{ ln.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ln.moreGo }}" style="padding:0;border:0;background:transparent;color:#2447C4;font-size:12px;font-weight:650;cursor:pointer;">{{ ln.moreLabel }}</button></sc-if></div></sc-for>
               </div>
             </div></sc-if>
             <sc-if value="{{ hShowLeakCard }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
@@ -12496,6 +12499,12 @@ class Component extends DCLogic {
     const hYrUnit = hYr ? hYr.unit || (hYr.stored ? 'procedures' : hYr.patients ? 'patients' : 'claims') : '';
     const hYrPat = hYrRows.length > 0 && hYrUnit.toLowerCase() !== 'patients' && hYrRows.every(r => r.patients !== undefined);
     const hYrChg = hYrRows.length > 0 && hYrRows.every(r => r.charges !== undefined);
+    // the years as a small column chart: the count over each year, and what the table under the bars held (patients, charges) in the tap on a column
+    const hYrFig = n => Number(n).toLocaleString('en-US');
+    const hYrChart = hYrRows.length > 1 ? { kind:'columns', measure:hYrUnit.toLowerCase(), marks:hYrRows.map((r, i) => { const part = r.year === hYr.partial;
+      return { id:'y' + i, label:r.year + (part ? '*' : ''), n:r.count, text:hYrFig(r.count), color:'#2447C4', unit:hYrUnit, ...(part ? { partial:true } : {}),
+        sheet:{ eyebrow:(hYrUnit.toLowerCase() === 'patients' ? 'PATIENTS' : hYrUnit.toLowerCase() === 'claims' ? 'CLAIMS' : 'PROCEDURE VOLUME') + ' BY YEAR', title:r.year + (part ? '* · partial year' : ''),
+          tiles:[{ k:hYrUnit.toUpperCase(), v:hYrFig(r.count) }, ...(hYrPat ? [{ k:'PATIENTS', v:hYrFig(r.patients || 0) }] : []), ...(hYrChg ? [{ k:'CHARGES', v:money(r.charges) }] : [])] } }; }) } : null;
     // the website shows the years card on no-view, capital, enablement and cardiac accounts (lib/views.ts), the capacity card on those and hema
     const hViewId = WORKSPACE.view || '';
     const hYrOn = !!CODE_GROUPS.length && !WORKSPACE.drugAccount && !String(H.id).startsWith('org:') && ['', 'capital_sales', 'sales_enablement', 'cardiac_sales'].includes(hViewId) && !!(hYr || H.profileYearsFailed || H.profileLeakState || H.profileVolume);
@@ -12807,7 +12816,9 @@ class Component extends DCLogic {
       hQtrSplit:hQTotal > 0 ? (100 * hQ.kept / hQTotal) + '%' : '0%',
       hQtrNote:!hQRows ? 'Quarterly split isn’t available for diagnosis groups.' : 'Recent quarters are still filling in (claims arrive 6–18 months late).',
       // the website's lines under the quarters: whose cases are counted, and which of the account's own sites kept them
-      hQtrLines:((hQ && hQ.lines) || []).map(text => ({ text })),
+      // a long list of diagnoses is cut to the first few in its line; its Show more opens the whole list
+      hQtrLines:((hQ && hQ.lines) || []).map((text, i) => { const more = i === 0 && hQ.cohortFull ? this.moreOf('hco:' + H.id + '|cohort|more', true) : null;
+        return more ? { text:more.open ? hQ.cohortFull : text, moreOn:true, moreLabel:more.label, moreGo:more.go } : { text }; }),
       hCapOn, hCapTitle:'Capacity & profile', hCapSub:H.profileCapacityState === 'ready' ? 'Latest hospital record · no year on file' : '',
       // the targets read failed: the last confirmed targets, or nothing to go on (the website's page and Targets words)
       hStale:H.profileStale || (WORKSPACE.targetsKept ? 'Your targets couldn’t be refreshed. Showing the last confirmed targets.'
@@ -12819,7 +12830,7 @@ class Component extends DCLogic {
         : H.profileCapacityState === 'failed' ? 'Couldn’t be loaded. Try again in a moment.' : 'Loading the hospital record…',
       hYrOn, hYrTitle:hYr && hYr.patients && !hYr.stored ? 'Patients by year' : 'Procedure volume by year',
       hYrSub:H.name + ' · ' + (hYr ? hYr.partial : pYear + 1) + '* is a partial year, claims still flowing in',
-      hYrBarsOn:hYrRows.length > 0,
+      hYrBarsOn:hYrRows.length > 0, hYrChart,
       hYrBars:hYrRows.map(r => ({ n:Number(r.count).toLocaleString('en-US'), h:Math.max(4, Math.round(r.count / hYrMax * 86)) + 'px', bg:r.year === hYr.partial ? '#9DB0E8' : '#2447C4', label:r.year + (r.year === hYr.partial ? '*' : '') })),
       hYrMsg:hYrRows.length ? '' : H.profileYearsFailed ? 'The yearly volume could not be loaded.' : 'Loading years…',
       // the website's table beside the bars (AccountParts.tsx:1094-1148), less the count the bars already say: PATIENTS unless the
