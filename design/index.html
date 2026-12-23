@@ -1246,6 +1246,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ pDxOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
                     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;"><span style="font-size:14px;font-weight:700;color:#0B1220;">Diagnoses</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:#7A839A;">PATIENTS</span></div>
+                    <sc-if value="{{ pDxSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;line-height:1.45;color:#5B6478;">{{ pDxSub }}</span></sc-if>
 <div data-kit="chart" data-spec="{{ pDxChart }}" style="display:flex;flex-direction:column;gap:8px;">
                     <sc-if value="{{ pDxNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#7A839A;">{{ pDxNote }}</span></sc-if>
                     <span style="font-size:12px;color:#7A839A;">{{ pDxShareNote }}</span>
@@ -12792,7 +12793,7 @@ class Component extends DCLogic {
       hIdentity:[H.typeLabel ?? H.type, H.state || H.city, H.parent && caseName(H.parent).toLowerCase() !== caseName(H.name).toLowerCase() ? caseName(H.parent) : ''].filter(has).join(' · '),
       hcoReport: () => this.leakReport(H.id),
       hCanReport,hShowLeak:!WORKSPACE.drugAccount && WORKSPACE.view !== 'hema_sales' && has(hProfile.left),
-      hShowLeakCard:!WORKSPACE.drugAccount && WORKSPACE.view !== 'hema_sales' && (has(hProfile.left) || !!H.profileLeakState || hLeakWait),
+      hShowLeakCard:!WORKSPACE.drugAccount && WORKSPACE.view !== 'hema_sales' && (has(hProfile.left) || !!H.profileLeakState || hLeakWait) && !(H.profilePanels || []).some(p => p.chart && p.chart.cases),
       // every view but Pharma's has the quarter card, HEMA's included (lib/views.ts); only the destinations card is left off HEMA
       hQtrOn:H.profileLeakState === 'ready' && !!hQ && !WORKSPACE.drugAccount,
       hQtrSub:(CODE_GROUPS.map(g => cgShort(g.name)).join(', ') || 'Selected codes') + ' cases kept vs. sent elsewhere · Q1\u00a0' + (pYear - 1) + '\u00a0–\u00a0Q4\u00a0' + pYear,
@@ -12955,11 +12956,11 @@ class Component extends DCLogic {
           pDayModes:orgs ? [chip('Total', !org, () => setMode('total')), ...(R.rsDowModes || []).map(m => chip(m.label, org && !!m.on, () => { m.go(); setMode('org'); }))] : [],
           pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' + (lowKey ? ' \u00b7 Lightest weekday: ' + low.day + ' \u00b7 ' + low.visits.toLocaleString('en-US') + ' visits' : '') : ''),
           pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:lowKey && three(d) === lowKey ? '#E9A15B' : d.visits === top ? '#2447C4' : '#B9C8F2', fg:lowKey && three(d) === lowKey ? '#B45309' : '#5B6478' })) }; })(),
-      pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxChart:P.profileDx?.chart || null, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
+      pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxChart:P.profileDx?.chart || null, pDxSub:P.profileDx?.sub || '', pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
         const dxMore = this.moreOf('hcp:' + pId + '|dx|more', cardHidden(rows, CARD_LIMITS.lines)), dxCut = dxMore.on && !dxMore.open;
         return { pDxShareNote:rows.length ? 'Share of the patients on the codes listed' : '', pDxMoreOn:dxMore.on, pDxMoreLabel:dxMore.label, pDxMoreGo:dxMore.go,
-          pDx:(dxCut ? rows.slice(0, CARD_LIMITS.lines) : rows).map(r => ({ label:r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US'),
+          pDx:(dxCut ? rows.slice(0, CARD_LIMITS.lines) : rows).map(r => ({ label:r.label || r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US'),
             share:sum > 0 ? Math.round(100 * Number(r.count || 0) / sum) + '%' : '', w:Math.max(2, Math.round(100 * Number(r.count || 0) / top)) + '%' })) }; })(),
       // What the run sheet reads of a Field Pro doctor, on the doctor's own page (RSV is that read; a card draws once it has data, so a doctor with none shows none)
       ...(() => { const R = RSV, digits = v => String(v ?? '').replace(/\D/g, ''), known = [...(P.profilePhones || []), P.phone].map(digits).filter(Boolean),
