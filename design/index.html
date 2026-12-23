@@ -527,8 +527,8 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ row.valueOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;white-space:pre-line;">{{ row.value }}</span></sc-if>
                           <sc-if value="{{ row.linksOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
                             <sc-for list="{{ row.links }}" as="l" hint-placeholder-count="0">
-                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if>
-                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if>
+                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if><sc-if value="{{ l.linkOneOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;"><span style="white-space:nowrap;">{{ l.t }}</span></button></sc-if>
+                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if><sc-if value="{{ l.plainOneOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;white-space:nowrap;">{{ l.t }}</span></sc-if>
                             </sc-for>
                           </div></sc-if>
                         </sc-if>
@@ -726,8 +726,8 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ row.valueOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;white-space:pre-line;">{{ row.value }}</span></sc-if>
                           <sc-if value="{{ row.linksOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
                             <sc-for list="{{ row.links }}" as="l" hint-placeholder-count="0">
-                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if>
-                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if>
+                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if><sc-if value="{{ l.linkOneOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;"><span style="white-space:nowrap;">{{ l.t }}</span></button></sc-if>
+                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if><sc-if value="{{ l.plainOneOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;white-space:nowrap;">{{ l.t }}</span></sc-if>
                             </sc-for>
                           </div></sc-if>
                         </sc-if>
@@ -941,8 +941,8 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ row.valueOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;white-space:pre-line;">{{ row.value }}</span></sc-if>
                           <sc-if value="{{ row.linksOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
                             <sc-for list="{{ row.links }}" as="l" hint-placeholder-count="0">
-                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if>
-                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if>
+                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if><sc-if value="{{ l.linkOneOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;"><span style="white-space:nowrap;">{{ l.t }}</span></button></sc-if>
+                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if><sc-if value="{{ l.plainOneOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;white-space:nowrap;">{{ l.t }}</span></sc-if>
                             </sc-for>
                           </div></sc-if>
                         </sc-if>
@@ -1076,11 +1076,11 @@ input,textarea,button{font-family:inherit}
                     <div style="display:flex;flex-direction:column;gap:5px;">
                       <div style="display:flex;align-items:baseline;gap:10px;">
                         <span style="white-space:nowrap;width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span>
-                        <button onClick="{{ c.go }}" title="{{ c.tip }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:{{ c.fg }};cursor:pointer;text-align:left;"><span style="overflow-wrap:anywhere;">{{ c.value }}</span></button>
+                        <button onClick="{{ c.go }}" title="{{ c.tip }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:{{ c.fg }};cursor:pointer;text-align:left;"><span style="white-space:nowrap;">{{ c.value }}</span></button>
                         <sc-if value="{{ c.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ c.toggle }}" style="flex:0 0 auto;border:0;background:none;padding:0;font-size:12px;font-weight:600;color:#2447C4;cursor:pointer;white-space:nowrap;">{{ c.moreLabel }}</button></sc-if>
                       </div>
                       <sc-for list="{{ c.rest }}" as="r" hint-placeholder-count="1">
-                        <button onClick="{{ r.go }}" style="margin-left:56px;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;">{{ r.text }}</button>
+                        <button onClick="{{ r.go }}" style="margin-left:56px;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;"><span style="white-space:nowrap;">{{ r.text }}</span></button>
                       </sc-for>
                     </div>
                   </sc-for>
@@ -1549,8 +1549,8 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ row.valueOn }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;white-space:pre-line;">{{ row.value }}</span></sc-if>
                           <sc-if value="{{ row.linksOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;">
                             <sc-for list="{{ row.links }}" as="l" hint-placeholder-count="0">
-                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if>
-                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if>
+                              <sc-if value="{{ l.linkOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;overflow-wrap:anywhere;">{{ l.t }}</button></sc-if><sc-if value="{{ l.linkOneOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ l.go }}" style="max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;font-weight:650;color:#2447C4;"><span style="white-space:nowrap;">{{ l.t }}</span></button></sc-if>
+                              <sc-if value="{{ l.plainOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;overflow-wrap:anywhere;">{{ l.t }}</span></sc-if><sc-if value="{{ l.plainOneOn }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:1.4;font-weight:650;color:#0B1220;white-space:nowrap;">{{ l.t }}</span></sc-if>
                             </sc-for>
                           </div></sc-if>
                         </sc-if>
@@ -1746,7 +1746,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ sdLoc }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#5B6478;">{{ sdLoc }}</div></sc-if>
                 <div style="font-size:12.5px;color:#7A839A;">{{ sdNpiLabel }}</div>
                 <sc-for list="{{ sdContact }}" as="c" hint-placeholder-count="1">
-                  <div style="display:flex;align-items:baseline;gap:10px;"><span style="white-space:nowrap;width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span><button onClick="{{ c.go }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;">{{ c.value }}</button></div>
+                  <div style="display:flex;align-items:baseline;gap:10px;"><span style="white-space:nowrap;width:46px;flex:0 0 46px;font-size:12px;color:#7A839A;">{{ c.label }}</span><button onClick="{{ c.go }}" style="flex:1 1 0;min-width:0;border:0;background:none;padding:0;font-size:13.5px;font-weight:600;color:#2447C4;cursor:pointer;text-align:left;"><span style="white-space:nowrap;">{{ c.value }}</span></button></div>
                 </sc-for>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -3160,14 +3160,14 @@ input,textarea,button{font-family:inherit}
           <button onClick="{{ stopSheetToggle }}" aria-label="{{ stopSheetTip }}" title="{{ stopSheetTip }}" style="border:0;background:none;padding:8px 0 2px;cursor:pointer;display:flex;justify-content:center;"><span style="width:38px;height:5px;border-radius:3px;background:#D3D9E6;display:block;"></span></button>
           <div style="display:flex;flex-direction:row;align-items:center;gap:8px;padding-top:4px;padding-left:16px;padding-right:16px;padding-bottom:{{ stopRowBottom }};">
             <button onClick="{{ stopSheetToggle }}" aria-label="{{ stopSheetTip }}" title="{{ stopSheetTip }}" style="flex:1;min-width:0;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:row;align-items:center;gap:6px;color:#0B1220;text-align:left;"><span style="font-size:14px;font-weight:700;white-space:nowrap;">{{ stopSheetPos }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ stopChevD }}"></path></svg></button>
-            <button onClick="{{ runSkip }}" aria-label="Not today" title="Skip this stop for today" style="flex:0 0 auto;padding:11px 14px;border:1px solid #D7DEEC;border-radius:12px;background:#fff;color:#0B1220;font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap;">Not today</button>
-            <button onClick="{{ runNext }}" aria-label="{{ runNextLabel }}" title="{{ runNextLabel }}" style="flex:0 0 auto;padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2F59DE,#22409F);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Done</button>
+            <sc-if value="{{ runOpenOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ runSkip }}" aria-label="Not today" title="Skip this stop for today" style="flex:0 0 auto;padding:11px 14px;border:1px solid #D7DEEC;border-radius:12px;background:#fff;color:#0B1220;font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap;">Not today</button></sc-if>
+            <sc-if value="{{ runOpenOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ runNext }}" aria-label="{{ runNextLabel }}" title="{{ runNextLabel }}" style="flex:0 0 auto;padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(135deg,#2F59DE,#22409F);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Done</button></sc-if><sc-if value="{{ runMarkedOn }}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="{{ runMarked }}" title="{{ runMarked }}" style="flex:0 0 auto;display:flex;flex-direction:row;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:{{ runMarkedColor }};white-space:nowrap;"><sc-if value="{{ runMarkedDone }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>{{ runMarkedWord }}</div></sc-if><sc-if value="{{ runMarkedOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runUnmark }}" aria-label="Undo" title="Put this stop back on the route" style="flex:0 0 auto;padding:11px 14px;border:1px solid #D7DEEC;border-radius:12px;background:#fff;color:#2447C4;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Undo</button></sc-if>
           </div>
           <sc-if value="{{ stopSheetOpen }}" hint-placeholder-val="{{ false }}">
             <div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:6px 16px 30px;border-top:1px solid #EEF1F7;">
               <div style="display:flex;flex-direction:row;gap:4px;padding-top:8px;"><sc-for list="{{ runSegs }}" as="sg" hint-placeholder-count="3"><span style="flex:1;height:5px;border-radius:3px;background:{{ sg.bg }};"></span></sc-for></div>
               <sc-if value="{{ stopSavedOn }}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:600;color:#1C7A4E;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Visit saved</div></sc-if>
-              <sc-if value="{{ runMarkedOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:#3C4557;font-weight:600;">{{ runMarked }}<button onClick="{{ runUnmark }}" style="border:0;background:none;color:#2447C4;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px 4px;">Undo</button></div></sc-if>
+              <!-- a stop already marked says so in the bar above (Done or Not today, and Undo), so the open sheet does not say it again -->
           <div style="display:flex;flex-direction:row;gap:8px;">
             <sc-if value="{{ runBookOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runBook }}" aria-label="Schedule a visit" title="Schedule a visit" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4 M16 2v4 M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8 M3 10h18 M16 19h6 M19 16v6"></path></svg>Schedule<sc-if value="{{ runBooked }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-if>
             <sc-if value="{{ runDirectionsOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ runDirections }}" aria-label="Directions to this stop" title="Directions to this stop" style="padding:11px 6px;border:1px solid #D7DEEC;border-radius:14px;background:#fff;font-size:13px;font-weight:650;cursor:pointer;color:#0B1220;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2447C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"></path></svg>Directions</button></sc-if>
@@ -6196,9 +6196,16 @@ class Component extends DCLogic {
     // the page a Specialty or Cardiac pick was made on stays open through the read the pick starts (applyCodePick)
     const held = this.constructor.keptPage, kept = held && held.owner === (pr.workspaceOwner || '') && held.account === account && held.pick === (ME.pick || '') && Date.now() - held.at < 120000 ? held.stack : null;
     if (!pr.loading) this.constructor.keptPage = null;
+    // a Specialty or Cardiac pick whose chips the workspace did not come back with (its read failed, or the page is a copy held out of the read) stays
+    // shown, as the rep picked it, until a read carries the same chips (applyCodePick keeps it)
+    const heldChips = this.constructor.keptChips, sameKeys = (a, b) => JSON.stringify([...(a || [])].sort()) === JSON.stringify([...(b || [])].sort());
+    const chipsKept = heldChips && heldChips.owner === (pr.workspaceOwner || '') && heldChips.account === account && heldChips.pick === (ME.pick || '') && Date.now() - heldChips.at < 600000 ? heldChips : null;
+    const chipsTook = !chipsKept || ((!chipsKept.cardiacPick || sameKeys(chipsKept.cardiacPick.keys, WORKSPACE.cardiacOn)) && (!chipsKept.codeSpec || sameKeys(chipsKept.codeSpec.keys, WORKSPACE.specOn)));
+    if (!pr.loading && chipsTook) this.constructor.keptChips = null;
     return {
     account,
     stack: kept || [], sheet: navigation?.sheet || null, sheetData: null,
+    ...(chipsKept && !chipsTook ? { cardiacPick:chipsKept.cardiacPick, codeSpec:chipsKept.codeSpec } : {}),
     repTab: 'mine', scope: 'mine', kind: ACCOUNTS[account].fieldPro ? 'hco' : 'hcp', q: '', spec: 'All codes', cgs: CODE_GROUPS.map(g => g.name), sort: WORKSPACE.lens === 'hcp' || WORKSPACE.drugAccount ? 'Volume' : 'Opportunity', iSort: 'Last met', ...I_FILTERS, briefing: null, briefErr: {}, peopleAdding: [], peopleAdded: [], listTab: 'all', listSort: 'recent', listConfirm: null, listBusy: null, pkQ: '', pkPage:0, pkMenu: null, fm: null, shr: null, changes: {}, chBusy: {}, chHidden: {}, actQ: '', myF:MY_F0, myPage:0, trF:TR_F0, trPage:0, trRows:null, trLoad:false, trErr:'', trBusy:null, myMenu:false, myDelBusy:false, myDelErr:'', ixFull:{}, ixTab:'transcript', ixView:'normal', ixSub:'document', ixTopics:[], ixHcpAll:false, ixBusy:null, ixRegen:false, ...IX0, meetEditId:null, dash: null, impJobs:[], impErr:'', impAccepting:false, impBusy:false, impDialog:null, impDialogErr:'', trk: {}, tlist: TLISTS[0] ? TLISTS[0].id || TLISTS[0].name : '',
     route: [], routeOpen: {}, runIdx: 0, runDone: [], runSkip: [], logged: [], stopSheet: false,
     ...initial,
@@ -6335,7 +6342,17 @@ class Component extends DCLogic {
     this._codePick = null;
     if (!AUTH.pickSpecialty) return;
     this.constructor.keptPage = s.stack.length ? { owner:(this.props || {}).workspaceOwner || '', account:s.account, pick:ME.pick || '', stack:s.stack, at:Date.now() } : null;
-    AUTH.pickSpecialty(p.keys, p.cardiac).catch(e => { this.constructor.keptPage = null; this.setState({ codeSpec:null, cardiacPick:null }); this.toast(e.message || p.err); });
+    // The pick stays on the chips whatever the read does: every read ends in a new Model (key = the workspace's version), so a pick held only in
+    // this state was lost to the chips the data came back with (a read held out of the page showed the old STEMI after All cardiac). It is kept
+    // here for the Model that follows (the initial state), until the workspace carries the same chips
+    this.constructor.keptChips = { owner:(this.props || {}).workspaceOwner || '', account:s.account, pick:ME.pick || '', cardiacPick:s.cardiacPick || null, codeSpec:s.codeSpec || null, at:Date.now() };
+    // a read that fails is tried once more before the pick is called failed: the pick is already the scope the account is read on (a second
+    // pickSpecialty would see no change and read nothing), so the second try reads the workspace again
+    const pickRead = () => AUTH.pickSpecialty(p.keys, p.cardiac);
+    pickRead().catch(() => AUTH.refreshWorkspace ? AUTH.refreshWorkspace() : pickRead()).catch(() => {
+      this.constructor.keptPage = null;
+      this.toast(p.err + '. The pick stays on the chips and is read again with the next refresh');
+    });
   }
 
   // Abiomed's Cardiac chips on (the Cardiac view): a pick just made, else the workspace's; only ids the list as read still has
@@ -10831,11 +10848,29 @@ class Component extends DCLogic {
   draftOrMail(who) {
     // a panel names its doctor 'hcp:<id>'; a hospital's panel ('hco:<id>') has no doctor to write to
     who = /^hco:/.test(String(who || '')) ? '' : String(who || '').replace(/^hcp:/, '');
-    const svc = SERVICE.email, c = this.state.emailCard && this.state.emailCard.who === who ? this.state.emailCard : null;
-    const purpose = c?.purpose || svc?.purposes?.[0]?.id || '';
-    if (!who || !HCPS[who] || !svc || !Array.isArray(svc.purposes) || !svc.purposes.length || (purpose === 'custom' && !String(c?.custom || '').trim())) return false;
-    this.openEmail(who, { purpose, custom:c?.custom || '' });
+    const svc = SERVICE.email, saved = this.state.emailCard && this.state.emailCard.who === who ? this.state.emailCard : null;
+    // the sheet's Visit purpose and the page's Purpose card are one pick (emailPurposeFrom)
+    const stop = HCPS[who], view = svc && stop && SERVICE.runSheet && /^\d{10}$/.test(who) ? SERVICE.runSheet.view(who, this.runUi(who), '', patch => this.runSet(who, patch), { name:stop.name || '', specialty:stop.spec || '' }, () => {}) : null;
+    const c = (view && this.emailPurposeFrom(view, svc)) || saved;
+    const purpose = c?.purpose || svc?.purposes?.[0]?.id || '', custom = c?.custom || '';
+    if (!who || !HCPS[who] || !svc || !Array.isArray(svc.purposes) || !svc.purposes.length || (purpose === 'custom' && !String(custom).trim())) return false;
+    this.openEmail(who, { purpose, custom });
     return true;
+  }
+  // The page's Purpose card and the run sheet's Visit purpose are one pick: the sheet holds it (`say`), and the card shows it as the email purpose it
+  // stands for: an own purpose by its label ("Sales visit"), "Your own purpose…" for the typed one, and any other reason as that text
+  emailPurposeFrom(R, svc) {
+    if (!R || !svc || !Array.isArray(svc.purposes) || !svc.purposes.some(o => o.id === 'custom') || !R.rsSayPurpose) return null;
+    const limit = svc.customLimit || 200;
+    if (R.rsSayCustomOn) return { purpose:'custom', custom:String(R.rsSayCustom || '').slice(0, limit) };
+    const own = svc.purposes.find(o => o.id !== 'custom' && o.label === R.rsSayPurpose);
+    return own ? { purpose:own.id, custom:'' } : { purpose:'custom', custom:String(R.rsSayPurpose).slice(0, limit) };
+  }
+  // the card writes the sheet's pick (one pick): an own purpose by its label, Your own purpose… as the sheet's custom text
+  sharePurpose(id, option, custom) {
+    if (!SERVICE.runSheet || !/^\d{10}$/.test(id || '')) return;
+    const u = this.runUi(id), isCustom = !option || option.id === 'custom';
+    this.runSet(id, { say:{ ...u.say, picked:isCustom ? '__custom__' : option.label, custom:isCustom ? String(custom || '') : u.say.custom, full:false } });
   }
   openHref(href, text, who) {
     if (!href) return this.toast('The link isn’t ready yet');
@@ -10947,7 +10982,8 @@ class Component extends DCLogic {
       const bar = row.bar == null ? null : Math.max(3, Math.min(100, Math.round(row.bar)));
       // a value with a link for each of its lines (Primary information's addresses and numbers, `hrefs`): each line its own tap, one with no link plain
       const hrefs = row.hrefs || [];
-      const links = hrefs.length ? String(row.value).split('\n').map((t, i) => ({ t, linkOn:!!hrefs[i], plainOn:!hrefs[i], go:() => this.openHref(hrefs[i], t, who) })) : [];
+      const oneLine = t => /^\S+@\S+\.\S+$/.test(t) || /^\+?[\d().\-\s]{7,}(\s?(x|ext\.?)\s?\d+)?$/i.test(t);
+      const links = hrefs.length ? String(row.value).split('\n').map((t, i) => ({ t, linkOn:!!hrefs[i] && !oneLine(t), linkOneOn:!!hrefs[i] && oneLine(t), plainOn:!hrefs[i] && !oneLine(t), plainOneOn:!hrefs[i] && oneLine(t), go:() => this.openHref(hrefs[i], t, who) })) : [];
       return { ...row, detail:row.detail || '', linked:!!(org || person), plain:!(org || person), stacked:!!row.stack, flat:!row.stack,
         links, linksOn:links.length > 0, valueOn:!links.length,
         barOn:bar !== null, barW:(bar ?? 0) + '%', barBg:row.barColor || '#2447C4',
@@ -12335,9 +12371,9 @@ class Component extends DCLogic {
     // The website's Email card under the brief: pick what the email is for here; Write email opens the draft and writes it (the sheet keeps its own state)
     const emService = SERVICE.email, emOn = !!emService && pMail && scr === 'hcp';
     // (no person yet: `pId` is undefined and so is the kept card, which must not count as a match)
-    const emCard = s.emailCard && s.emailCard.who === pId ? s.emailCard : { who:pId, purpose:emService?.purposes[0]?.id || '', custom:'', picking:false };
+    const emSaved = s.emailCard && s.emailCard.who === pId ? s.emailCard : { who:pId, purpose:emService?.purposes[0]?.id || '', custom:'', picking:false };
     const emReason = !/\p{L}/u.test(P.name || '') ? 'No name on file for this HCP, so no email can be written.' : '';
-    const emBlocked = emReason || (emCard.purpose === 'custom' && !emCard.custom.trim() ? 'Type your purpose first.' : '');
+    // (emCard, the purpose the card shows, and emBlocked follow the run sheet's view below: the sheet's Visit purpose and this card are one pick)
 
     // run
     const idx = Math.min(s.runIdx, Math.max(runList.length - 1, 0));
@@ -12384,6 +12420,11 @@ class Component extends DCLogic {
     const volBarsOn = !ins && scr === 'hcp' && has(P.profileClaims) && P.profileClaims !== '…' && P.profileClaims !== '—' && P.profilePrior != null && Number.isFinite(volBefore) && (volNow > 0 || volBefore > 0);
     const volMix = !ins && !pTarget && scr === 'hcp' ? (P.profilePanels || []).find(p => p.id === 'mix') : null, volTop = !!volMix && (volMix.rows || []).length > 0;
     const RSV = rsOn ? SERVICE.runSheet.view(rsId, this.runUi(rsId), has(rsWho.phone) ? rsWho.phone : '', patch => this.runSet(rsId, patch), { name:rsWho.name || '', specialty:rsWho.spec || '' }, (text, done) => this.copy(text, done)) : NO_RS;
+    // One pick a page: the page's Purpose card shows the purpose the sheet's Visit purpose stands for (an own purpose, "Your own purpose…" for the typed
+    // one, any other reason as its text), and picking on the card picks on the sheet (sharePurpose); the card's own open/closed state stays its own
+    const emShared = rsOn ? this.emailPurposeFrom(RSV, emService) : null;
+    const emCard = emShared ? { ...emSaved, ...emShared } : emSaved;
+    const emBlocked = emReason || (emCard.purpose === 'custom' && !emCard.custom.trim() ? 'Type your purpose first.' : '');
     // a pick in the menu closes it
     const rsPick = go => () => { go(); this.setState({ sheet:null }); };
     // the second row at a stop, as the website's Work step has it: Book appointment on a doctor's stop (Field Pro; the note it leaves needs the doctor's NPI), and the
@@ -12949,9 +12990,9 @@ class Component extends DCLogic {
       pEmailOn:emOn,pEmailScope:emService?.context || '', pEmailPurpose:emService?.purposes.find(o => o.id === emCard.purpose)?.label || '', pEmailPicking:emCard.picking,
       pEmailPick:() => this.setState({ emailCard:{ ...emCard, picking:!emCard.picking } }),
       pEmailPurposes:(emService?.purposes || []).map(o => ({ label:o.label, ...chip(o.id === emCard.purpose),
-        go:() => this.setState({ emailCard:{ ...emCard, purpose:o.id, picking:false } }) })),
+        go:() => { if (rsOn) this.sharePurpose(pId, o, emCard.custom); this.setState({ emailCard:{ ...emSaved, purpose:o.id, custom:emCard.custom, picking:false } }); } })),
       pEmailIsCustom:emCard.purpose === 'custom', pEmailCustom:emCard.custom,
-      onPEmailCustom:e => this.setState({ emailCard:{ ...emCard, custom:e.target.value.slice(0, emService.customLimit) } }),
+      onPEmailCustom:e => { const custom = e.target.value.slice(0, emService.customLimit); if (rsOn) this.sharePurpose(pId, null, custom); this.setState({ emailCard:{ ...emSaved, purpose:'custom', custom, picking:emCard.picking } }); },
       pEmailWriteOff:!!emBlocked, pEmailWriteBg:emBlocked ? '#9CAACB' : '#2447C4', pEmailTip:emBlocked, pEmailWhy:emReason,
       pEmailWrite:() => { if (!emBlocked) this.openEmail(pId, { purpose:emCard.purpose, custom:emCard.custom }); },
       pVisitBrief,pBriefShow:!!pVisitBrief && ins,pBriefBasis:visitBrief?.basis || '',pBriefMessage:visitBrief?.message || (!visitBrief ? 'Measuring this HCP…' : ''),
@@ -13058,10 +13099,13 @@ class Component extends DCLogic {
       runLogBtn: !ins ? 'Log a visit' : A.record ? W.one : 'Add ' + W.one.toLowerCase(),
       // End day opens the summary over the stop's page: Back returns to this stop
       runEnd: () => this.go('summary'),
+      // a stop already marked shows its state with Undo in the collapsed bar in place of Not today and Done (and not again in the open sheet)
       runMarkedOn: !!curId && (s.runDone.includes(curId) || s.runSkip.includes(curId)), runMarked: s.runDone.includes(curId) ? 'Marked done' : 'Marked not today', runUnmark: () => this.runUnmark(curId),
+      runOpenOn: !(!!curId && (s.runDone.includes(curId) || s.runSkip.includes(curId))), runMarkedDone: !!curId && s.runDone.includes(curId),
+      runMarkedWord: s.runDone.includes(curId) ? 'Done' : 'Not today', runMarkedColor: s.runDone.includes(curId) ? '#1C7A4E' : '#5B6478',
       runBookOn, runBooked, runBook: () => this.openBook(curId),
       runRepSheetOn, hBriefSheetOn:fromStop && scr === 'hco' && !!H.visitBrief, runRep: () => rrRow ? this.sheet('report', rrRow.busy ? 'job' : String(rrRow.id)) : SERVICE.runLeakage ? this.openRunLeakage(rrHid, runPlace?.name || (HCOS[rrHid] || {}).name || C.profileSite || '', (HCOS[rrHid] || {}).city || runPlace?.city || '') : this.leakReport(rrHid),
-      runRepLabel: rrRow && rrRow.busy ? 'Generating…' : 'Leakage report',
+      runRepLabel: rrRow && rrRow.busy ? 'Generating…' : 'Report',
       runRepTip: rrRow ? (rrRow.busy ? 'Open the report being generated' : 'Open the leakage report') : (s.reports || []).some(x => x.busy) ? 'One report at a time. Another is generating' : 'Generate leakage report',
       runNext: () => advance('done'), runSkip: () => advance('skip'),
       // the bottom sheet over a page opened from a stop: Done and Not today at hand, the run sheet's other controls one pull up
