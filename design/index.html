@@ -656,7 +656,7 @@ input,textarea,button{font-family:inherit}
                       <button onClick="{{ hDestPrev }}" aria-label="Previous page" title="{{ hDestPrevTip }}" style="width:30px;height:30px;border:1px solid #D7DEEC;border-radius:9px;background:#fff;color:#2447C4;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
                       <button onClick="{{ hDestNext }}" aria-label="Next page" title="{{ hDestNextTip }}" style="width:30px;height:30px;border:1px solid #D7DEEC;border-radius:9px;background:#fff;color:#2447C4;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
                     </span></sc-if>
-                  </div>
+                  </div><sc-if value="{{ hDestMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hDestMoreGo }}" style="width:100%;margin-top:10px;padding:11px 14px;border:0;border-radius:10px;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hDestMoreLabel }}</button></sc-if>
                 </div></sc-if>
               </div>
             </div></sc-if>
@@ -681,7 +681,7 @@ input,textarea,button{font-family:inherit}
                     <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
                     <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
                   </div>
-                </sc-for>
+                </sc-for><sc-if value="{{ hNearMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ hNearMoreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ hNearMoreLabel }}</button></sc-if>
               </div>
             </div></sc-if>
             <sc-for list="{{ hcoPanelsComp }}" as="panel" hint-placeholder-count="0"><div style="padding:12px 18px 0;">
@@ -832,7 +832,7 @@ input,textarea,button{font-family:inherit}
                   <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
                   <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
                 </div>
-              </sc-for>
+              </sc-for><sc-if value="{{ mix.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ mix.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ mix.moreLabel }}</button></sc-if>
               <sc-if value="{{ mix.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ mix.foot }}</span></sc-if>
             </div></div>
             </sc-for>
@@ -1199,7 +1199,7 @@ input,textarea,button{font-family:inherit}
                         </div>
                         <span style="display:flex;height:4px;border-radius:2px;overflow:hidden;background:#EEF1F7;"><span style="width:{{ dx.w }};background:#2447C4;"></span></span>
                       </div>
-                    </sc-for>
+                    </sc-for><sc-if value="{{ pDxMoreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pDxMoreGo }}" style="width:100%;margin-top:2px;padding:11px 14px;border:0;border-radius:10px;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ pDxMoreLabel }}</button></sc-if>
                   </div>
                 </sc-if>
                 <!-- Competitors: the robotics alert, the competitive mix (the website puts it first on Pharma, last elsewhere), then the competitors' payments -->
@@ -1256,7 +1256,7 @@ input,textarea,button{font-family:inherit}
                       <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
                       <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
                     </div>
-                  </sc-for>
+                  </sc-for><sc-if value="{{ mix.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ mix.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ mix.moreLabel }}</button></sc-if>
                   <sc-if value="{{ mix.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ mix.foot }}</span></sc-if>
                 </div>
                 </sc-for>
@@ -1307,7 +1307,7 @@ input,textarea,button{font-family:inherit}
                       <span style="flex:1;text-align:center;font-size:12px;color:#5B6478;">{{ pgr.label }}</span>
                       <button onClick="{{ pgr.next }}" aria-label="Next page" disabled="{{ pgr.nextOff }}" style="padding:9px 12px;border:1px solid #D7DEEC;border-radius:11px;background:#fff;color:#2447C4;font-size:13px;font-weight:650;cursor:pointer;opacity:{{ pgr.nextOp }};">Next</button>
                     </div>
-                  </sc-for>
+                  </sc-for><sc-if value="{{ mix.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ mix.moreGo }}" style="width:100%;padding:11px 14px;border:0;border-top:1px solid #F0F3F8;background:#F7F9FC;color:#2447C4;font-size:13px;font-weight:650;text-align:center;cursor:pointer;">{{ mix.moreLabel }}</button></sc-if>
                   <sc-if value="{{ mix.foot }}" hint-placeholder-val="{{ false }}"><span style="display:block;padding:10px 14px 13px;border-top:1px solid #F0F3F8;font-size:11.5px;color:#7A839A;line-height:1.45;">{{ mix.foot }}</span></sc-if>
                 </div>
                 </sc-for>
@@ -7539,15 +7539,16 @@ class Component extends DCLogic {
     const chips = v.measures.map(m => ({ label:m.label, bg:m.on ? '#fff' : 'transparent', fg:m.on ? '#0B1220' : '#5B6478', sh:m.on ? '0 1px 2px rgba(11,18,32,.14)' : 'none',
       go:() => this.setState({ mixM:{ ...s.mixM, [key]:m.id }, mixP:{ ...s.mixP, [key]:0 } }) }));
     const rows = v.rows.map(r => ({ ...r, nmW:r.own ? 700 : 650, barBg:r.own ? '#2447C4' : '#7A839A', barW:r.width + '%', barOn:v.state !== 'ownOnly', shareOn:!!r.share }));
+    const more = this.moreOf('mix:' + key + '|more', cardHidden(rows, CARD_LIMITS.lines)), cut = more.on && !more.open;
     const msg = v.message || (v.state === 'loading' ? 'Loading…' : '');
-    return { issue:v.issue, retry, list:[{ title:v.title, sub:v.sub, chips, rows, foot:v.foot, msg, msgOn:!!msg, retryOn:v.state === 'failed' && v.subject === 'account', retry,
+    return { issue:v.issue, retry, list:[{ title:v.title, sub:v.sub, chips, rows:cut ? rows.slice(0, CARD_LIMITS.lines) : rows, moreOn:more.on, moreLabel:more.label, moreGo:more.go, foot:v.foot, msg, msgOn:!!msg, retryOn:v.state === 'failed' && v.subject === 'account', retry,
       shareOn:!!v.share, shareK:v.share ? v.share.k : '', shareV:v.share ? v.share.v : '', shareD:v.share ? v.share.d : '',
       dFg:v.share && v.share.dir === 'up' ? '#1C7A4E' : v.share && v.share.dir === 'down' ? '#B42318' : '#5B6478',
-      pager:this.pager(v.page, v.total, p => this.setState({ mixP:{ ...s.mixP, [key]:p } }), 20, true) }] };
+      pager:cut ? [] : this.pager(v.page, v.total, p => this.setState({ mixP:{ ...s.mixP, [key]:p } }), 20, true) }] };
   }
   nearbyView(H) {
     const s = this.state, on = !!SERVICE.opportunity && !!this.acct().fieldPro && !!H && !String(H.id).startsWith('org:');
-    const out = { hNearOn:on, hNearTitle:'', hNearSub:'', hNearHeadOn:false, hNearHead:'', hNearRows:[], hNearPager:[], hNearRetryOn:false, hNearRetry: () => this.loadNearby(true) };
+    const out = { hNearOn:on, hNearTitle:'', hNearSub:'', hNearHeadOn:false, hNearHead:'', hNearRows:[], hNearPager:[], hNearMoreOn:false, hNearMoreLabel:'', hNearMoreGo:() => {}, hNearRetryOn:false, hNearRetry: () => this.loadNearby(true) };
     if (!on) return out;
     const yr = bookYr(), n = s.hNear && s.hNear.id === H.id ? s.hNear : null, count = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     out.hNearTitle = 'Opportunity inside ' + (n?.data?.miles || 50) + ' miles · ' + yr;
@@ -7562,14 +7563,16 @@ class Component extends DCLogic {
     if (!rows.length) return out;
     out.hNearHeadOn = true;
     out.hNearHead = 'FACILITIES IN THE RADIUS · BY ' + (dollars ? 'OPPORTUNITY' : 'VOLUME') + ' · ' + yr;
-    const pages = Math.max(1, Math.ceil(rows.length / TARGET_PAGE_SIZE)), page = Math.min(s.hNearPage || 0, pages - 1);
-    out.hNearRows = rows.slice(page * TARGET_PAGE_SIZE, (page + 1) * TARGET_PAGE_SIZE).map(({ r, v }, i) => {
+    const more = this.moreOf('hco:' + H.id + '|near|more', cardHidden(rows, CARD_LIMITS.lines)), cut = more.on && !more.open;
+    const pages = Math.max(1, Math.ceil(rows.length / TARGET_PAGE_SIZE)), page = cut ? 0 : Math.min(s.hNearPage || 0, pages - 1);
+    Object.assign(out, { hNearMoreOn:more.on, hNearMoreLabel:more.label, hNearMoreGo:more.go });
+    out.hNearRows = rows.slice(page * TARGET_PAGE_SIZE, cut ? CARD_LIMITS.lines : (page + 1) * TARGET_PAGE_SIZE).map(({ r, v }, i) => {
       const mine = !!(HCOS[r.id] && HCOS[r.id].mine);
       return { n:page * TARGET_PAGE_SIZE + i + 1, name:r.name, value:dollars ? money(v) : count(v), rkBg:mine ? '#2447C4' : '#EDF1FB', rkFg:mine ? '#fff' : '#22409F',
         sub:[r.area, r.dist == null ? '' : (r.dist < 10 ? Number(r.dist.toFixed(1)) : Math.round(r.dist)) + ' mi'].filter(Boolean).join(' · '),
         open: () => { SERVICE.rememberEntity?.(r); if (HCOS[r.id]) this.go('hco', r.id); } };
     });
-    out.hNearPager = this.pager(page, rows.length, p => this.setState({ hNearPage:p }));
+    out.hNearPager = cut ? [] : this.pager(page, rows.length, p => this.setState({ hNearPage:p }));
     return out;
   }
   areaOk(dist, boro) { const s = this.state; return s.omMode === 'near' ? dist != null && dist <= s.omRadius : s.omCity === 'All cities' || boro === s.omCity; }
@@ -12590,7 +12593,9 @@ class Component extends DCLogic {
     const hCanReport = !!SH.reports && !WORKSPACE.drugAccount && !String(H.id).startsWith('org:');
     // where the cases went (the website's DestinationsCard): five to a page, each one's share of the destinations listed
     const hDestAll = H.profileDestinations || [], hDestSize = TARGET_PAGE_SIZE, hDestTotal = hDestAll.reduce((n, d) => n + d.count, 0);
-    const hDestPages = Math.max(1, Math.ceil(hDestAll.length / hDestSize)), hDestPage = Math.min(s.hDestPage || 0, hDestPages - 1);
+    // a long list opens on its first rows (CARD_LIMITS.lines) and its "Show more" opens the page of 20 and its pager
+    const hDestMore = this.moreOf('hco:' + H.id + '|dest|more', cardHidden(hDestAll, CARD_LIMITS.lines)), hDestCut = hDestMore.on && !hDestMore.open;
+    const hDestPages = Math.max(1, Math.ceil(hDestAll.length / hDestSize)), hDestPage = hDestCut ? 0 : Math.min(s.hDestPage || 0, hDestPages - 1);
     const hDestBilled = hDestAll.some(d => d.billed !== undefined);
     const hDestUnit = H.profileLeakUnit || 'case', hLeakWait = !H.profileLeakState && CODE_GROUPS.length > 0 && !String(H.id).startsWith('org:');
     const hSharePct = (n, total) => { if (total <= 0) return '—'; const v = 100 * n / total; return v > 0 && v < 0.1 ? '<0.1%' : v.toFixed(1) + '%'; };
@@ -12913,10 +12918,10 @@ class Component extends DCLogic {
       hDestOn:hDestOnNow, hDestUnit:hDestUnit === 'case' ? 'CASES' : 'PROCEDURES',
       // BILLED only for a procedure group whose destinations carry charges (AccountParts.tsx:380-397); "—" for one without
       hDestBilledOn:hDestBilled,
-      hDests:hDestAll.slice(hDestPage * hDestSize, (hDestPage + 1) * hDestSize).map((d, i) => ({ rank:hDestPage * hDestSize + i + 1, name:d.name, place:d.place, count:d.count.toLocaleString('en-US'), billedOn:hDestBilled, billed:d.billed || '—', share:hSharePct(d.count, hDestTotal),
+      hDests:hDestAll.slice(hDestPage * hDestSize, hDestCut ? CARD_LIMITS.lines : (hDestPage + 1) * hDestSize).map((d, i) => ({ rank:hDestPage * hDestSize + i + 1, name:d.name, place:d.place, count:d.count.toLocaleString('en-US'), billedOn:hDestBilled, billed:d.billed || '—', share:hSharePct(d.count, hDestTotal),
         figures:d.count.toLocaleString('en-US') + ' ' + hDestUnit + (d.count === 1 ? '' : 's') + (hDestBilled && d.billed ? ' · ' + d.billed + ' billed' : '') })),
       hDestFoot:'Share is of the ' + hDestAll.length.toLocaleString('en-US') + ' destination' + (hDestAll.length === 1 ? '' : 's') + ' on file.',
-      hDestPaged:hDestPages > 1,
+      hDestPaged:!hDestCut && hDestPages > 1, hDestMoreOn:hDestMore.on, hDestMoreLabel:hDestMore.label, hDestMoreGo:hDestMore.go,
       hDestRange:(hDestPage * hDestSize + 1).toLocaleString('en-US') + '–' + Math.min(hDestAll.length, (hDestPage + 1) * hDestSize).toLocaleString('en-US') + ' of ' + hDestAll.length.toLocaleString('en-US'),
       hDestPrev:() => { if (hDestPage > 0) this.setState({ hDestPage:hDestPage - 1 }); }, hDestPrevTip:hDestPage === 0 ? 'This is the first page' : 'Previous page',
       hDestNext:() => { if (hDestPage < hDestPages - 1) this.setState({ hDestPage:hDestPage + 1 }); }, hDestNextTip:hDestPage >= hDestPages - 1 ? 'This is the last page' : 'Next page',
@@ -13025,8 +13030,9 @@ class Component extends DCLogic {
           pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:d.visits === top ? '#2447C4' : '#B9C8F2' })) }; })(),
       pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
-        return { pDxShareNote:rows.length ? 'Share of the patients on the codes listed' : '',
-          pDx:rows.map(r => ({ label:r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US'),
+        const dxMore = this.moreOf('hcp:' + pId + '|dx|more', cardHidden(rows, CARD_LIMITS.lines)), dxCut = dxMore.on && !dxMore.open;
+        return { pDxShareNote:rows.length ? 'Share of the patients on the codes listed' : '', pDxMoreOn:dxMore.on, pDxMoreLabel:dxMore.label, pDxMoreGo:dxMore.go,
+          pDx:(dxCut ? rows.slice(0, CARD_LIMITS.lines) : rows).map(r => ({ label:r.description || r.code, code:r.code, n:Number(r.count || 0).toLocaleString('en-US'),
             share:sum > 0 ? Math.round(100 * Number(r.count || 0) / sum) + '%' : '', w:Math.max(2, Math.round(100 * Number(r.count || 0) / top)) + '%' })) }; })(),
       // Visits by month: a calendar shaded by what the doctor's weekdays carry (one row a weekday, no count a date, so no cell prints a figure)
       ...(() => { const days = Array.isArray(P.profileDays) ? P.profileDays : [], names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'],
