@@ -549,7 +549,7 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
                             <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
@@ -744,7 +744,7 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
                             <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
@@ -957,7 +957,7 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
                             <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
@@ -1215,7 +1215,6 @@ input,textarea,button{font-family:inherit}
                             <div style="width:100%;height:{{ pd.h }};border-radius:6px 6px 2px 2px;background:{{ pd.bg }};"></div>
                             <span style="white-space:nowrap;width:100%;text-align:center;font-size:11px;font-weight:600;color:{{ pd.fg }};">{{ pd.day }}</span>
                             <span style="white-space:nowrap;width:100%;min-height:13px;text-align:center;font-size:10.5px;color:#7A839A;">{{ pd.share }}</span>
-                            <span style="white-space:nowrap;width:100%;min-height:{{ pd.mh }};text-align:center;font-size:10px;font-weight:700;color:#B45309;">{{ pd.mark }}</span>
                           </div>
                         </sc-for>
                       </div>
@@ -1560,7 +1559,7 @@ input,textarea,button{font-family:inherit}
                     </sc-if>
                     <sc-if value="{{ panel.pickOn }}" hint-placeholder-val="{{ false }}">
                       <div style="padding:10px 14px;border-top:1px solid #F0F3F8;">
-                        <div aria-label="Show" style="display:flex;overflow-x:auto;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
+                        <div aria-label="Show" style="display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:12px;background:#E6EAF2;">
                           <sc-for list="{{ panel.pickChips }}" as="o" hint-placeholder-count="2">
                             <button onClick="{{ o.go }}" style="flex:1 0 auto;padding:8px 11px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12.5px;font-weight:650;white-space:nowrap;cursor:pointer;">{{ o.label }}</button>
                           </sc-for>
@@ -6369,6 +6368,8 @@ const statTile = x => ({ v2:'', pipsOn:false, pips:[], tip:'', kh:'0px', c:x.v =
 const statTiles = list => list.map(x => statTile({ kh:'0px', ...x }));
 // a grid of tiles with an odd count takes the first of these figures the page already reads (never an empty cell); with none to add, the grid's
 // last tile spans the row (data-span-last)
+// a tile shows only a figure that exists: an empty value or a lone dash is dropped ("…" is a figure still being read and stays)
+const hasFig = v => v != null && String(v).trim() !== '' && !/^[—–-]$/.test(String(v).trim());
 const fillTiles = (tiles, extras) => { const more = tiles.length % 2 ? (extras || []).find(x => x && x.v != null && x.v !== '' && x.v !== '—' && x.v !== '…') : null; return more ? [...tiles, more] : tiles; };
 // Kura's advocacy, one colour by score and the five pips it fills: the Targets row's cell and the doctor's tile both draw them
 const advTone = n => n >= 4 ? '#1C7A4E' : n === 3 ? '#B7791F' : '#C0392B';
@@ -11311,8 +11312,9 @@ class Component extends DCLogic {
         open:() => { if (org) this.go('hco', row.org); else if (person) this.go('hcp', row.npi, from ? { from } : null); } };
     });
     // one figure size a card: all figures stand tall, a card with words in it sets them all at the words' size
-    const tileFs = (panel.tiles || []).every(t => /^[\d.,%+\-−≥$KMB —]+$/.test(String(t.v))) ? '22px' : '15px';
-    const allTiles = (panel.tiles || []).map(t => ({ s:'', ...t, fs:tileFs }));
+    const figTiles = (panel.tiles || []).filter(t => hasFig(t.v));
+    const tileFs = figTiles.every(t => /^[\d.,%+\-−≥$KMB —]+$/.test(String(t.v))) ? '22px' : '15px';
+    const allTiles = figTiles.map(t => ({ s:'', ...t, fs:tileFs }));
     const tiles = cardCut(allTiles, CARD_LIMITS.tiles, open);
     const tilesTop = panel.tilesAfter ? [] : tiles, tilesBottom = panel.tilesAfter ? tiles : [];
     const choices = panel.pick || [], own = choices.some(o => o.on != null);
@@ -12846,7 +12848,7 @@ class Component extends DCLogic {
     const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:viewList.includes(id) ? 'In route, ' + caseName(p.name) : 'Add ' + caseName(p.name) + ' to route',open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
     const hPeopleMore = this.moreOf('hco:' + H.id + '|people|more', cardHidden(hPeopleRows, CARD_LIMITS.people));
     const hBriefAll = H.visitBrief?.sections || [], hBriefMore = this.moreOf('hco:' + H.id + '|brief|more', cardHidden(hBriefAll, CARD_LIMITS.brief));
-    const hCapAll = H.profileCapacity || [], hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
+    const hCapAll = (H.profileCapacity || []).filter(t => hasFig(t.v)), hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
     const hProfile = { ...H,...H.profileLeak,share:H.profileMarket?.share ?? H.share };
     // a tile still being read says so (…), as the website's skeleton does, not "—", which says there is none
     const hMarketWait = !H.profileMarket && !has(H.share) && CODE_GROUPS.length > 0 && !String(H.id).startsWith('org:');
@@ -12868,16 +12870,17 @@ class Component extends DCLogic {
       { k:'OPPORTUNITY',v:H.opp === '—' && H.profileOpp ? H.profileOpp : H.opp,s:'billed charges\u00a0·\u00a0' + pYear,c:'#22409F' },
       { k:'IN-RADIUS SHARE',v:hMarketWait ? '…' : hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + '\u00a0miles',c:'#0B1220' },
       ...(has(hProfile.leak) ? [{ k:'LEAKING $',v:hProfile.leak,s:'billed charges of cases that left · ' + hLeakPeriod,c:'#A94D1B' }] : []),
-    ];
+    ].filter(x => hasFig(x.v));
     // the book is still being read, so whether this account is a target is not known yet
     const hChecking = WORKSPACE.hcoTargetsState === 'loading';
     const hcoSections = [];
+    const hFigs = (H.profileFigures || []).filter(f => hasFig(f.v));
     if (WORKSPACE.view === 'cardiac_sales' || WORKSPACE.drugAccount) hcoSections.push({
       title:WORKSPACE.drugAccount ? ((WORKSPACE.drug || {}).label || 'Drug') + ' at this account' : 'Cardiac patients · All cardiac diagnoses', dx:!WORKSPACE.drugAccount,
-      stats:statTiles(H.profileFigures || []),
+      stats:statTiles(hFigs),
       message:WORKSPACE.drugAccount && !WORKSPACE.drug ? 'No drug is configured for this company.'
         : H.profileFiguresFailed ? (WORKSPACE.drugAccount ? 'Account figures are temporarily unavailable.' : 'These cardiac figures couldn’t be loaded.')
-          : !H.profileFigures ? 'Loading account figures…' : !H.profileFigures.length ? (WORKSPACE.drugAccount ? 'No figures available for this account.' : 'No cardiac figures for this account.') : '',
+          : !H.profileFigures ? 'Loading account figures…' : !hFigs.length ? (WORKSPACE.drugAccount ? 'No figures available for this account.' : 'No cardiac figures for this account.') : '',
     });
     if (hcoStats.length) hcoSections.push({ title:WORKSPACE.view === 'cardiac_sales' ? (cgWord(CODE_GROUPS[0]?.name) || 'Selected codes') : '',stats:statTiles(fillTiles(hcoStats, hMore)),message:'' });
     // each card of figures opens on its first six (CARD_LIMITS) and a "Show more" below it opens the rest
@@ -13139,7 +13142,7 @@ class Component extends DCLogic {
       hCapTilesOn:H.profileCapacityState === 'ready',
       hCapTiles:cardCut(hCapAll.map(t => ({ ...t, fs:hCapAll.every(x => String(x.v).length <= 12) ? '19px' : '15px', c:t.v === '—' ? '#7A839A' : '#0B1220' })), CARD_LIMITS.tiles, hCapMore.open),
       hCapMoreOn:hCapMore.on, hCapMoreLabel:hCapMore.label, hCapMoreGo:hCapMore.go,
-      hCapMsg:H.profileCapacityState === 'ready' ? '' : H.profileCapacityState === 'none' ? 'This account has no hospital record linked, so capacity isn’t known.'
+      hCapMsg:H.profileCapacityState === 'ready' ? (hCapAll.length ? '' : 'No capacity figures on record for this account.') : H.profileCapacityState === 'none' ? 'This account has no hospital record linked, so capacity isn’t known.'
         : H.profileCapacityState === 'failed' ? 'Couldn’t be loaded. Try again in a moment.' : 'Loading the hospital record…',
       hYrOn, hYrTitle:hYr && hYr.patients && !hYr.stored ? 'Patients by year' : 'Procedure volume by year',
       hYrSub:H.name + ' · ' + (hYr ? hYr.partial : pYear + 1) + '* is a partial year, claims still flowing in',
@@ -13279,7 +13282,7 @@ class Component extends DCLogic {
         return { pDaysOn:scr === 'hcp' && top > 0, pDaysTotalOn:!org, pDaysOrgOn:org, pDayModesOn:orgs, pDaysRange:org ? R.rsDowRange : wk?.detail || '',
           pDayModes:orgs ? [chip('Total', !org, () => setMode('total')), ...(R.rsDowModes || []).map(m => chip(m.label, org && !!m.on, () => { m.go(); setMode('org'); }))] : [],
           pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' + (lowKey ? ' \u00b7 Lightest weekday: ' + low.day + ' \u00b7 ' + low.visits.toLocaleString('en-US') + ' visits' : '') : ''),
-          pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:lowKey && three(d) === lowKey ? '#E9A15B' : d.visits === top ? '#2447C4' : '#B9C8F2', fg:lowKey && three(d) === lowKey ? '#B45309' : '#5B6478', mark:lowKey && three(d) === lowKey ? 'Lightest' : '', mh:lowKey ? '13px' : '0px' })) }; })(),
+          pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:lowKey && three(d) === lowKey ? '#E9A15B' : d.visits === top ? '#2447C4' : '#B9C8F2', fg:lowKey && three(d) === lowKey ? '#B45309' : '#5B6478' })) }; })(),
       pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
         const dxMore = this.moreOf('hcp:' + pId + '|dx|more', cardHidden(rows, CARD_LIMITS.lines)), dxCut = dxMore.on && !dxMore.open;
