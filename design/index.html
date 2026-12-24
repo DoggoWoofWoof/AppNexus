@@ -306,7 +306,7 @@ input,textarea,button{font-family:inherit}
                   <div style="display:flex;flex-direction:column;gap:5px;border-top:1px solid #DDE4EF;background:#EDF1F7;padding:7px 13px 8px;">
                     <button onClick="{{ t.open }}" aria-label="{{ t.profileLabel }}" style="min-width:0;display:flex;align-items:flex-start;gap:16px;border:0;background:none;padding:0;text-align:left;cursor:pointer;">
                       <sc-for list="{{ t.metrics }}" as="m" hint-placeholder-count="3">
-                        <span title="{{ m.tip }}" style="display:flex;flex:1 0 auto;flex-direction:column;align-items:flex-start;">
+                        <span title="{{ m.tip }}" style="display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:flex-start;">
                           <span title="{{ m.ktip }}" style="display:block;white-space:nowrap;font-size:11px;line-height:1.25;color:#7A839A;">{{ m.label }}</span>
                           <sc-if value="{{ m.big }}" hint-placeholder-val="{{ true }}"><span style="display:block;font-size:15px;line-height:1.2;font-weight:650;margin-top:2px;color:{{ m.c }};">{{ m.v }}</span></sc-if>
                           <sc-if value="{{ m.small }}" hint-placeholder-val="{{ false }}"><span style="display:block;font-size:13px;line-height:1.25;font-weight:650;margin-top:2px;color:{{ m.c }};">{{ m.v }}</span></sc-if>
@@ -2389,13 +2389,13 @@ input,textarea,button{font-family:inherit}
                 <div style="min-width:0;">
                   <div style="display:flex;align-items:center;gap:8px;"><span style="flex:1;min-width:0;font-size:15px;font-weight:700;">{{ omTitle }}</span><sc-if value="{{ omExportOn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ omExport }}" style="flex:0 0 auto;border:0;background:none;color:#2447C4;font-size:11.5px;font-weight:650;cursor:pointer;padding:0;display:flex;align-items:center;gap:3px;white-space:nowrap;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"></path></svg>Export</button></sc-if></div>
                   <div style="font-size:12px;color:#5B6478;margin-top:2px;">{{ omSummary }}</div>
-                  <div style="display:flex;padding:3px;border-radius:10px;background:#E6EAF2;margin-top:8px;">
+                  <sc-if value="{{ omListOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;padding:3px;border-radius:10px;background:#E6EAF2;margin-top:8px;">
                     <sc-for list="{{ omGroups }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.go }}" style="flex:1;padding:6px 10px;border:0;border-radius:8px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap;">{{ o.label }}</button></sc-for>
-                  </div>
+                  </div></sc-if>
                   <sc-if value="{{ omSearchRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ omSearchRetry }}" style="border:0;background:none;color:#2447C4;font-size:12px;font-weight:700;padding:3px 0;cursor:pointer;">Try again</button></sc-if>
                   <sc-if value="{{ omMoneyNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;color:#5B6478;margin-top:4px;">{{ omMoneyNote }}</div></sc-if>
                   <sc-if value="{{ omLimitNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;color:#5B6478;margin-top:4px;">{{ omLimitNote }}</div></sc-if>
-                  <div style="font-size:11px;font-weight:650;color:#3C4557;margin-top:7px;">{{ omLegendHead }}</div>
+                  <sc-if value="{{ omListOn }}" hint-placeholder-val="{{ true }}"><div style="font-size:11px;font-weight:650;color:#3C4557;margin-top:7px;">{{ omLegendHead }}</div>
                   <sc-if value="{{ omBandsOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;"><sc-for list="{{ omBands }}" as="b" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:4px;font-size:10px;color:#5B6478;"><span style="width:10px;height:10px;border-radius:2px;background:{{ b.c }};"></span><span>{{ b.label }}</span></span></sc-for></div></sc-if>
                   <sc-if value="{{ omGradOn }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10px;color:#7A839A;"><span>0</span><span style="display:flex;gap:2px;"><sc-for list="{{ omGrad }}" as="g" hint-placeholder-count="5"><span style="width:22px;height:6px;border-radius:2px;background:{{ g.c }};"></span></sc-for></span><span>{{ omGradMax }}</span></div></sc-if>
                   <sc-if value="{{ omHeatNoteOn }}" hint-placeholder-val="{{ false }}"><div style="margin-top:5px;font-size:10.5px;color:#7A839A;line-height:1.35;"><span>{{ omHeatNote }}</span><sc-if value="{{ omHeatRetryOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ omHeatRetry }}" style="margin-left:6px;border:0;background:none;color:#2447C4;font-size:10.5px;font-weight:650;cursor:pointer;padding:0;">Try again</button></sc-if></div></sc-if>
@@ -2403,14 +2403,14 @@ input,textarea,button{font-family:inherit}
                     <sc-if value="{{ omScaleOn }}" hint-placeholder-val="{{ true }}"><span>{{ omLegendLo }}</span>
                     <span style="display:flex;gap:2px;"><span style="width:18px;height:6px;border-radius:2px;background:#BFE6DC;"></span><span style="width:18px;height:6px;border-radius:2px;background:#7FCBBE;"></span><span style="width:18px;height:6px;border-radius:2px;background:#3F74D6;"></span><span style="width:18px;height:6px;border-radius:2px;background:#22409F;"></span></span>
                     <span>{{ omLegendHi }}</span></sc-if><span style="margin-left:4px;">{{ omLegendNote }}</span>
-                  </div>
+                  </div></sc-if>
                 </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;margin:0 16px 8px;padding:0 11px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
+              <sc-if value="{{ omListOn }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:8px;margin:0 16px 8px;padding:0 11px;height:38px;flex:0 0 38px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7A839A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
                 <input data-native="search" value="{{ omQ }}" onChange="{{ onOmQ }}" placeholder="{{ omQHint }}" aria-label="{{ omQHint }}" style="flex:1;min-width:0;border:0;outline:0;font-size:14px;background:transparent;color:#0B1220;">
                 <sc-if value="{{ hasOmQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearOmQ }}" aria-label="Clear search" style="width:24px;height:24px;border-radius:50%;border:0;background:#EEF1F7;color:#5B6478;cursor:pointer;font-size:11.5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18 M6 6l12 12"></path></svg></button></sc-if>
-              </div>
+              </div></sc-if>
               <div style="flex:1;min-height:0;overflow-y:auto;border-top:1px solid #F0F3F8;">
                 <sc-if value="{{ omQEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:14px 16px;font-size:13px;line-height:1.4;color:#5B6478;">{{ omQEmpty }}</div></sc-if>
                 <sc-if value="{{ omIsAll }}" hint-placeholder-val="{{ true }}">
@@ -3835,7 +3835,7 @@ input,textarea,button{font-family:inherit}
                 <sc-if value="{{ fullContactOn }}" hint-placeholder-val="{{ true }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                     <sc-for list="{{ fullContact }}" as="c" hint-placeholder-count="2">
-                      <button onClick="{{ c.go }}" disabled="{{ c.off }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid #F0F3F8;background:#fff;cursor:pointer;text-align:left;"><span style="white-space:nowrap;font-size:11px;color:#7A839A;width:56px;">{{ c.k }}</span><span style="flex:1;min-width:0;font-size:14px;color:#2447C4;font-weight:600;white-space:nowrap;">{{ c.v }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+                      <button onClick="{{ c.go }}" disabled="{{ c.off }}" style="display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid #F0F3F8;background:#fff;cursor:pointer;text-align:left;"><span style="white-space:nowrap;font-size:11px;color:#7A839A;width:56px;">{{ c.k }}</span><span style="flex:1;min-width:0;font-size:14px;color:#2447C4;font-weight:600;">{{ c.v }}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AA3B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
                     </sc-for>
                   </div>
                 </sc-if>
@@ -11728,6 +11728,8 @@ class Component extends DCLogic {
       // the colour steps (omColor) in the map's own unit, on the scale the largest value in view set
       omLegendHead: layer === 'Pins' ? Nouns + ' not in your book · ' + bookYr()
         : (unit === '$' || unit === '$K' ? 'Procedure value' : unit.charAt(0).toUpperCase() + unit.slice(1)) + ' not in your book · by ' + layer.toLowerCase() + ' · ' + bookYr(),
+      // an empty list that says why (all in the book, none read) keeps only that line: no switch, key or search over nothing
+      omListOn: !emptyWhy,
       omLegendNote: layer === 'Pins' ? 'Size = ' + (unit === '$' || unit === '$K' ? 'procedure value' : 'volume') : layer === 'ZIP' ? 'Bigger circle = more value' : '',
       omLegendLo: '<' + fmt(Math.round(25 * vMax / 134)), omLegendHi: unit === '$K' || unit === '$' ? fmt(Math.round(100 * vMax / 134)) + '+' : Math.round(100 * vMax / 134).toLocaleString('en-US') + '+ ' + unit,
       omGroups: [['all','All'], ['zip','By ' + (detail ? heatNoun[0] : 'ZIP')]].map(([k, label]) => ({ label, ...segOf(s.omGroup === k), go: () => this.setState({ omGroup:k, omSel:null }) })),
