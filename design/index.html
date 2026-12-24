@@ -5568,7 +5568,9 @@ const affiliation = (site, city) => {
 // a tap draws the list again without casing every city and specialty in a large book
 const MINE_ROWS = new WeakMap();
 // an organisation sent in capitals, cased; a one-word name (UCSF, MSKCC) is left as sent
-const caseOrg = s => { const t = String(s ?? '').trim(); return t.split(/\s+/).length < 2 ? t : casePlace(t); };
+// an organisation's short capitals stay capitals once cased, as the app's titleCase keeps them ("HCA HEALTHCARE" reads HCA Healthcare, "CHI HEALTH" CHI Health)
+const ORG_CAPS = /\b(Hca|Chi|Nyu|Upmc|Ohsu|Ucla|Ucsf|Ucsd|Usc|Unc|Uab|Osu|Uf|Lsu|Wvu|Uams|Umc|Uvm|Unm|Musc|Ssm|Osf|Nch|Vhs|Jfk|Hshs|Llc|Pllc|Llp|Idn|Uc|Va)\b/g;
+const caseOrg = s => { const t = String(s ?? '').trim(); return t.split(/\s+/).length < 2 ? t : t === t.toUpperCase() ? casePlace(t).replace(ORG_CAPS, w => w.toUpperCase()) : casePlace(t); };
 // a line that opens with a name in capitals (NEIL MOTZKIN added) shows it cased
 // a count's unit read for one: "1 claim", "1 procedure since 2022" (its first word loses its s)
 const unitFor = (n, unit) => n === 1 ? unit.replace(/^(\w+?)s\b/, '$1') : unit;
