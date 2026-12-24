@@ -251,10 +251,10 @@ input,textarea,button{font-family:inherit}
                    <sc-if value="{{ t.insRmOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.rmGo }}" aria-label="{{ t.rmLabel }}" title="{{ t.rmTitle }}" style="width:32px;height:32px;flex:0 0 32px;border-radius:9px;border:1px solid #D7DEEC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A839A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14 M19 5L5 19"></path></svg></button></sc-if>
                 </div>
                  <sc-if value="{{ t.flagBelow }}" hint-placeholder-val="{{ false }}">
-                   <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:0 13px 9px;">
+                   <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:0 13px 9px;">
                     <sc-if value="{{ t.flagTap }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.flagGo }}" title="Click to change status" style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;border:0;background:{{ t.flagBg }};color:{{ t.flagFg }};cursor:pointer;display:flex;align-items:center;gap:3px;">{{ t.flag }}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></sc-if>
                     <sc-if value="{{ t.flagStill }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;font-weight:650;padding:4px 8px;border-radius:7px;background:{{ t.flagBg }};color:{{ t.flagFg }};">{{ t.flag }}</span></sc-if>
-                    <sc-if value="{{ t.hasFlagSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:11.5px;color:#7A839A;">{{ t.flagSub }}</span></sc-if>
+                    <sc-if value="{{ t.hasFlagSub }}" hint-placeholder-val="{{ false }}"><span style="align-self:stretch;font-size:11.5px;color:#7A839A;">{{ t.flagSub }}</span></sc-if>
                   </div>
                 </sc-if>
                 <sc-if value="{{ t.hcoCard }}" hint-placeholder-val="{{ false }}">
@@ -621,10 +621,14 @@ input,textarea,button{font-family:inherit}
                     </div>
                   </sc-for>
                 </div></sc-if>
-                <div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:12.5px;">
+                <sc-if value="{{ hQtrOneRow }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:12.5px;">
                   <span><span style="color:#2447C4;font-weight:700;">{{ hQtrStay }}</span></span>
                   <span style="text-align:right;"><span style="color:#A94D1B;font-weight:700;">{{ hQtrOut }}</span></span>
-                </div>
+                </div></sc-if>
+                <sc-if value="{{ hQtrTwoRows }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:2px;margin-top:12px;font-size:12.5px;">
+                  <div style="color:#2447C4;font-weight:700;">{{ hQtrStay }}</div>
+                  <div style="text-align:right;color:#A94D1B;font-weight:700;">{{ hQtrOut }}</div>
+                </div></sc-if>
                 <div style="display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:6px;background:#DD6134;"><span style="width:{{ hQtrSplit }};background:#2447C4;"></span></div>
                 <div role="status" style="margin-top:10px;font-size:12px;line-height:1.45;color:#5B6478;">{{ hQtrNote }}</div>
                 <sc-for list="{{ hQtrLines }}" as="ln" hint-placeholder-count="0"><div style="margin-top:6px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;"><div style="font-size:12px;line-height:1.45;color:#5B6478;">{{ ln.text }}</div><sc-if value="{{ ln.moreOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ln.moreGo }}" style="padding:0;border:0;background:transparent;color:#2447C4;font-size:12px;font-weight:650;cursor:pointer;">{{ ln.moreLabel }}</button></sc-if></div></sc-for>
@@ -874,7 +878,8 @@ input,textarea,button{font-family:inherit}
             </div></sc-if>
             <!-- the hospital's providers come right after its brief, ahead of the figures -->
             <sc-if value="{{ hShowPeople }}" hint-placeholder-val="{{ true }}"><div style="padding:12px 18px 0;">
-              <div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 2px;"><span style="font-size:17px;font-weight:700;">{{ hPeopleTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hPeopleMeta }}</span></div>
+              <sc-if value="{{ hPeopleMetaOneRow }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 2px;"><span style="font-size:17px;font-weight:700;">{{ hPeopleTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hPeopleMeta }}</span></div></sc-if>
+              <sc-if value="{{ hPeopleMetaStack }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:2px;padding:0 2px;"><span style="font-size:17px;font-weight:700;">{{ hPeopleTitle }}</span><span style="font-size:12px;color:#5B6478;">{{ hPeopleMeta }}</span></div></sc-if>
               <div style="margin-top:9px;background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
                 <sc-if value="{{ hPeopleEmpty }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:14px;font-size:13px;color:#5B6478;">{{ hPeopleEmpty }}</div></sc-if>
                 <sc-for list="{{ hHcps }}" as="r" hint-placeholder-count="2">
@@ -1278,7 +1283,9 @@ input,textarea,button{font-family:inherit}
                           <sc-if value="{{ cd.loading }}" hint-placeholder-val="{{ false }}"><div style="height:120px;border-radius:12px;background:#EEF1F7;"></div></sc-if>
                           <sc-if value="{{ cd.fell }}" hint-placeholder-val="{{ false }}"><span style="font-size:12.5px;line-height:1.45;color:#5B6478;">{{ cd.fell }}</span></sc-if>
                           <sc-if value="{{ cd.listOn }}" hint-placeholder-val="{{ true }}">
-                            <div style="display:flex;align-items:baseline;gap:6px;"><span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;min-width:0;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="flex:0 1 auto;max-width:55%;text-align:right;font-size:12px;color:#7A839A;">{{ cd.note }}</span></div>
+                            <!-- the total, what it counts and the note share a row while they fit it; a long total puts the note on its own line, so the words never break -->
+                            <sc-if value="{{ cd.noteSide }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;gap:6px;"><span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;min-width:0;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span><span style="flex:0 1 auto;max-width:55%;text-align:right;font-size:12px;color:#7A839A;">{{ cd.note }}</span></div></sc-if>
+                            <sc-if value="{{ cd.noteBelow }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:2px;"><div style="display:flex;align-items:baseline;gap:6px;"><span style="flex:0 0 auto;white-space:nowrap;font-family:'Source Serif 4',Georgia,serif;font-size:22px;color:#0B1220;">{{ cd.total }}</span><span style="flex:1;min-width:0;font-size:12.5px;color:#5B6478;">{{ cd.measure }}</span></div><span style="font-size:12px;color:#7A839A;">{{ cd.note }}</span></div></sc-if>
                           </sc-if>
                           <sc-if value="{{ cd.searchOn }}" hint-placeholder-val="{{ false }}">
                             <div style="display:flex;align-items:center;gap:8px;padding:0 11px;height:36px;border-radius:11px;border:1px solid #D7DEEC;background:#fff;">
@@ -1464,7 +1471,7 @@ input,textarea,button{font-family:inherit}
                 </sc-if>
                 <sc-if value="{{ pRowsOn }}" hint-placeholder-val="{{ false }}">
                   <div style="background:#fff;border:1px solid #E1E6F0;border-radius:16px;overflow:hidden;">
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:13px 14px;">
+                    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:13px 14px;">
                       <span style="font-size:14px;font-weight:700;color:#0B1220;">Logged insights &amp; notes</span>
                       <span aria-label="Filter insights" style="display:flex;padding:2px;border-radius:9px;background:#E6EAF2;"><sc-for list="{{ pRowFilt }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.go }}" style="padding:4px 9px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12px;font-weight:600;cursor:pointer;">{{ o.label }}</button></sc-for></span>
                     </div>
@@ -11935,7 +11942,7 @@ class Component extends DCLogic {
         // "of list" is a share of one's own book (the website's My list page only), so Explore's cards, which are no list, don't carry the cell
         ? [...(h.listShare != null ? [{ k:'OF LIST', v:h.listShare, c:'#22409F' }] : []), yoy, { k:'CHANGE', v:wait(h.delta), c:yoy.c }, { k:'340B', v:wait(h.is340b), c:'#0B1220' }]
         : [...(lead === opportunity ? [volume] : []), ...(leakCols ? [{ k:'SHARE', v:shareV, c:'#0B1220' }] : []), yoy];
-      const charges = leakCols && has(leakV) ? leakV + ' leaking' + (leakFrom ? ' since ' + leakFrom : '') : '';
+      const charges = leakCols && has(leakV) ? leakV + ' leaking' + (leakFrom ? ' since\u00a0' + leakFrom : '') : '';
       return accountCard(lead,stats,{ split,charges,showMetrics:true,context });
     };
     // "…" while the card's own read (the year before's count; the lightest day, read per doctor) is under way, "—" once it was read and there is none
@@ -11982,7 +11989,7 @@ class Component extends DCLogic {
         const topicLine = tops.slice(0, 2).map((t, i) => t + (pr.topicN?.[i] ? ' ×' + pr.topicN[i] : '')).join(' · ') + (tops.length > 2 ? ' +' + (tops.length - 2) : '');
         // the first specialty only, as the website writes it, and the notes on them
         return { ...entityBase(p, true), prio:pr?.priority ? String(pr.priority) : '', prioTip:pr?.priority ? 'Priority ' + pr.priority : '',
-          sub:caseSpec(p.spec), sub2Wide:[place, notes ? notes + (notes === 1 ? ' note' : ' notes') : ''].filter(has).join(' · '), ...flagBase(status),
+          sub:caseSpec(p.spec), sub2Wide:[place, notes ? notes + (notes === 1 ? '\u00a0note' : '\u00a0notes') : ''].filter(has).join(' · '), ...flagBase(status),
           flagTap: !!pr?.status, flagGo: () => this.openStatus(p.id),
           // Remove from list straight on the card, as Field Pro's ✕ is: a confirm sheet first (the person's page has its own ✕ at the end of its action row).
           // It sits in the card's header, beside the status chip and last (far right), where Field Pro's ✕ is, not at the foot
@@ -12078,7 +12085,7 @@ class Component extends DCLogic {
       if (!fieldMetrics || !targetMetricsOpen) return [];
       const book = hcoRows().filter(h => h.mine && h.drillable !== false);
       const measured = book.filter(h => h.leftCount != null && h.leftOf != null);
-      const measuredOf = measured.length + ' of ' + book.length + ' measured';
+      const measuredOf = measured.length + '\u00a0of\u00a0' + book.length + ' measured';
       const left = measured.reduce((n, h) => n + h.leftCount, 0), total = measured.reduce((n, h) => n + h.leftOf, 0);
       const charged = book.filter(h => h.leakN != null);
       const scored = book.filter(h => has(h.listProc || h.proc));
@@ -12089,12 +12096,12 @@ class Component extends DCLogic {
       const tenths = v => { const r = Math.sign(v) * Math.round(Math.abs(v) * 10) / 10; return r === 0 ? 0 : r; };
       const trend = prior > 0 ? tenths(100 * (comparableVolume - prior) / prior) : null;
       return [
-        charged.length ? { eb:'Leaking', n:money(charged.reduce((n, h) => n + h.leakN, 0)), k:'left ' + (WORKSPACE.leakSince ? 'since ' + WORKSPACE.leakSince : 'over all years on file') + ' · ' + measuredOf, color:'#A94D1B' }
+        charged.length ? { eb:'Leaking', n:money(charged.reduce((n, h) => n + h.leakN, 0)), k:'left ' + (WORKSPACE.leakSince ? 'since\u00a0' + WORKSPACE.leakSince : 'over all years on file') + '\u00a0· ' + measuredOf, color:'#A94D1B' }
           : { eb:'Leaking', n:'—', k:'leaving your accounts', color:'#5B6478' },
         { eb:'Volume', n:scored.length ? vol.toLocaleString('en-US') : '—', k:String(WORKSPACE.metric || 'Procedures').toLowerCase() + '\u00a0·\u00a0' + bookY, color:'#0B1220' },
-        total > 0 ? { eb:'Leakage', n:sharePct(100 * left / total), k:'left in ' + bookY + ' · ' + measuredOf, color:'#A94D1B' }
+        total > 0 ? { eb:'Leakage', n:sharePct(100 * left / total), k:'left in\u00a0' + bookY + '\u00a0· ' + measuredOf, color:'#A94D1B' }
           : { eb:'Leakage', n:'—', k:'left across your book', color:'#5B6478' },
-        { eb:'Trend', n:trend == null ? '—' : (trend > 0 ? '+' : '') + trend.toFixed(1) + '%', k:'volume, ' + bookY + ' vs ' + (bookY - 1), color:trend == null ? '#5B6478' : trend < 0 ? '#A94D1B' : '#1C7A4E' },
+        { eb:'Trend', n:trend == null ? '—' : (trend > 0 ? '+' : '') + trend.toFixed(1) + '%', k:'volume, ' + bookY + '\u00a0vs\u00a0' + (bookY - 1), color:trend == null ? '#5B6478' : trend < 0 ? '#A94D1B' : '#1C7A4E' },
       ];
     })();
     const insTotal = ins && shown('targets') ? tlist.ids.filter(id => HCPS[id]).length : 0;
@@ -12534,11 +12541,17 @@ class Component extends DCLogic {
     const hQList = [pYear - 1, pYear].flatMap(y => [1, 2, 3, 4].map(n => ({ y, n })));
     const hQMax = Math.max(1, ...hQList.flatMap(({ y, n }) => [hQAt(y, n), hQAt(y - 1, n)].map(x => x ? x.kept + x.left : 0)));
     const hQN = n => Number(n).toLocaleString('en-US'), hQTotal = hQ ? hQ.kept + hQ.left : 0;
+    // the kept and left labels over the split bar share one row only when both fit whole (about 36 characters at 12.5px on a phone's
+    // card); otherwise each gets its own line, kept on the left and left on the right, so neither breaks mid-phrase (2026-12-25)
+    const hQStay = hQ ? hQN(hQ.kept) + ' stayed in ' + pYear : '', hQOut = hQ ? hQN(hQ.left) + ' went elsewhere' + (hQTotal > 0 ? ' · ' + hSharePct(hQ.left, hQTotal) : '') : '';
+    const hQOneRow = !!hQ && hQStay.length + hQOut.length <= 36;
     const hRep = (s.reports || []).find(x => x.hco === H.id && x.busy) || (s.reports || []).find(x => x.hco === H.id && !x.busy);
     const hPeople = H.profilePeople || (WORKSPACE.companyId ? [] : H.hcps.map(id => ({ id,count:HCPS[id]?.claimsN || 0 })).sort((a,b) => b.count - a.count));
     const hPeoplePage = Math.min(s.hPeoplePage || 0, Math.max(0, Math.ceil(hPeople.length / TARGET_PAGE_SIZE) - 1));
     // the people here as rows (one page of 20), and each long card's "Show more" (CARD_LIMITS)
-    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + ' ' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + ' patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + ' billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:viewList.includes(id) ? 'In route, ' + caseName(p.name) : 'Add ' + caseName(p.name) + ' to route',open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
+    const hPeopleRows = hPeople.slice(hPeoplePage * TARGET_PAGE_SIZE,(hPeoplePage + 1) * TARGET_PAGE_SIZE).flatMap(({id,count,patients,charges}) => { const p = HCPS[id]; return p ? [{ name:caseName(p.name),photo:p.photo,npi:p.id,ini:p.ini,meta:[caseSpec(p.spec),count.toLocaleString('en-US') + '\u00a0' + unitFor(count, H.profilePeopleBasis || (WORKSPACE.drugAccount ? 'fills since ' + leakSince() : (WORKSPACE.hcpMetric || 'claims').toLowerCase())),patients ? patients.toLocaleString('en-US') + '\u00a0patient' + (patients === 1 ? '' : 's') : '',charges ? money(charges) + '\u00a0billed' : ''].filter(Boolean).join(' · '),...addSt(viewList.includes(id)),addAria:viewList.includes(id) ? 'In route, ' + caseName(p.name) : 'Add ' + caseName(p.name) + ' to route',open:() => this.go('hcp',id,{ from:H.id }),toggle:() => this.toggleRoute(id,'route',H.id) }] : []; });
+    // the people card's count or note sits beside its title only when short ("20 of 1234"); a longer one ("Ranked by volume") goes under it (2026-12-25)
+    const hPeopleMetaV = !hPeople.length ? '' : H.profilePeople ? (H.profilePeopleCount > hPeople.length ? hPeople.length + '\u00a0of\u00a0' + H.profilePeopleCount : String(hPeople.length)) : H.profilePeopleFailed ? 'Clinicians unavailable' : 'Ranked by volume';
     const hPeopleMore = this.moreOf('hco:' + H.id + '|people|more', cardHidden(hPeopleRows, CARD_LIMITS.people));
     const hBriefAll = H.visitBrief?.sections || [], hBriefMore = this.moreOf('hco:' + H.id + '|brief|more', cardHidden(hBriefAll, CARD_LIMITS.brief));
     const hCapAll = (H.profileCapacity || []).filter(t => hasFig(t.v)), hCapMore = this.moreOf('hco:' + H.id + '|cap|more', cardHidden(hCapAll, CARD_LIMITS.tiles));
@@ -12553,12 +12566,12 @@ class Component extends DCLogic {
     const hMore = WORKSPACE.drugAccount ? [] : (() => {
       const yearRow = hYrRows.find(r => r.year === pYear), pats = yearRow ? yearRow.patients ?? (hYrUnit.toLowerCase() === 'patients' ? yearRow.count : null) : null;
       const beds = (H.profileCapacity || []).find(t => t.k === 'STAFFED BEDS'), docs = H.profilePeopleCount || hPeople.length;
-      return [pats != null && Number.isFinite(Number(pats)) ? { k:'PATIENTS', v:Number(pats).toLocaleString('en-US'), s:'seen here \u00b7 ' + pYear, c:'#0B1220' } : null,
+      return [pats != null && Number.isFinite(Number(pats)) ? { k:'PATIENTS', v:Number(pats).toLocaleString('en-US'), s:'seen here\u00a0\u00b7 ' + pYear, c:'#0B1220' } : null,
         docs > 0 ? { k:'HCPS HERE', v:String(docs), s:'listed at this account', c:'#0B1220' } : null,
         beds && has(beds.v) ? { k:'STAFFED BEDS', v:beds.v, s:'hospital capacity', c:'#0B1220' } : null];
     })();
     const hcoStats = WORKSPACE.drugAccount ? [] : [
-      { k:H.metric || WORKSPACE.metric || 'PROCEDURES',v:hVolume,s:has(hGrowth) && has(hVolume) && hVolume !== '…' ? hGrowth + ' vs ' + (pYear - 1) : String(pYear),c:'#0B1220' },
+      { k:H.metric || WORKSPACE.metric || 'PROCEDURES',v:hVolume,s:has(hGrowth) && has(hVolume) && hVolume !== '…' ? hGrowth + '\u00a0vs\u00a0' + (pYear - 1) : String(pYear),c:'#0B1220' },
       { k:'LEFT THE ACCOUNT',v:!has(hProfile.left) && hLeakWait ? '…' : hProfile.left,s:'all cohort codes\u00a0·\u00a0' + pYear,c:'#A94D1B' },
       { k:'OPPORTUNITY',v:H.opp === '—' && H.profileOpp ? H.profileOpp : H.opp,s:'billed charges\u00a0·\u00a0' + pYear,c:'#22409F' },
       { k:'IN-RADIUS SHARE',v:hMarketWait ? '…' : hProfile.share,s:'within ' + (H.profileMarket?.miles || H.radiusMiles || 100) + '\u00a0miles',c:'#0B1220' },
@@ -12584,7 +12597,7 @@ class Component extends DCLogic {
     // a target's stats, as the website drawer's (DetailDrawer.tsx:845-930); its SENTIMENT stat is left out
     // (decided 2026-11-11): the server fills it only from Kura's quadrant words, which it can't read (TODO, Server work)
     const pTStats = pTarget ? [
-      { k:'LAST MEETING', v:pTarget.lastMeeting || '—', v2:'', s:pTarget.lastMeeting ? (pTarget.lastAt ? agoAt(pTarget.lastAt) : agoOf(pTarget.lastMeeting)) : 'No meetings yet' },
+      { k:'LAST MEETING', v:pTarget.lastMeeting ? String(pTarget.lastMeeting).replace(/ /g, '\u00a0') : '—', v2:'', s:pTarget.lastMeeting ? (pTarget.lastAt ? agoAt(pTarget.lastAt) : agoOf(pTarget.lastMeeting)) : 'No meetings yet' },
       { k:'MEETINGS', v:String(pTarget.meetings12), v2:' / ' + pTarget.meetings, s:'12mo / all time' },
       ...(A.adv ? [{ k:'ADVOCACY', v:'', pipsOn:true, pips:advPips(pTarget.advocacy).map(bg => ({ bg })),
         s:pTarget.advocacy ? ((A.advLabels || [])[pTarget.advocacy - 1] || '') + ' · ' + pTarget.advocacy + '/5' : 'Not scored',
@@ -12603,7 +12616,7 @@ class Component extends DCLogic {
       // the website's strip (SurgeonView.tsx): the volume with its change and the year before, the quietest weekday, the top code, referrals in
       { k:(WORKSPACE.hcpMetric || 'CLAIMS').toUpperCase(),v:or(P.profileClaims ?? (profileMetrics ? '…' : P.claims)),v2:has(profileGrowth) && P.profileClaims != null ? ' ' + profileGrowth : '',
         tip:has(P.profileClaims) ? profileGrowth + ' vs ' + (pYear - 1) : 'Not measured',
-        s:['in ' + pYear,P.profilePrior != null ? P.profilePrior.toLocaleString('en-US') + ' in ' + (pYear - 1) : ''].filter(Boolean).join(' · '),c:'#0B1220',on:SH.claims },
+        s:['in\u00a0' + pYear,P.profilePrior != null ? P.profilePrior.toLocaleString('en-US') + '\u00a0in\u00a0' + (pYear - 1) : ''].filter(Boolean).join('\u00a0· '),c:'#0B1220',on:SH.claims },
       { k:P.profileBusiest ? 'BUSIEST DAY' : 'LIGHTEST WEEKDAY', v:pRead(P.dayL, 'dayL'), tip:has(P.dayL) || pWait('dayL') ? '' : 'No weekday data', s:has(P.dayL) ? (P.profileBusiest ? 'most visits' : 'fewest visits') + ', all claims\u00a0·\u00a0' + pYear : 'visits by weekday', c:'#22409F', on: SH.lightest },
       { k:WORKSPACE.topCodeLabel || 'TOP CODE',v:pRead(P.top, 'top'),tip:has(P.top) || pWait('top') ? '' : 'No volume in these codes',s:P.profileTopDetail || 'their largest code in ' + pYear,c:'#0B1220',on:SH.topCode },
       { k:'REFERRED IN', v:pRead(P.ref, 'ref'), tip:has(P.ref) || pWait('ref') ? '' : 'No referral data on file', s:has(P.ref) && P.refOn ? P.refOn : 'referrals to them', c:'#0B1220', on: SH.referred }
@@ -12618,7 +12631,7 @@ class Component extends DCLogic {
       const met = pId ? s.visits.filter(v => this.whoOf(v).includes(pId)).length : 0, said = pId ? this.convCount(pId) : 0;
       return (pTarget ? [{ k:'INSIGHTS', v:said > 0 ? String(said) : '', s:said === 1 ? 'conversation logged' : 'conversations logged', c:'#22409F' }]
         : ins ? [{ k:'MEETINGS', v:met > 0 ? String(met) : '', s:'logged with them', c:'#0B1220' }]
-        : [dx ? { k:'TOP DIAGNOSIS', v:dx.code, s:[dx.description, dxSum > 0 ? Math.round(100 * Number(dx.count || 0) / dxSum) + '% of those listed' : ''].filter(Boolean).join(' · '), c:'#0B1220' } : null,
+        : [dx ? { k:'TOP DIAGNOSIS', v:String(dx.code || '').replace(/^([A-Z]\d{2})([A-Z0-9]{1,4})$/i, '$1.$2'), s:[dx.description, dxSum > 0 ? Math.round(100 * Number(dx.count || 0) / dxSum) + '% of those listed' : ''].filter(Boolean).join(' · '), c:'#0B1220' } : null,
           pay ? { k:'PAID IN ' + pay.label.slice(-4), v:pay.value, s:'industry payments', c:'#0B1220' } : null,
           pub ? { k:'PUBLICATIONS', v:pub.n, s:'on record', c:'#0B1220' } : null,
           hosp ? { k:'PRIMARY HOSPITAL', v:hosp.label, s:hosp.value || 'where they work most', c:'#0B1220' } : null]).map(x => x && statTile({ tip:x.k, ...x }));
@@ -12817,13 +12830,15 @@ class Component extends DCLogic {
       hQtrOn:H.profileLeakState === 'ready' && !!hQ && !WORKSPACE.drugAccount,
       hQtrSub:(CODE_GROUPS.map(g => cgShort(g.name)).join(', ') || 'Selected codes') + ' cases kept vs. sent elsewhere · Q1\u00a0' + (pYear - 1) + '\u00a0–\u00a0Q4\u00a0' + pYear,
       hQtrBarsOn:!!hQRows,
-      hQtrBars:hQList.map(({ y, n }, i) => { const cur = hQAt(y, n), prev = hQAt(y - 1, n), label = 'Q' + n + ' ' + String(y).slice(2);
+      hQtrBars:hQList.map(({ y, n }, i) => { const cur = hQAt(y, n), prev = hQAt(y - 1, n), label = 'Q' + n + '\u00a0' + String(y).slice(2);
         return { label, weight:i === hQList.length - 1 ? 700 : 500, has:!!cur, empty:!cur, tip:cur ? label + ': ' + hQN(cur.kept) + ' kept, ' + hQN(cur.left) + ' left' : '',
           keptH:cur ? (100 * cur.kept / hQMax) + '%' : '0%', leftH:cur ? (100 * cur.left / hQMax) + '%' : '0%',
           prevOn:!!cur && !!prev, prevB:prev ? (100 * (prev.kept + prev.left) / hQMax) + '%' : '0%' }; }),
-      hQtrStay:hQ ? hQN(hQ.kept) + ' stayed in ' + pYear : '',
-      hQtrOut:hQ ? hQN(hQ.left) + ' went elsewhere' + (hQTotal > 0 ? ' · ' + hSharePct(hQ.left, hQTotal) : '') : '',
+      hQtrStay:hQStay,
+      hQtrOut:hQOut,
       hQtrSplit:hQTotal > 0 ? (100 * hQ.kept / hQTotal) + '%' : '0%',
+      hQtrOneRow:hQOneRow,
+      hQtrTwoRows:!!hQ && !hQOneRow,
       hQtrNote:!hQRows ? 'Quarterly split isn’t available for diagnosis groups.' : 'Recent quarters are still filling in (claims arrive 6–18 months late).',
       // the website's lines under the quarters: whose cases are counted, and which of the account's own sites kept them
       // a long list of diagnoses is cut to the first few in its line; its Show more opens the whole list
@@ -12865,7 +12880,7 @@ class Component extends DCLogic {
       hDestNext:() => { if (hDestPage < hDestPages - 1) this.setState({ hDestPage:hDestPage + 1 }); }, hDestNextTip:hDestPage >= hDestPages - 1 ? 'This is the last page' : 'Next page',
       hShowPeople:WORKSPACE.drugAccount ? !!H.profilePeople?.length : WORKSPACE.showAccountPeople !== false && (!!WORKSPACE.hcpMetric || hPeople.length > 0),
       hPeopleTitle:WORKSPACE.drugAccount ? 'Prescribers' : 'HCPs at this account',
-      hPeopleMeta:!hPeople.length ? '' : H.profilePeople ? (H.profilePeopleCount > hPeople.length ? hPeople.length + ' of ' + H.profilePeopleCount : String(hPeople.length)) : H.profilePeopleFailed ? 'Clinicians unavailable' : 'Ranked by volume',
+      hPeopleMeta:hPeopleMetaV, hPeopleMetaOneRow:hPeopleMetaV.length <= 12, hPeopleMetaStack:hPeopleMetaV.length > 12,
       hPeopleEmpty:hPeople.length ? '' : H.profilePeopleFailed ? 'Clinicians unavailable' : H.profilePeople ? 'None on file.' : 'Loading HCPs…',
       // closed, the people show their first five and no pager; a short last page keeps it, so it can still go back
       hPeoplePager:hPeopleMore.open || !hPeopleMore.on ? this.pager(hPeoplePage, hPeople.length, p => this.setState({ hPeoplePage:p })) : [],
@@ -12975,7 +12990,7 @@ class Component extends DCLogic {
         const chip = (label, on, go) => ({ label, go, bg:on ? '#E7ECFA' : '#fff', fg:on ? '#2447C4' : '#5B6478', bd:on ? '#2447C4' : '#D7DEEC' });
         return { pDaysOn:scr === 'hcp' && top > 0, pDaysTotalOn:!org, pDaysOrgOn:org, pDayModesOn:orgs, pDaysRange:org ? R.rsDowRange : wk?.detail || '',
           pDayModes:orgs ? [chip('Total', !org, () => setMode('total')), ...(R.rsDowModes || []).map(m => chip(m.label, org && !!m.on, () => { m.go(); setMode('org'); }))] : [],
-          pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + ' visits' + (lowKey ? ' \u00b7 Lightest weekday: ' + low.day + ' \u00b7 ' + low.visits.toLocaleString('en-US') + ' visits' : '') : ''),
+          pDaysPeak:org ? R.rsDowPeak : wk?.foot || (peak ? 'Busiest: ' + peak.day + ' · ' + peak.visits.toLocaleString('en-US') + '\u00a0visits' + (lowKey ? ' \u00b7 Lightest weekday: ' + low.day + ' \u00b7 ' + low.visits.toLocaleString('en-US') + '\u00a0visits' : '') : ''),
           pDays:days.map(d => ({ day:String(d.day).slice(0, 3), n:d.visits ? d.visits.toLocaleString('en-US') : '0', share:shares[String(d.day).slice(0, 3).toLowerCase()] || '', h:Math.max(4, Math.round(d.visits / (top || 1) * 80)) + 'px', bg:lowKey && three(d) === lowKey ? '#E9A15B' : d.visits === top ? '#2447C4' : '#B9C8F2', fg:lowKey && three(d) === lowKey ? '#B45309' : '#5B6478' })) }; })(),
       pDxOn:scr === 'hcp' && !!P.profileDx?.rows?.length, pDxChart:P.profileDx?.chart || null, pDxSub:P.profileDx?.sub || '', pDxNote:P.profileDx?.fellBack ? 'None on this page’s codes · all of the doctor’s diagnoses' : '',
       ...(() => { const rows = P.profileDx?.rows || [], sum = rows.reduce((t, r) => t + Number(r.count || 0), 0), top = Math.max(1, ...rows.map(r => Number(r.count || 0)));
@@ -13160,7 +13175,7 @@ class Component extends DCLogic {
         hasNote: !!m.note, note: m.note || '', hasAi: !!m.ai && !m.failed, hasFigureHead: !!m.figureLabel, figureHead: m.figureLabel || '',
         hasListen: !m.pending && !!m.a, listenLabel: s.speaking === m.id ? 'Stop' : 'Listen', listenD: s.speaking === m.id ? ICON_D.stop : ICON_D.play, listenBg: s.speaking === m.id ? '#2447C4' : '#fff', listenFg: s.speaking === m.id ? '#fff' : '#22409F', listen: () => this.say(m.id, m.insight ? m.a + ' ' + m.insight : m.a),
         rows: m.rows.map(id => { const st = this.stopOf(id), isDoc = !st.isHco, h = HCOS[st.hco];
-          return { name:st.name, ini:st.ini, photo:st.photo, npi:isDoc ? st.id : '', isDoc, hasFigure: !!(m.figures || {})[id], figure:(m.figures || {})[id] || '', meta: [st.spec, isDoc ? (ins ? 'Last met ' + this.lastOf(id).label : has(st.claims) ? st.claims + ' ' + unitFor(+st.claims, (WORKSPACE.hcpMetric || 'claims').toLowerCase()) : '') : h && has(h.dist) ? h.dist : ''].filter(Boolean).join(' · '),
+          return { name:st.name, ini:st.ini, photo:st.photo, npi:isDoc ? st.id : '', isDoc, hasFigure: !!(m.figures || {})[id], figure:(m.figures || {})[id] || '', meta: [st.spec, isDoc ? (ins ? 'Last met ' + this.lastOf(id).label : has(st.claims) ? st.claims + '\u00a0' + unitFor(+st.claims, (WORKSPACE.hcpMetric || 'claims').toLowerCase()) : '') : h && has(h.dist) ? h.dist : ''].filter(Boolean).join(' · '),
             open: () => this.go(isDoc ? 'hcp' : 'hco', id), toggle: () => isDoc ? this.toggleRoute(id) : this.sheet('choose', id),
             hasLog: isDoc && ins, log: () => this.openLog(id), ...addSt(inRoute(id)) }; }) })),
       askReset: () => { this.hush(); this.setState({ thread: [] }); },
