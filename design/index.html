@@ -8030,15 +8030,16 @@ class Component extends DCLogic {
   }
   fullView() {
     const s = this.state, f = s.full || {}, has = v => v != null && v !== '' && v !== '—';
-    const stat = (k, v) => has(v) ? [{ k, v:String(v) }] : [];
+    // a research count of 0 says nothing the page needs a cell for, so it is left out (tiles show real figures)
+    const stat = (k, v) => has(v) ? [{ k, v:String(v) }] : [], statN = (k, v) => has(v) && String(v) !== '0' ? [{ k, v:String(v) }] : [];
     const contact = [
       ...(f.phones || []).map(v => ({ k:'Phone', v, go: () => this.call(v) })),
       ...(f.emails || []).map(v => ({ k:'Email', v, go: () => this.draftOrMail(s.sheetData) || this.openLink('mailto:' + v) })),
       ...(has(f.linkedin) ? [{ k:'LinkedIn', v:'Open profile', go: () => this.openLink(f.linkedin) }] : []),
       ...(has(f.twitter) ? [{ k:'X', v:'Open profile', go: () => this.openLink(f.twitter) }] : []),
     ];
-    const base = [...stat('BUSIEST DAY', f.busiest), ...stat('LIGHTEST WEEKDAY', f.lightest), ...stat('PAYMENTS', f.payments),
-      ...stat('CLINICAL TRIALS', f.trials), ...stat('PUBLICATIONS', f.publications)];
+    const base = [...stat('BUSIEST DAY', f.busiest), ...stat('LIGHTEST WEEKDAY', f.lightest), ...statN('PAYMENTS', f.payments),
+      ...statN('CLINICAL TRIALS', f.trials), ...statN('PUBLICATIONS', f.publications)];
     // an odd count takes the number of hospitals they are at, so no cell is left empty
     const stats = base.length % 2 && (f.hospitals || []).length > 0 ? [...base, { k:'HOSPITALS', v:String(f.hospitals.length) }] : base;
     const hosp = (f.hospitals || []).map(h => ({ name:h.name, sub:[h.system, h.place, h.phone].filter(has).join(' · '), main:!!h.main }));
